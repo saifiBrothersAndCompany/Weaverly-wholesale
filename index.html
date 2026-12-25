@@ -1,23 +1,1302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mechanical Engineering Study Hub — 3-Phase Roadmap</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --shadow-hover: 0 10px 26px rgba(15, 23, 42, 0.10);
 
-Engineering mechanics
-https://youtube.com/playlist?list=PLyqSpQzTE6M_MEUdn1izTMB2yZgP1NLfs&si=e82RO-hh4J4XZjjc
+      --p1: #2563eb;
+      --p1-soft: #eff6ff;
+      --p1-border: #bfdbfe;
 
-Som
-https://youtube.com/playlist?list=PLJoALJA_KMOARYNi50T6b488kPUBbOIsX&si=1XZcIKy5tjTx4wUo
+      --p2: #7c3aed;
+      --p2-soft: #f5f3ff;
+      --p2-border: #ddd6fe;
 
-https://youtu.be/hTL8JMmfSC0?si=rKpvEfgxl1705MkN
+      --p3: #059669;
+      --p3-soft: #ecfdf5;
+      --p3-border: #a7f3d0;
 
-https://youtu.be/erW4HZ5I928?si=3zwHdugWParglSbz
+      --yt: #dc2626;
+      --yt-soft: #fef2f2;
+      --nptel: #0284c7;
+      --nptel-soft: #f0f9ff;
+      --rev: #d97706;
+      --rev-soft: #fffbeb;
 
-https://youtu.be/p6r-XdL7KnQ?si=b7vxvAf9H8qq18UX
-Fluid mechanics
-https://nptel.ac.in/courses/112105269?hl=en-IN
+      --radius: 14px;
+      --transition: 0.2s ease;
+    }
 
-Heat transfer
-https://nptel.ac.in/courses/112105271?hl=en-IN
-Thermo dynamics
-https://nptel.ac.in/courses/112105266?hl=en-IN
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #1f2937;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      --shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.5);
 
-Phase 1: Engineering Mechanics + Thermodynamics \rightarrow
-Phase 2: Strength of Materials + Fluid Mechanics \rightarrow
-Phase 3: Heat Transfer + Active Cross-Subject Revision. 
+      --p1: #60a5fa;
+      --p1-soft: rgba(37, 99, 235, 0.16);
+      --p1-border: rgba(96, 165, 250, 0.35);
+
+      --p2: #a78bfa;
+      --p2-soft: rgba(124, 58, 237, 0.18);
+      --p2-border: rgba(167, 139, 250, 0.35);
+
+      --p3: #34d399;
+      --p3-soft: rgba(5, 150, 105, 0.16);
+      --p3-border: rgba(52, 211, 153, 0.35);
+
+      --yt: #f87171;
+      --yt-soft: rgba(220, 38, 38, 0.16);
+      --nptel: #38bdf8;
+      --nptel-soft: rgba(2, 132, 199, 0.16);
+      --rev: #fbbf24;
+      --rev-soft: rgba(217, 119, 6, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .brand h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-top: 4px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+      box-shadow: var(--shadow);
+    }
+
+    .icon-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--p1);
+    }
+
+    /* Progress Banner */
+    .progress-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .progress-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .progress-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .progress-stats {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--p1), var(--p2), var(--p3));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* 3-Phase Roadmap Visual Flow */
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      align-items: stretch;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .roadmap-step {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      cursor: pointer;
+      transition: all var(--transition);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      color: inherit;
+    }
+
+    .roadmap-step:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .roadmap-step.p1 { border-top: 4px solid var(--p1); }
+    .roadmap-step.p2 { border-top: 4px solid var(--p2); }
+    .roadmap-step.p3 { border-top: 4px solid var(--p3); }
+
+    .roadmap-step.active.p1 { border-color: var(--p1); background: var(--p1-soft); }
+    .roadmap-step.active.p2 { border-color: var(--p2); background: var(--p2-soft); }
+    .roadmap-step.active.p3 { border-color: var(--p3); background: var(--p3-soft); }
+
+    .step-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+
+    .p1 .step-badge { color: var(--p1); }
+    .p2 .step-badge { color: var(--p2); }
+    .p3 .step-badge { color: var(--p3); }
+
+    .step-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .step-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .roadmap-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 1.3rem;
+      font-weight: 700;
+      user-select: none;
+    }
+
+    /* Controls Bar */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .pill:hover {
+      color: var(--text);
+      border-color: var(--text-muted);
+    }
+
+    .pill.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 240px;
+      max-width: 340px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 9px 14px 9px 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color var(--transition);
+    }
+
+    .search-box input:focus {
+      border-color: var(--p1);
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    /* Phase Sections */
+    .phase-section {
+      margin-bottom: 32px;
+    }
+
+    .phase-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .phase-header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .phase-tag {
+      padding: 4px 11px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .phase-tag.p1 { background: var(--p1-soft); color: var(--p1); border: 1px solid var(--p1-border); }
+    .phase-tag.p2 { background: var(--p2-soft); color: var(--p2); border: 1px solid var(--p2-border); }
+    .phase-tag.p3 { background: var(--p3-soft); color: var(--p3); border: 1px solid var(--p3-border); }
+
+    .phase-header h2 {
+      font-size: 1.2rem;
+      font-weight: 750;
+    }
+
+    .phase-progress-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* Subject Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+    }
+
+    .subject-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .subject-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .subject-card.wide {
+      grid-column: 1 / -1;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .card-title-group h3 {
+      font-size: 1.12rem;
+      font-weight: 750;
+      margin-bottom: 4px;
+    }
+
+    .card-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .platform-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .badge-yt { background: var(--yt-soft); color: var(--yt); }
+    .badge-nptel { background: var(--nptel-soft); color: var(--nptel); }
+    .badge-rev { background: var(--rev-soft); color: var(--rev); }
+
+    /* Resource List Inside Cards */
+    .resource-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .resource-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      transition: border-color var(--transition), opacity var(--transition);
+    }
+
+    .resource-item:hover {
+      border-color: var(--p1);
+    }
+
+    .resource-item.completed {
+      opacity: 0.72;
+    }
+
+    .resource-item.completed .res-name {
+      text-decoration: line-through;
+    }
+
+    .res-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .res-checkbox {
+      width: 19px;
+      height: 19px;
+      margin-top: 2px;
+      accent-color: var(--p3);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .res-info {
+      min-width: 0;
+    }
+
+    .res-name {
+      font-size: 0.93rem;
+      font-weight: 650;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .res-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .res-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .btn-open {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: #ffffff;
+      background: var(--p1);
+      transition: opacity var(--transition), transform var(--transition);
+    }
+
+    .btn-open.yt { background: #dc2626; }
+    .btn-open.nptel { background: #0284c7; }
+    .btn-open:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    .btn-copy {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 33px;
+      height: 33px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .btn-copy:hover {
+      color: var(--text);
+      border-color: var(--text-muted);
+    }
+
+    .sub-group-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Notes Accordion */
+    .notes-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 2px 0;
+      align-self: flex-start;
+    }
+
+    .notes-toggle:hover {
+      color: var(--text);
+    }
+
+    .notes-area {
+      display: none;
+      width: 100%;
+      min-height: 70px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.85rem;
+      resize: vertical;
+      outline: none;
+    }
+
+    .notes-area.open {
+      display: block;
+    }
+
+    .notes-area:focus {
+      border-color: var(--p1);
+    }
+
+    /* Revision Checklist Tips */
+    .revision-tips {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .tip-box {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+    }
+
+    .tip-box strong {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--text);
+    }
+
+    .tip-box span {
+      color: var(--text-muted);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--text);
+      color: var(--bg);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    footer {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .reset-btn {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover {
+      color: var(--yt);
+      border-color: var(--yt);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 820px) {
+      .roadmap-grid {
+        grid-template-columns: 1fr;
+      }
+      .roadmap-arrow {
+        transform: rotate(90deg);
+        padding: 0;
+        line-height: 1;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .resource-item {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .res-actions {
+        justify-content: flex-end;
+      }
+    }
+
+    @media print {
+      .top-actions, .controls, .btn-copy, .notes-toggle, .reset-btn { display: none !important; }
+      body { background: #fff; color: #000; }
+      .subject-card, .progress-card, .roadmap-step { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <h1>
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--p1);">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          Mechanical Engineering Study Hub
+        </h1>
+        <p>Structured 3-Phase Core Curriculum • YouTube &amp; NPTEL Quick-Access Dashboard</p>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="themeToggle" type="button" title="Toggle Light / Dark Theme">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel">Dark Mode</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Overall Progress -->
+    <section class="progress-card" aria-label="Study Progress">
+      <div class="progress-header">
+        <span class="progress-title">Overall Course &amp; Revision Progress</span>
+        <span class="progress-stats" id="overallStats">0 of 9 milestones completed (0%)</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="overallFill"></div>
+      </div>
+    </section>
+
+    <!-- Visual 3-Phase Roadmap -->
+    <nav class="roadmap-grid" aria-label="Study Phases">
+      <button class="roadmap-step p1" data-filter-jump="phase1" type="button">
+        <div>
+          <div class="step-badge">Phase 1 • Foundations</div>
+          <div class="step-title">Engineering Mechanics + Thermodynamics</div>
+        </div>
+        <div class="step-meta">
+          <span>2 Courses</span>
+          <span id="p1Count">0/2 done</span>
+        </div>
+      </button>
+
+      <div class="roadmap-arrow" aria-hidden="true">→</div>
+
+      <button class="roadmap-step p2" data-filter-jump="phase2" type="button">
+        <div>
+          <div class="step-badge">Phase 2 • Core Mechanics</div>
+          <div class="step-title">Strength of Materials + Fluid Mechanics</div>
+        </div>
+        <div class="step-meta">
+          <span>5 Resources</span>
+          <span id="p2Count">0/5 done</span>
+        </div>
+      </button>
+
+      <div class="roadmap-arrow" aria-hidden="true">→</div>
+
+      <button class="roadmap-step p3" data-filter-jump="phase3" type="button">
+        <div>
+          <div class="step-badge">Phase 3 • Thermal &amp; Mastery</div>
+          <div class="step-title">Heat Transfer + Active Cross-Subject Revision</div>
+        </div>
+        <div class="step-meta">
+          <span>1 Course + Revision</span>
+          <span id="p3Count">0/2 done</span>
+        </div>
+      </button>
+    </nav>
+
+    <!-- Filter & Search Controls -->
+    <section class="controls">
+      <div class="filter-pills" role="tablist" aria-label="Filter courses">
+        <button class="pill active" data-filter="all" type="button">All Resources</button>
+        <button class="pill" data-filter="phase1" type="button">Phase 1</button>
+        <button class="pill" data-filter="phase2" type="button">Phase 2</button>
+        <button class="pill" data-filter="phase3" type="button">Phase 3</button>
+        <button class="pill" data-filter="youtube" type="button">YouTube Only</button>
+        <button class="pill" data-filter="nptel" type="button">NPTEL Only</button>
+      </div>
+      <div class="search-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="search" id="searchInput" placeholder="Search subjects, lectures, NPTEL..." aria-label="Search resources" />
+      </div>
+    </section>
+
+    <div id="emptyState" class="empty-state">
+      No matching subjects or lectures found. Try clearing your search or switching filters.
+    </div>
+
+    <!-- PHASE 1 -->
+    <section class="phase-section" data-phase="phase1" id="phase1">
+      <div class="phase-header">
+        <div class="phase-header-left">
+          <span class="phase-tag p1">Phase 1</span>
+          <h2>Engineering Mechanics + Thermodynamics</h2>
+        </div>
+        <span class="phase-progress-label" id="p1HeaderStat">0 / 2 completed</span>
+      </div>
+
+      <div class="cards-grid">
+        <!-- Engineering Mechanics -->
+        <article class="subject-card" data-phase="phase1" data-platform="youtube" data-keywords="engineering mechanics statics dynamics youtube playlist phase 1">
+          <div class="card-top">
+            <div class="card-title-group">
+              <h3>Engineering Mechanics</h3>
+              <p class="card-subtitle">Core Statics &amp; Dynamics Foundation</p>
+            </div>
+            <span class="platform-badge badge-yt">▶ YouTube</span>
+          </div>
+
+          <div class="resource-list">
+            <div class="resource-item" data-id="em-playlist" data-phase-item="phase1">
+              <div class="res-left">
+                <input type="checkbox" class="res-checkbox" id="chk-em-playlist" />
+                <div class="res-info">
+                  <div class="res-name">Full Engineering Mechanics Video Playlist</div>
+                  <div class="res-meta">YouTube Playlist • Structured lecture series</div>
+                </div>
+              </div>
+              <div class="res-actions">
+                <a class="btn-open yt" href="https://youtube.com/playlist?list=PLyqSpQzTE6M_MEUdn1izTMB2yZgP1NLfs&si=e82RO-hh4J4XZjjc" target="_blank" rel="noopener noreferrer">Open ↗</a>
+                <button class="btn-copy" type="button" data-copy="https://youtube.com/playlist?list=PLyqSpQzTE6M_MEUdn1izTMB2yZgP1NLfs&si=e82RO-hh4J4XZjjc" title="Copy link">📋</button>
+              </div>
+            </div>
+          </div>
+
+          <button class="notes-toggle" type="button" data-note-target="note-em">📝 Add / View Bookmark Note</button>
+          <textarea class="notes-area" id="note-em" placeholder="e.g., Finished Lecture 12 (Trusses), next: Friction..."></textarea>
+        </article>
+
+        <!-- Thermodynamics -->
+        <article class="subject-card" data-phase="phase1" data-platform="nptel" data-keywords="thermodynamics nptel 112105266 laws entropy cycles phase 1">
+          <div class="card-top">
+            <div class="card-title-group">
+              <h3>Thermodynamics</h3>
+              <p class="card-subtitle">Laws of Thermodynamics, Entropy &amp; Cycles</p>
+            </div>
+            <span class="platform-badge badge-nptel">🎓 NPTEL</span>
+          </div>
+
+          <div class="resource-list">
+            <div class="resource-item" data-id="thermo-nptel" data-phase-item="phase1">
+              <div class="res-left">
+                <input type="checkbox" class="res-checkbox" id="chk-thermo-nptel" />
+                <div class="res-info">
+                  <div class="res-name">NPTEL Thermodynamics Course Portal</div>
+                  <div class="res-meta">Course ID: 112105266 • Lectures, Notes &amp; Assignments</div>
+                </div>
+              </div>
+              <div class="res-actions">
+                <a class="btn-open nptel" href="https://nptel.ac.in/courses/112105266?hl=en-IN" target="_blank" rel="noopener noreferrer">Open ↗</a>
+                <button class="btn-copy" type="button" data-copy="https://nptel.ac.in/courses/112105266?hl=en-IN" title="Copy link">📋</button>
+              </div>
+            </div>
+          </div>
+
+          <button class="notes-toggle" type="button" data-note-target="note-thermo">📝 Add / View Bookmark Note</button>
+          <textarea class="notes-area" id="note-thermo" placeholder="e.g., Completed Week 3 (First Law for Open Systems)..."></textarea>
+        </article>
+      </div>
+    </section>
+
+    <!-- PHASE 2 -->
+    <section class="phase-section" data-phase="phase2" id="phase2">
+      <div class="phase-header">
+        <div class="phase-header-left">
+          <span class="phase-tag p2">Phase 2</span>
+          <h2>Strength of Materials (SOM) + Fluid Mechanics</h2>
+        </div>
+        <span class="phase-progress-label" id="p2HeaderStat">0 / 5 completed</span>
+      </div>
+
+      <div class="cards-grid">
+        <!-- SOM -->
+        <article class="subject-card wide" data-phase="phase2" data-platform="youtube" data-keywords="som strength of materials prof k ramesh iit madras swayam prabha cylinders pressure vessels thin thick compound prof g chakraborty iit kharagpur youtube phase 2">
+          <div class="card-top">
+            <div class="card-title-group">
+              <h3>Strength of Materials (SOM)</h3>
+              <p class="card-subtitle">Complete Playlist + Dedicated Pressure Vessels &amp; Cylinders Module</p>
+            </div>
+            <span class="platform-badge badge-yt">▶ YouTube (1 Playlist + 3 Lectures)</span>
+          </div>
+
+          <div class="resource-list">
+            <div class="sub-group-label">Primary Course Playlist</div>
+            <div class="resource-item" data-id="som-playlist" data-phase-item="phase2">
+              <div class="res-left">
+                <input type="checkbox" class="res-checkbox" id="chk-som-playlist" />
+                <div class="res-info">
+                  <div class="res-name">Strength of Materials — Prof. K. Ramesh</div>
+                  <div class="res-meta">SWAYAM Prabha IIT Madras • Complete YouTube Playlist</div>
+                </div>
+              </div>
+              <div class="res-actions">
+                <a class="btn-open yt" href="https://youtube.com/playlist?list=PLJoALJA_KMOARYNi50T6b488kPUBbOIsX&si=1XZcIKy5tjTx4wUo" target="_blank" rel="noopener noreferrer">Open ↗</a>
+                <button class="btn-copy" type="button" data-copy="https://youtube.com/playlist?list=PLJoALJA_KMOARYNi50T6b488kPUBbOIsX&si=1XZcIKy5tjTx4wUo" title="Copy link">📋</button>
+              </div>
+            </div>
+
+            <div class="sub-group-label">Cylinders &amp; Pressure Vessels Special Series (Prof. G. Chakraborty, IIT Kharagpur)</div>
+
+            <div class="resource-item" data-id="som-lec36" data-phase-item="phase2">
+              <div class="res-left">
+                <input type="checkbox" class="res-checkbox" id="chk-som-lec36" />
+                <div class="res-info">
+                  <div class="res-name">Lecture 36: Design of Cylinders &amp; Pressure Vessels – I</div>
+                  <div class="res-meta">Thin Cylinders, Hoop &amp; Longitudinal Stress, Membrane Theory • 59:49</div>
+                </div>
+              </div>
+              <div class="res-actions">
+                <a class="btn-open yt" href="https://youtu.be/hTL8JMmfSC0?si=rKpvEfgxl1705MkN" target="_blank" rel="noopener noreferrer">Watch ↗</a>
+                <button class="btn-copy" type="button" data-copy="https://youtu.be/hTL8JMmfSC0?si=rKpvEfgxl1705MkN" title="Copy link">📋</button>
+              </div>
+            </div>
+
+            <div class="resource-item" data-id="som-lec37" data-phase-item="phase2">
+              <div class="res-left">
+                <input type="checkbox" class="res-checkbox" id="chk-som-lec37" />
+                <div class="res-info">
+                  <div class="res-name">Lecture 37: Design of Cylinders &amp; Pressure Vessels – II</div>
+                  <div class="res-meta">Thick Cylinders, Lamé's / Birnie's / Clavarino's Equations, Rotating &amp; Thermal Stresses • 59:49</div>
+                </div>
+              </div>
+              <div class="res-actions">
+                <a class="btn-open yt" href="https://youtu.be/erW4HZ5I928?si=3zwHdugWParglSbz" target="_blank" rel="noopener noreferrer">Watch ↗</a>
+                <button class="btn-copy" type="button" data-copy="https://youtu.be/erW4HZ5I928?si=3zwHdugWParglSbz" title="Copy link">📋</button>
+              </div>
+            </div>
+
+            <div class="resource-item" data-id="som-lec38" data-phase-item="phase2">
+              <div class="res-left">
+                <input type="checkbox" class="res-checkbox" id="chk-som-lec38" />
+                <div class="res-info">
+                  <div class="res-name">Lecture 38: Design of Cylinders &amp; Pressure Vessels – III</div>
+                  <div class="res-meta">Compound Cylinders, Shrink Fit, Gravity-Loaded Tanks &amp; Filament-Wound Vessels • 59:46</div>
+                </div>
+              </div>
+              <div class="res-actions">
+                <a class="btn-open yt" href="https://youtu.be/p6r-XdL7KnQ?si=b7vxvAf9H8qq18UX" target="_blank" rel="noopener noreferrer">Watch ↗</a>
+                <button class="btn-copy" type="button" data-copy="https://youtu.be/p6r-XdL7KnQ?si=b7vxvAf9H8qq18UX" title="Copy link">📋</button>
+              </div>
+            </div>
+          </div>
+
+          <button class="notes-toggle" type="button" data-note-target="note-som">📝 Add / View Bookmark Note</button>
+          <textarea class="notes-area" id="note-som" placeholder="e.g., Revise Mohr's circle &amp; Lamé's equations before Phase 3..."></textarea>
+        </article>
+
+        <!-- Fluid Mechanics -->
+        <article class="subject-card wide" data-phase="phase2" data-platform="nptel" data-keywords="fluid mechanics nptel 112105269 statics kinematics dynamics boundary layer phase 2">
+          <div class="card-top">
+            <div class="card-title-group">
+              <h3>Fluid Mechanics</h3>
+              <p class="card-subtitle">Fluid Statics, Kinematics, Navier-Stokes &amp; Pipe Flow</p>
+            </div>
+            <span class="platform-badge badge-nptel">🎓 NPTEL</span>
+          </div>
+
+          <div class="resource-list">
+            <div class="resource-item" data-id="fm-nptel" data-phase-item="phase2">
+              <div class="res-left">
+                <input type="checkbox" class="res-checkbox" id="chk-fm-nptel" />
+                <div class="res-info">
+                  <div class="res-name">NPTEL Fluid Mechanics Course Portal</div>
+                  <div class="res-meta">Course ID: 112105269 • Video Lectures, Transcripts &amp; Problem Sets</div>
+                </div>
+              </div>
+              <div class="res-actions">
+                <a class="btn-open nptel" href="https://nptel.ac.in/courses/112105269?hl=en-IN" target="_blank" rel="noopener noreferrer">Open ↗</a>
+                <button class="btn-copy" type="button" data-copy="https://nptel.ac.in/courses/112105269?hl=en-IN" title="Copy link">📋</button>
+              </div>
+            </div>
+          </div>
+
+          <button class="notes-toggle" type="button" data-note-target="note-fm">📝 Add / View Bookmark Note</button>
+          <textarea class="notes-area" id="note-fm" placeholder="e.g., Completed Bernoulli equation &amp; Control Volume analysis..."></textarea>
+        </article>
+      </div>
+    </section>
+
+    <!-- PHASE 3 -->
+    <section class="phase-section" data-phase="phase3" id="phase3">
+      <div class="phase-header">
+        <div class="phase-header-left">
+          <span class="phase-tag p3">Phase 3</span>
+          <h2>Heat Transfer + Active Cross-Subject Revision</h2>
+        </div>
+        <span class="phase-progress-label" id="p3HeaderStat">0 / 2 completed</span>
+      </div>
+
+      <div class="cards-grid">
+        <!-- Heat Transfer -->
+        <article class="subject-card" data-phase="phase3" data-platform="nptel" data-keywords="heat transfer conduction convection radiation heat exchangers nptel 112105271 phase 3">
+          <div class="card-top">
+            <div class="card-title-group">
+              <h3>Heat Transfer</h3>
+              <p class="card-subtitle">Conduction, Convection, Radiation &amp; Heat Exchangers</p>
+            </div>
+            <span class="platform-badge badge-nptel">🎓 NPTEL</span>
+          </div>
+
+          <div class="resource-list">
+            <div class="resource-item" data-id="ht-nptel" data-phase-item="phase3">
+              <div class="res-left">
+                <input type="checkbox" class="res-checkbox" id="chk-ht-nptel" />
+                <div class="res-info">
+                  <div class="res-name">NPTEL Heat Transfer Course Portal</div>
+                  <div class="res-meta">Course ID: 112105271 • Builds directly on Thermo &amp; Fluid Mechanics</div>
+                </div>
+              </div>
+              <div class="res-actions">
+                <a class="btn-open nptel" href="https://nptel.ac.in/courses/112105271?hl=en-IN" target="_blank" rel="noopener noreferrer">Open ↗</a>
+                <button class="btn-copy" type="button" data-copy="https://nptel.ac.in/courses/112105271?hl=en-IN" title="Copy link">📋</button>
+              </div>
+            </div>
+          </div>
+
+          <button class="notes-toggle" type="button" data-note-target="note-ht">📝 Add / View Bookmark Note</button>
+          <textarea class="notes-area" id="note-ht" placeholder="e.g., Finished 1D Steady Conduction &amp; Fins..."></textarea>
+        </article>
+
+        <!-- Cross-Subject Revision -->
+        <article class="subject-card" data-phase="phase3" data-platform="revision" data-keywords="active cross subject revision practice pyq formulas phase 3">
+          <div class="card-top">
+            <div class="card-title-group">
+              <h3>Active Cross-Subject Revision</h3>
+              <p class="card-subtitle">Synthesize Mechanics, Thermo, SOM, Fluids &amp; Heat Transfer</p>
+            </div>
+            <span class="platform-badge badge-rev">⚡ Revision Hub</span>
+          </div>
+
+          <div class="resource-list">
+            <div class="resource-item" data-id="cross-revision" data-phase-item="phase3">
+              <div class="res-left">
+                <input type="checkbox" class="res-checkbox" id="chk-cross-revision" />
+                <div class="res-info">
+                  <div class="res-name">Complete Cross-Subject Mixed Problem Sets</div>
+                  <div class="res-meta">Interleave Phase 1 &amp; Phase 2 topics alongside Heat Transfer</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="revision-tips">
+            <div class="tip-box">
+              <strong>Solid Mechanics Loop</strong>
+              <span>Pair Engineering Mechanics FBD mastery with SOM shear, bending &amp; pressure vessels.</span>
+            </div>
+            <div class="tip-box">
+              <strong>Thermal-Fluids Loop</strong>
+              <span>Connect Thermodynamics energy balance + Fluid boundary layers into Convection &amp; Heat Exchangers.</span>
+            </div>
+          </div>
+
+          <button class="notes-toggle" type="button" data-note-target="note-rev">📝 Add / View Revision Log</button>
+          <textarea class="notes-area" id="note-rev" placeholder="Log weak topics, key formulas, and mock test scores here..."></textarea>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <span>Progress and notes save automatically in your browser (offline-ready).</span>
+      <button class="reset-btn" id="resetBtn" type="button">Reset Progress</button>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Link copied to clipboard!</div>
+
+  <script>
+    (function () {
+      const STORAGE_CHECKS = "me_study_hub_checks_v1";
+      const STORAGE_NOTES = "me_study_hub_notes_v1";
+      const STORAGE_THEME = "me_study_hub_theme_v1";
+
+      const checkboxes = Array.from(document.querySelectorAll(".res-checkbox"));
+      const notes = Array.from(document.querySelectorAll(".notes-area"));
+      const pills = Array.from(document.querySelectorAll(".pill"));
+      const roadmapSteps = Array.from(document.querySelectorAll(".roadmap-step"));
+      const cards = Array.from(document.querySelectorAll(".subject-card"));
+      const sections = Array.from(document.querySelectorAll(".phase-section"));
+      const searchInput = document.getElementById("searchInput");
+      const emptyState = document.getElementById("emptyState");
+      const toast = document.getElementById("toast");
+
+      let activeFilter = "all";
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 2000);
+      }
+
+      // Theme management
+      const themeToggle = document.getElementById("themeToggle");
+      const themeIcon = document.getElementById("themeIcon");
+      const themeLabel = document.getElementById("themeLabel");
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        const isDark = theme === "dark";
+        themeIcon.textContent = isDark ? "☀️" : "🌙";
+        themeLabel.textContent = isDark ? "Light Mode" : "Dark Mode";
+        localStorage.setItem(STORAGE_THEME, theme);
+      }
+
+      const savedTheme = localStorage.getItem(STORAGE_THEME) ||
+        (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      applyTheme(savedTheme);
+
+      themeToggle.addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme");
+        applyTheme(current === "dark" ? "light" : "dark");
+      });
+
+      // Load & save checkbox state
+      function loadChecks() {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_CHECKS) || "{}");
+        checkboxes.forEach((cb) => {
+          cb.checked = Boolean(saved[cb.id]);
+          cb.closest(".resource-item").classList.toggle("completed", cb.checked);
+        });
+        updateProgress();
+      }
+
+      function saveChecks() {
+        const data = {};
+        checkboxes.forEach((cb) => { data[cb.id] = cb.checked; });
+        localStorage.setItem(STORAGE_CHECKS, JSON.stringify(data));
+      }
+
+      function updateProgress() {
+        const total = checkboxes.length;
+        const done = checkboxes.filter((c) => c.checked).length;
+        const pct = total ? Math.round((done / total) * 100) : 0;
+
+        document.getElementById("overallStats").textContent = `${done} of ${total} milestones completed (${pct}%)`;
+        document.getElementById("overallFill").style.width = `${pct}%`;
+
+        ["phase1", "phase2", "phase3"].forEach((phase, idx) => {
+          const items = Array.from(document.querySelectorAll(`[data-phase-item="${phase}"] .res-checkbox`));
+          const pDone = items.filter((c) => c.checked).length;
+          const pTotal = items.length;
+          const num = idx + 1;
+          document.getElementById(`p${num}Count`).textContent = `${pDone}/${pTotal} done`;
+          document.getElementById(`p${num}HeaderStat`).textContent = `${pDone} / ${pTotal} completed`;
+        });
+      }
+
+      checkboxes.forEach((cb) => {
+        cb.addEventListener("change", () => {
+          cb.closest(".resource-item").classList.toggle("completed", cb.checked);
+          saveChecks();
+          updateProgress();
+        });
+      });
+
+      // Notes persistence
+      const savedNotes = JSON.parse(localStorage.getItem(STORAGE_NOTES) || "{}");
+      notes.forEach((area) => {
+        if (savedNotes[area.id]) {
+          area.value = savedNotes[area.id];
+          area.classList.add("open");
+        }
+        area.addEventListener("input", () => {
+          const allNotes = JSON.parse(localStorage.getItem(STORAGE_NOTES) || "{}");
+          allNotes[area.id] = area.value;
+          localStorage.setItem(STORAGE_NOTES, JSON.stringify(allNotes));
+        });
+      });
+
+      document.querySelectorAll(".notes-toggle").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = document.getElementById(btn.dataset.noteTarget);
+          target.classList.toggle("open");
+          if (target.classList.contains("open")) target.focus();
+        });
+      });
+
+      // Copy buttons
+      document.querySelectorAll(".btn-copy").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const url = btn.dataset.copy;
+          try {
+            await navigator.clipboard.writeText(url);
+            showToast("Link copied to clipboard!");
+          } catch {
+            const temp = document.createElement("textarea");
+            temp.value = url;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand("copy");
+            document.body.removeChild(temp);
+            showToast("Link copied to clipboard!");
+          }
+        });
+      });
+
+      // Filtering & Searching
+      function applyFilters() {
+        const query = searchInput.value.trim().toLowerCase();
+        let visibleCards = 0;
+
+        cards.forEach((card) => {
+          const phase = card.dataset.phase;
+          const platform = card.dataset.platform;
+          const keywords = (card.dataset.keywords + " " + card.textContent).toLowerCase();
+
+          let matchesFilter = true;
+          if (activeFilter === "phase1" || activeFilter === "phase2" || activeFilter === "phase3") {
+            matchesFilter = phase === activeFilter;
+          } else if (activeFilter === "youtube") {
+            matchesFilter = platform === "youtube";
+          } else if (activeFilter === "nptel") {
+            matchesFilter = platform === "nptel";
+          }
+
+          const matchesSearch = !query || keywords.includes(query);
+          const show = matchesFilter && matchesSearch;
+          card.classList.toggle("hidden", !show);
+          if (show) visibleCards++;
+        });
+
+        sections.forEach((sec) => {
+          const anyVisible = sec.querySelector(".subject-card:not(.hidden)");
+          sec.classList.toggle("hidden", !anyVisible);
+        });
+
+        emptyState.style.display = visibleCards === 0 ? "block" : "none";
+      }
+
+      function setFilter(filterName) {
+        activeFilter = filterName;
+        pills.forEach((p) => p.classList.toggle("active", p.dataset.filter === filterName));
+        roadmapSteps.forEach((s) => s.classList.toggle("active", s.dataset.filterJump === filterName));
+        applyFilters();
+      }
+
+      pills.forEach((pill) => {
+        pill.addEventListener("click", () => setFilter(pill.dataset.filter));
+      });
+
+      roadmapSteps.forEach((step) => {
+        step.addEventListener("click", () => {
+          const targetPhase = step.dataset.filterJump;
+          if (activeFilter === targetPhase) {
+            setFilter("all");
+          } else {
+            setFilter(targetPhase);
+          }
+        });
+      });
+
+      searchInput.addEventListener("input", applyFilters);
+
+      // Reset progress
+      document.getElementById("resetBtn").addEventListener("click", () => {
+        if (confirm("Reset all completed checkboxes? (Your bookmark notes will stay saved.)")) {
+          localStorage.removeItem(STORAGE_CHECKS);
+          loadChecks();
+          showToast("Progress reset.");
+        }
+      });
+
+      loadChecks();
+    })();
+  </script>
+</body>
+</html>
