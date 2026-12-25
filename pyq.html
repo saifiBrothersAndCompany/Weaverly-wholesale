@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BARC OCES Mechanical Engineering Interview Questions</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #1d4ed8;
+      --accent-soft: #dbeafe;
+      --border: #e2e8f0;
+      --warn-bg: #fefce8;
+      --warn-border: #fde047;
+      --warn-text: #854d0e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 24px 16px 48px;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.75rem;
+      line-height: 1.25;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    nav a {
+      text-decoration: none;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    nav a:hover { opacity: 0.85; }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.25rem;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .q-item {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .q-item:last-child { border-bottom: none; }
+    .q-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .source {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: #f1f5f9;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .q-body {
+      margin: 0;
+      color: #1e293b;
+      font-size: 0.95rem;
+    }
+    ul {
+      margin: 6px 0 0;
+      padding-left: 20px;
+    }
+    .note {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 0.92rem;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 24px;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      header, section { border: none; padding: 12px 0; page-break-inside: avoid; }
+      nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>BARC OCES Mechanical Engineering Interview Questions</h1>
+      <p class="subtitle">Comprehensive English compilation from Quora, Reddit (r/GATEtard), Scribd, YourPedia, LearnMech, and memory-based reports — including derivations and graph problems.</p>
+      <nav>
+        <a href="#thermodynamics">1. Thermodynamics</a>
+        <a href="#engineering-mechanics">2. Engineering Mechanics</a>
+        <a href="#strength-of-materials">3. Strength of Materials</a>
+        <a href="#heat-transfer">4. Heat Transfer</a>
+        <a href="#fluid-mechanics">5. Fluid Mechanics</a>
+        <a href="#sources-note">Sources &amp; Note</a>
+      </nav>
+    </header>
+
+    <section id="thermodynamics">
+      <h2>1. Thermodynamics</h2>
+      <div class="q-item">
+        <div class="q-title">Carnot Cycle &amp; Thermodynamic Temperature Scale <span class="source">Quora</span></div>
+        <p class="q-body">Why do we study the Carnot cycle if it cannot be used practically? Explain its role as an upper efficiency limit, reversibility, and benchmark. Derive the thermodynamic temperature scale expression (Q1/Q2 = T1/T2) from the T-s diagram.</p>
+      </div>
+      <div class="q-item">
+        <div class="q-title">Two-Compartment Closed Tank <span class="source">Reddit (r/GATEtard, May 2026)</span></div>
+        <p class="q-body">A closed tank is divided into two compartments containing ideal gases at given initial states. Explain the step-by-step process to find the final equilibrium position of the separator/piston using force balance, volume constraint, ideal gas law, and energy/entropy balance.</p>
+      </div>
+      <div class="q-item">
+        <div class="q-title">Piston-Cylinder Problems <span class="source">Quora / Scribd</span></div>
+        <ul>
+          <li>Rotate a piston-cylinder arrangement by 90° (including with a conducting piston) and determine final P, V, T with P-V and T-s diagrams.</li>
+          <li>Infinite vertical piston-cylinder with air on both sides; a support is suddenly removed so the piston moves under self-weight. Will it stop, after what distance, and what do the P-V diagram and axial temperature variation look like?</li>
+          <li>A piston of weight <em>w</em> holds gas inside a cylinder; add a large weight <em>W</em>, suddenly drop <em>W</em>, and suddenly remove it when the piston touches bottom — classify the process, discuss irreversibility vs. standard processes, and plot it on a P-V diagram.</li>
+        </ul>
+      </div>
+      <div class="q-item">
+        <div class="q-title">Open Pot Heating Graph <span class="source">Quora / Scribd</span></div>
+        <p class="q-body">An open beaker/pot of water receives constant heat supply Q. Plot Temperature vs. Time and Mass vs. Time. Explain physically why no superheated steam line appears in an open container and why mass decreases linearly during boiling.</p>
+      </div>
+      <div class="q-item">
+        <div class="q-title">Rankine Cycle &amp; Power Plant <span class="source">Quora / Scribd</span></div>
+        <p class="q-body">Between two steam power plants in Shimla and Mumbai, which gives more net work output and why? Compare ambient/condenser temperatures and show on a T-s diagram. Does temperature rise linearly inside a boiler? Why can't condenser pressure be reduced indefinitely (moisture content, turbine erosion, ambient heat rejection)?</p>
+      </div>
+      <div class="q-item">
+        <div class="q-title">Pressure Cooker &amp; Unsteady Filling/Emptying <span class="source">Scribd</span></div>
+        <p class="q-body">How does a pressure cooker work? Draw P vs. t, T vs. t, and T-s diagrams, and sketch the temperature profile assuming a hemispherical base. An air cylinder at 150 bar and 50 °C has its valve opened until pressure drops to 10 bar — find the heat supplied using unsteady open-system first-law analysis.</p>
+      </div>
+      <div class="q-item">
+        <div class="q-title">Core Thermodynamic Concepts <span class="source">YourPedia / LearnMech</span></div>
+        <p class="q-body">Zeroth law of thermodynamics, availability function, dead state, and choking in nozzles.</p>
+      </div>
+    </section>
+
+    <section id="engineering-mechanics">
+      <h2>2. Engineering Mechanics</h2>
+      <div class="q-item">
+        <div class="q-title">SHM &amp; Pendulum Graphs <span class="source">Quora, 2023</span></div>
+        <p class="q-body">Define Simple Harmonic Motion (SHM) and plot potential energy (PE), kinetic energy (KE), total energy, velocity, acceleration, frequency, and time period vs. time for an oscillating pendulum, showing phase relationships and the constant total energy line.</p>
+      </div>
+      <div class="q-item">
+        <div class="q-title">Suspended Piston-Cylinder Equilibrium <span class="source">Quora, 2018</span></div>
+        <p class="q-body">Draw the free-body diagram (FBD) and apply force balance (internal pressure, atmospheric pressure, self-weight) to find the equilibrium position of a piston-cylinder suspended under gravity.</p>
+      </div>
+      <div class="q-item">
+        <div class="q-title">Hand Pump Mechanism <span class="source">Quora</span></div>
+        <p class="q-body">Explain the mechanism of a hand pump and derive the force equation required to operate it using lever moment equilibrium and hydrostatic/suction forces.</p>
+      </div>
+      <div class="q-item">
+        <div class="q-title">Retaining Wall &amp; Truck Problem <span class="source">Quora, 2024</span></div>
+        <p class="q-body">A truck pushes against a retaining wall with friction and Factor of Safety (FOS) = 2; derive the required truck weight by combining overturning/sliding equilibrium with friction.</p>
+      </div>
+      <div class="q-item">
+        <div class="q-title">Note on Truss Problems</div>
+        <p class="q-body">Standalone truss problems are rarely recorded in public Quora/Reddit BARC Mechanical transcripts; equilibrium/FBD questions are typically blended with Thermodynamics and SOM.</p>
+      </div>
+    </section>
+
+    <section id="strength-of-materials">
+      <h2>3. Strength of Materials (SOM)</h2>
+      <div class="q-item">
+        <div class="q-title">Hanging L-Shaped Beam <span class="source">Reddit (r/GATEtard, May 2026)</span></div>
+        <p class="q-body">Draw the Bending Moment Diagram (BMD), flexure (deflection) curve, and stress distribution for a hanging L-shaped beam, including pure bending cases. Design it by answering which cross-section to select and justify mathematically.</p>
+      </div>
+      <div class="q-item">
+        <div class="q-title">Square vs. Diamond Cross-Section <span class="source">Quora</span></div>
+        <p class="q-body">Between a square and a diamond cross-section beam under bending, which is better? Derive and compare explicitly using section modulus (Z = I/y).</p>
+      </div>
+      <div class="q-item">
+        <div class="q-title">Stepped Cantilever Beam Derivation <span class="source">Scribd / Quora</span></div>
+        <p class="q-body">A cantilever beam with a diameter change at x = L carries a point load at x = 2L. Identify the critical failure section, draw SFD/BMD, derive slope and deflection at x = L and x = 2L, and state whether the deflection curve is continuous at x = L.</p>
+      </div>
+      <div class="q-item">
+        <div class="q-title">Self-Weight Vertical Column/Beam <span class="source">Scribd, 2023</span></div>
+        <p class="q-body">Plot stress, strain, and elongation conceptually (without numerical calculation) for a vertical beam under self-weight. Identify maximum stress, failure point, and whether it has a length limit.</p>
+      </div>
+      <div class="q-item">
+        <div class="q-title">Shaft vs. Beam &amp; Shear Stress Graphs <span class="source">Scribd / Quora</span></div>
+        <p class="q-body">Differentiate a shaft from a beam and graphically compare shear stress distributions in bending vs. torsion for both solid and hollow circular cross-sections.</p>
+      </div>
+      <div class="q-item">
+        <div class="q-title">Stress-Strain Curves &amp; Testing <span class="source">Quora / Scribd / YourPedia</span></div>
+        <p class="q-body">Draw stress-strain curves for mild steel, aluminium, and cast iron. Explain 0.2% offset (proof stress), upper vs. lower yield points, engineering vs. true stress, elastic/plastic recovery on unloading, UTM specimen geometry, and Charpy/Izod specimen placement.</p>
+      </div>
+      <div class="q-item">
+        <div class="q-title">Thermal Stress &amp; Torsion <span class="source">YourPedia / Quora</span></div>
+        <p class="q-body">Steel and copper rods of equal length in series fixed at both ends are heated — which way does the junction move and which fails first? Design a pin in torsion to reduce the angle of twist by 50%.</p>
+      </div>
+      <div class="q-item">
+        <div class="q-title">Mohr's Circle &amp; Pressure Vessels <span class="source">Quora / Scribd</span></div>
+        <p class="q-body">Draw Mohr's circle for pure shear; compare hoop and longitudinal stress in cylindrical vs. spherical pressure vessels; explain the effect of a rectangular hole on beam bending stress and why I-sections are preferred.</p>
+      </div>
+    </section>
+
+    <section id="heat-transfer">
+      <h2>4. Heat Transfer</h2>
+      <div class="q-item">
+        <div class="q-title">Pipe Temperature Profile <span class="source">Reddit (r/GATEtard, May 2026)</span></div>
+        <p class="q-body">Draw the temperature profile from the centerline of a pipe carrying water to a distance far away in ambient air, explaining every curve segment both physically and mathematically.</p>
+      </div>
+      <div class="q-item">
+        <div class="q-title">Hollow vs. Solid Hot Ball <span class="source">Quora, 2018</span></div>
+        <p class="q-body">Two balls (one hollow, one solid) of equal outer diameter are above room temperature. Which cools faster? Plot Temperature vs. Time (lumped capacitance exponential decay) and explain mathematically and physically. Repeat for equal mass, and again when rolling down an inclined plane (free vs. forced convection).</p>
+      </div>
+      <div class="q-item">
+        <div class="q-title">Sphere vs. Cube Cooling <span class="source">Quora / Scribd</span></div>
+        <p class="q-body">Compare the cooling curve of a sphere of radius R with a cube of the same mass, and sketch the temperature profile from the sphere's centerline to ambient air.</p>
+      </div>
+      <div class="q-item">
+        <div class="q-title">Horizontal vs. Vertical Plate <span class="source">Scribd / Quora / YourPedia</span></div>
+        <p class="q-body">Two identical hot plates (800 °C in Scribd; 200 °C in YourPedia) are placed horizontally vs. vertically in air (and water vs. oil). Which cools faster? Plot T vs. t and discuss whether opposite faces cool at the same rate.</p>
+      </div>
+      <div class="q-item">
+        <div class="q-title">Modes, Insulation &amp; Fins <span class="source">Scribd / LearnMech</span></div>
+        <p class="q-body">Which mode of heat transfer is most efficient and why (with cross-questioning on solar radiation through vacuum)? Critical radius of insulation, Biot number, and whether adding fins can ever decrease heat transfer.</p>
+      </div>
+    </section>
+
+    <section id="fluid-mechanics">
+      <h2>5. Fluid Mechanics</h2>
+      <div class="q-item">
+        <div class="q-title">Two Containers Connected by a Valve <span class="source">Quora, 2018</span></div>
+        <p class="q-body">One container is filled to height H and connected via a closed valve to an empty container. Find the final height when opened (volume conservation), then repeat when the second container is closed at the top (combine Bernoulli, mass conservation, and PV = mRT; count unknowns).</p>
+      </div>
+      <div class="q-item">
+        <div class="q-title">Tank Emptying Time Derivation <span class="source">Scribd / Quora / YourPedia</span></div>
+        <p class="q-body">A tank of cross-sectional area A filled to height h has a small bottom hole of diameter d. Derive the exact emptying time, then repeat with a piston of weight w resting on top of the water surface.</p>
+      </div>
+      <div class="q-item">
+        <div class="q-title">Pipe Flow Profiles <span class="source">Reddit (r/GATEtard, May 2026) / Scribd</span></div>
+        <p class="q-body">Compare velocity and temperature profiles in pipe flow for laminar vs. turbulent regimes, different Prandtl numbers, and hydrodynamic entrance length.</p>
+      </div>
+      <div class="q-item">
+        <div class="q-title">Nozzle/Outlet Velocity Graph <span class="source">Scribd, 2023</span></div>
+        <p class="q-body">Analyze outlet velocity when d/2 and d/4 sections are added, and plot velocity vs. time with pressurized (5 bar) N2 gas above the liquid.</p>
+      </div>
+      <div class="q-item">
+        <div class="q-title">Hydrostatic Pressure Paradox &amp; Fundamentals <span class="source">Quora / Scribd</span></div>
+        <p class="q-body">Since bottom pressure in a tank is higher than surface pressure, can fluid flow from bottom to top through a connecting pipe? Also: Euler vs. Bernoulli equation, static vs. stagnation pressure, discharge/velocity measurement in a pipe of known diameter, cavitation, and pressure profile of immiscible fluids.</p>
+      </div>
+    </section>
+
+    <div class="note" id="sources-note">
+      <strong>Source &amp; Verification Note:</strong> BARC does not publish official interview question papers, so these questions are memory-based reports compiled from Quora, Reddit (r/GATEtard), Scribd, YourPedia, and LearnMech. Referenced YouTube videos (<em>"My BARC Interview Experience | Selected | Scientist Post"</em> and <em>"How to crack BARC interview by AIR 1 @BARC | Anirban Singha"</em>) were identified by title/reference, but their full video transcripts could not be read directly.
+    </div>
+
+    <footer>
+      BARC OCES Mechanical Engineering Interview Prep Compilation · Generated on December 25, 2026
+    </footer>
+  </div>
+</body>
+</html>
