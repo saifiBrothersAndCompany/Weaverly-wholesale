@@ -1,0 +1,3011 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BARC OCES/DGFS Mechanical Engineering — Complete Verified Interview Question Bank (183 Questions | 37 Candidate Accounts)</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & THEME VARIABLES (100% OFFLINE, ZERO EXTERNAL DEPENDENCIES)
+       ========================================================================== */
+    :root {
+      --bg-page: #f4f6f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-muted: #eef2f6;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-soft: #eff6ff;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --new-badge: #0f766e;
+      --new-badge-bg: #ccfbf1;
+
+      /* Subject Accent Colors */
+      --c-em: #2563eb;
+      --c-em-bg: #eff6ff;
+      --c-som: #7c3aed;
+      --c-som-bg: #f5f3ff;
+      --c-fm: #0891b2;
+      --c-fm-bg: #ecfeff;
+      --c-ht: #ea580c;
+      --c-ht-bg: #fff7ed;
+      --c-td: #be123c;
+      --c-td-bg: #fff1f2;
+      --c-trap: #4f46e5;
+      --c-trap-bg: #eef2ff;
+      --practice-accent: #b45309;
+      --practice-bg: #fffbeb;
+      --practice-border: #f59e0b;
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 16px 36px rgba(15, 23, 42, 0.16);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+
+      --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0b1120;
+      --bg-surface: #111827;
+      --bg-subtle: #1e293b;
+      --bg-muted: #1f2937;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: #1e293b;
+      --border-strong: #334155;
+
+      --accent: #60a5fa;
+      --accent-hover: #93c5fd;
+      --accent-soft: rgba(59, 130, 246, 0.15);
+      --success: #34d399;
+      --success-soft: rgba(16, 185, 129, 0.15);
+      --warning: #fbbf24;
+      --warning-soft: rgba(245, 158, 11, 0.15);
+      --danger: #f87171;
+      --danger-soft: rgba(239, 68, 68, 0.15);
+      --new-badge: #2dd4bf;
+      --new-badge-bg: rgba(20, 184, 166, 0.18);
+
+      --c-em: #60a5fa;
+      --c-em-bg: rgba(37, 99, 235, 0.18);
+      --c-som: #a78bfa;
+      --c-som-bg: rgba(124, 58, 237, 0.18);
+      --c-fm: #22d3ee;
+      --c-fm-bg: rgba(8, 145, 178, 0.18);
+      --c-ht: #fb923c;
+      --c-ht-bg: rgba(234, 88, 12, 0.18);
+      --c-td: #fb7185;
+      --c-td-bg: rgba(190, 18, 60, 0.18);
+      --c-trap: #818cf8;
+      --c-trap-bg: rgba(79, 70, 229, 0.22);
+      --practice-accent: #fbbf24;
+      --practice-bg: rgba(245, 158, 11, 0.14);
+      --practice-border: #d97706;
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 20px 44px rgba(0, 0, 0, 0.65);
+    }
+
+    /* ==========================================================================
+       BASE & RESET
+       ========================================================================== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    button, input, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 3rem;
+    }
+
+    /* ==========================================================================
+       HEADER & DASHBOARD
+       ========================================================================== */
+    .app-header {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.4rem 1.5rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.25rem;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .title-group h1 {
+      margin: 0 0 0.25rem;
+      font-size: clamp(1.2rem, 2.4vw, 1.65rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .title-group p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .header-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      padding: 0.48rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover { background: var(--bg-muted); border-color: var(--accent); }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    [data-theme="dark"] .btn-primary { color: #0b1120; }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+
+    .btn-danger { color: var(--danger); }
+    .btn-danger:hover { background: var(--danger-soft); border-color: var(--danger); }
+
+    /* Overall Progress */
+    .overall-progress {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .progress-stats-right {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--bg-muted);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--success));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* 5 Subject Summary Cards */
+    .subject-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .subj-card {
+      text-align: left;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 0.85rem;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .subj-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+      border-color: var(--border-strong);
+    }
+
+    .subj-card.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+      background: var(--bg-surface);
+    }
+
+    .subj-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.3rem;
+    }
+
+    .subj-code {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.14rem 0.45rem;
+      border-radius: 4px;
+    }
+
+    .subj-count {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .subj-name {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.45rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mini-track {
+      width: 100%;
+      height: 5px;
+      background: var(--bg-muted);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mini-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .tag-EM  { color: var(--c-em);  background: var(--c-em-bg); }
+    .tag-SOM { color: var(--c-som); background: var(--c-som-bg); }
+    .tag-FM  { color: var(--c-fm);  background: var(--c-fm-bg); }
+    .tag-HT  { color: var(--c-ht);  background: var(--c-ht-bg); }
+    .tag-TD  { color: var(--c-td);  background: var(--c-td-bg); }
+    .tag-TRAP { color: var(--c-trap); background: var(--c-trap-bg); }
+
+    .fill-EM  { background: var(--c-em); }
+    .fill-SOM { background: var(--c-som); }
+    .fill-FM  { background: var(--c-fm); }
+    .fill-HT  { background: var(--c-ht); }
+    .fill-TD  { background: var(--c-td); }
+
+    /* ==========================================================================
+       CONTROLS TOOLBAR
+       ========================================================================== */
+    .toolbar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.25rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .tab-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 0.75rem;
+    }
+
+    .tab-btn {
+      padding: 0.44rem 0.78rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover { background: var(--bg-muted); color: var(--text-primary); }
+    .tab-btn.active { background: var(--accent); color: #ffffff; }
+    [data-theme="dark"] .tab-btn.active { color: #0b1120; }
+
+    .tab-divider {
+      width: 1px;
+      background: var(--border-strong);
+      margin: 0.15rem 0.35rem;
+      align-self: stretch;
+    }
+
+    .tab-btn.practice-tab {
+      border: 1px solid var(--practice-border);
+      background: var(--practice-bg);
+      color: var(--practice-accent);
+      font-weight: 700;
+    }
+    .tab-btn.practice-tab:hover {
+      filter: brightness(0.96);
+    }
+    .tab-btn.practice-tab.active {
+      background: var(--practice-border);
+      border-color: var(--practice-border);
+      color: #ffffff;
+    }
+    [data-theme="dark"] .tab-btn.practice-tab.active {
+      color: #0b1120;
+    }
+
+    .practice-pill-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.18rem 0.62rem;
+      border-radius: 999px;
+      border: 1px solid var(--practice-border);
+      background: var(--practice-bg);
+      color: var(--practice-accent);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .practice-pill-indicator:hover {
+      filter: brightness(0.96);
+    }
+
+    .practice-disclaimer {
+      background: var(--practice-bg);
+      border: 2px solid var(--practice-border);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1.15rem;
+      margin-bottom: 1rem;
+      color: var(--text-primary);
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+    .practice-disclaimer strong {
+      color: var(--practice-accent);
+      display: block;
+      font-size: 0.92rem;
+      margin-bottom: 0.25rem;
+      letter-spacing: 0.01em;
+    }
+
+    .practice-subfilters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .q-practice-badge {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      padding: 0.14rem 0.5rem;
+      border-radius: 4px;
+      background: var(--practice-bg);
+      color: var(--practice-accent);
+      border: 1px solid var(--practice-border);
+    }
+
+    .q-card.practice-card {
+      border-left: 4px solid var(--practice-border);
+    }
+
+    .drill-mode-bar {
+      display: flex;
+      gap: 0.45rem;
+      margin-bottom: 0.85rem;
+      padding: 0.35rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+    }
+    .drill-mode-btn {
+      flex: 1;
+      padding: 0.45rem 0.65rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      transition: all 0.15s ease;
+    }
+    .drill-mode-btn.active-verified {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    [data-theme="dark"] .drill-mode-btn.active-verified { color: #0b1120; }
+    .drill-mode-btn.active-practice {
+      background: var(--practice-border);
+      color: #ffffff;
+    }
+    [data-theme="dark"] .drill-mode-btn.active-practice { color: #0b1120; }
+
+    .drill-origin-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.55rem;
+    }
+    .drill-origin-verified {
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid var(--success);
+    }
+    .drill-origin-practice {
+      background: var(--practice-bg);
+      color: var(--practice-accent);
+      border: 1px solid var(--practice-border);
+    }
+
+    .print-only-appendix {
+      display: none;
+    }
+
+    .filter-search-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .status-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .pill-btn {
+      padding: 0.36rem 0.72rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .pill-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .pill-btn.new-pill.active { background: var(--new-badge-bg); border-color: var(--new-badge); color: var(--new-badge); }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 260px;
+      max-width: 420px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.5rem 2.1rem 0.5rem 0.85rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      font-size: 0.87rem;
+    }
+
+    .search-box input:focus { outline: none; border-color: var(--accent); background: var(--bg-surface); }
+
+    .clear-search {
+      position: absolute;
+      right: 0.45rem;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 1rem;
+      padding: 0.2rem 0.4rem;
+      display: none;
+    }
+    .clear-search.visible { display: inline-block; }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem;
+      padding-top: 0.35rem;
+      border-top: 1px dashed var(--border-color);
+    }
+
+    .action-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .results-info { font-size: 0.82rem; color: var(--text-muted); font-weight: 500; }
+
+    /* ==========================================================================
+       SUBJECT SECTIONS & COLLAPSIBLE SUBTOPICS
+       ========================================================================== */
+    .subject-block { margin-bottom: 1.75rem; }
+
+    .subject-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin: 0 0 0.75rem;
+      padding: 0.65rem 1rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-left: 5px solid var(--accent);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .subject-banner.banner-EM  { border-left-color: var(--c-em); }
+    .subject-banner.banner-SOM { border-left-color: var(--c-som); }
+    .subject-banner.banner-FM  { border-left-color: var(--c-fm); }
+    .subject-banner.banner-HT  { border-left-color: var(--c-ht); }
+    .subject-banner.banner-TD  { border-left-color: var(--c-td); }
+    .subject-banner.banner-TRAP { border-left-color: var(--c-trap); }
+
+    .subject-banner h2 { margin: 0; font-size: 1.08rem; font-weight: 800; }
+    .subject-banner span { font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); font-weight: 600; }
+
+    .subtopic-group {
+      margin-bottom: 0.85rem;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .subtopic-header {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.72rem 1rem;
+      border: none;
+      background: var(--bg-subtle);
+      text-align: left;
+      font-size: 0.91rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .subtopic-header:hover { background: var(--bg-muted); }
+    .subtopic-header.collapsed { border-bottom: none; }
+
+    .subtopic-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .chevron { display: inline-block; transition: transform 0.2s ease; font-size: 0.85rem; }
+    .subtopic-header.collapsed .chevron { transform: rotate(-90deg); }
+
+    .subtopic-body { padding: 0.75rem; display: flex; flex-direction: column; gap: 0.65rem; }
+    .subtopic-body.hidden { display: none; }
+
+    /* ==========================================================================
+       QUESTION CARDS
+       ========================================================================== */
+    .q-card {
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1.05rem;
+      background: var(--bg-surface);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .q-card.mastered { border-color: rgba(5, 150, 105, 0.35); background: var(--success-soft); }
+    .q-card.flagged { border-left: 4px solid var(--warning); }
+
+    .q-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .q-badges { display: flex; align-items: center; gap: 0.42rem; flex-wrap: wrap; }
+
+    .q-id {
+      font-family: var(--font-mono);
+      font-size: 0.77rem;
+      font-weight: 700;
+      padding: 0.15rem 0.48rem;
+      border-radius: 5px;
+      background: var(--bg-muted);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+    }
+
+    .q-subj-tag {
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 0.15rem 0.48rem;
+      border-radius: 5px;
+    }
+
+    .q-new-badge {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 0.14rem 0.45rem;
+      border-radius: 4px;
+      background: var(--new-badge-bg);
+      color: var(--new-badge);
+    }
+
+    .q-source-pill {
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      padding: 0.14rem 0.52rem;
+      border-radius: 999px;
+    }
+
+    .q-controls { display: flex; align-items: center; gap: 0.42rem; }
+
+    .q-check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 0.26rem 0.52rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .q-check-label input { accent-color: var(--success); width: 15px; height: 15px; margin: 0; cursor: pointer; }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+      padding: 0.26rem 0.52rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .icon-btn.flagged-active { background: var(--warning-soft); border-color: var(--warning); color: var(--warning); }
+    .icon-btn.has-note { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+
+    .q-text { font-size: 0.95rem; font-weight: 500; color: var(--text-primary); margin: 0; }
+
+    .q-subs {
+      margin: 0.48rem 0 0 1.25rem;
+      padding: 0;
+      color: var(--text-secondary);
+      font-size: 0.91rem;
+    }
+
+    .q-subs li { margin-bottom: 0.26rem; }
+    .q-subs li:last-child { margin-bottom: 0; }
+
+    /* Whiteboard Notes */
+    .notes-panel {
+      margin-top: 0.68rem;
+      padding-top: 0.62rem;
+      border-top: 1px dashed var(--border-strong);
+      display: none;
+    }
+    .notes-panel.open { display: block; }
+    .notes-panel label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 0.28rem;
+    }
+    .notes-panel textarea {
+      width: 100%;
+      min-height: 70px;
+      padding: 0.52rem 0.68rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      font-size: 0.85rem;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    .notes-panel textarea:focus { outline: none; border-color: var(--accent); background: var(--bg-surface); }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1.5rem;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       MODALS (MOCK DRILL WITH TIMER & RESET CONFIRMATION)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 1000;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 700px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      padding: 1.35rem 1.5rem;
+    }
+    .modal-dialog.small { max-width: 440px; }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding-bottom: 0.72rem;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 0.95rem;
+    }
+    .modal-header h3 { margin: 0; font-size: 1.05rem; font-weight: 800; }
+
+    .close-modal {
+      border: none;
+      background: var(--bg-muted);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 1.15rem;
+      line-height: 1;
+      color: var(--text-secondary);
+    }
+    .close-modal:hover { background: var(--danger-soft); color: var(--danger); }
+
+    .drill-timer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.6rem 0.9rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .timer-display {
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+
+    .timer-controls { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+    .drill-subtopic { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; margin-bottom: 0.55rem; }
+
+    .drill-question-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.05rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .drill-reveal-box {
+      display: none;
+      margin-bottom: 0.9rem;
+      padding: 0.75rem 0.95rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-muted);
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+    .drill-reveal-box.open { display: block; }
+
+    .modal-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border-color);
+    }
+    .modal-footer-group { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      background: var(--text-primary);
+      color: var(--bg-surface);
+      padding: 0.7rem 1.05rem;
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 1200;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* ==========================================================================
+       VERIFIED SOURCES FOOTER (37 CANDIDATE ACCOUNTS)
+       ========================================================================== */
+    .sources-footer {
+      margin-top: 2.25rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sources-toggle {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.95rem 1.25rem;
+      border: none;
+      background: var(--bg-subtle);
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      text-align: left;
+    }
+    .sources-toggle:hover { background: var(--bg-muted); }
+
+    .sources-content {
+      padding: 1.15rem 1.25rem 1.4rem;
+      border-top: 1px solid var(--border-color);
+      display: none;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+    .sources-content.open { display: block; }
+
+    .sources-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.15rem;
+    }
+    .sources-group h4 {
+      margin: 0 0 0.5rem;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+    }
+    .sources-group ul { margin: 0; padding-left: 1.1rem; }
+    .sources-group li { margin-bottom: 0.28rem; }
+
+    /* ==========================================================================
+       PRINT STYLESHEET (@media print)
+       ========================================================================== */
+    @media print {
+      :root, [data-theme="dark"] {
+        --bg-page: #ffffff;
+        --bg-surface: #ffffff;
+        --bg-subtle: #ffffff;
+        --bg-muted: #f3f4f6;
+        --text-primary: #000000;
+        --text-secondary: #111827;
+        --text-muted: #4b5563;
+        --border-color: #d1d5db;
+        --border-strong: #9ca3af;
+      }
+      body { background: #ffffff !important; color: #000000 !important; font-size: 10pt; }
+      .container { max-width: 100%; padding: 0; }
+      .toolbar, .header-actions, .subject-cards, .q-controls, .modal-backdrop, .chevron, .toast { display: none !important; }
+      .app-header { box-shadow: none; border: none; border-bottom: 2px solid #000; border-radius: 0; padding: 0 0 0.7rem; margin-bottom: 1rem; }
+      .overall-progress { border: 1px solid #d1d5db; padding: 0.45rem 0.7rem; margin-bottom: 0; }
+      .subtopic-group { box-shadow: none; border: none; margin-bottom: 0.7rem; }
+      .subtopic-body.hidden { display: flex !important; }
+      .subtopic-header { background: #f3f4f6 !important; border: 1px solid #9ca3af !important; padding: 0.45rem 0.7rem; page-break-after: avoid; }
+      .subject-banner { box-shadow: none; border: 1px solid #000; border-left: 5px solid #000 !important; page-break-after: avoid; }
+      .q-card { page-break-inside: avoid; break-inside: avoid; border: 1px solid #d1d5db !important; background: #ffffff !important; padding: 0.6rem 0.75rem; }
+      .sources-content { display: block !important; }
+      .print-only-appendix {
+        display: block !important;
+        page-break-before: always;
+        break-before: page;
+        margin-top: 1rem;
+      }
+      .print-appendix-banner {
+        border: 2px solid #000;
+        padding: 0.65rem 0.85rem;
+        margin-bottom: 0.9rem;
+        background: #f3f4f6 !important;
+      }
+      .print-appendix-banner h2 {
+        margin: 0 0 0.25rem;
+        font-size: 1.1rem;
+      }
+      .print-appendix-banner p {
+        margin: 0;
+        font-size: 0.85rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .app-header { padding: 1.05rem; }
+      .toolbar { padding: 0.85rem; }
+      .q-card { padding: 0.82rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- ====================================================================
+         TOP DASHBOARD HEADER
+         ==================================================================== -->
+    <header class="app-header">
+      <div class="header-top">
+        <div class="title-group">
+          <span class="header-badge">BARC OCES / DGFS &bull; Mechanical Engineering</span>
+          <h1>BARC OCES/DGFS Mechanical Engineering — Complete Verified Interview Question Bank (183 Questions | 37 Candidate Accounts)</h1>
+          <p>37 Verified First-Person Candidate Accounts | YouTube + Quora + Reddit | 5 Core Subjects</p>
+        </div>
+        <div class="header-actions">
+          <button type="button" id="headerMockDrillBtn" class="btn btn-primary">&#127922; Mock Drill</button>
+          <button type="button" id="exportJsonBtn" class="btn">&#128190; Export Notes/Progress JSON</button>
+          <button type="button" id="printBtn" class="btn">&#128424; Print / Save PDF</button>
+          <button type="button" id="themeToggle" class="btn" aria-label="Toggle dark or light theme">
+            <span id="themeIcon" aria-hidden="true">&#9790;</span>
+            <span id="themeLabel">Dark Mode</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Overall Mastery Progress -->
+      <div class="overall-progress" aria-label="Overall mastery progress">
+        <div class="progress-meta">
+          <span>Verified Bank Mastery Progress</span>
+          <div class="progress-stats-right">
+            <span id="overallCount">Verified Bank: 0 / 183</span>
+            <span id="overallPercent">0%</span>
+            <button type="button" id="practiceProgressPill" class="practice-pill-indicator" title="Jump to Unreported High-Yield Practice Topics">
+              Practice Topics: 0 / 30
+            </button>
+          </div>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="183" aria-valuenow="0" id="overallProgressBar">
+          <div class="progress-fill" id="overallFill"></div>
+        </div>
+      </div>
+
+      <!-- 5 Clickable Subject Summary Cards -->
+      <div class="subject-cards" id="subjectCards" role="group" aria-label="Subject progress cards"></div>
+    </header>
+
+    <!-- ====================================================================
+         FILTER & SEARCH TOOLBAR
+         ==================================================================== -->
+    <section class="toolbar" aria-label="Filter and search controls">
+      <div class="tab-row" id="subjectTabs" role="tablist" aria-label="Subject filter tabs"></div>
+
+      <div class="filter-search-row">
+        <div class="status-pills" id="statusPills" role="group" aria-label="Status filters">
+          <button type="button" class="pill-btn active" data-status="all">All (183)</button>
+          <button type="button" class="pill-btn" data-status="remaining">Remaining</button>
+          <button type="button" class="pill-btn" data-status="mastered">Mastered</button>
+          <button type="button" class="pill-btn" data-status="flagged">&#9733; Flagged</button>
+          <button type="button" class="pill-btn new-pill" data-status="new">&#10024; Newly Added (27)</button>
+        </div>
+
+        <div class="search-box">
+          <input type="search" id="searchInput" placeholder="Search keyword, source, or Q-number (e.g. Q169, Mohr, Rankine, Ishtdev)..." aria-label="Search questions" />
+          <button type="button" id="clearSearchBtn" class="clear-search" aria-label="Clear search">&times;</button>
+        </div>
+      </div>
+
+      <div class="actions-row">
+        <div class="action-buttons">
+          <button type="button" id="toggleExpandBtn" class="btn">Collapse All Topics</button>
+          <button type="button" id="resetBtn" class="btn btn-danger">Reset Progress</button>
+        </div>
+        <div class="results-info" id="resultsInfo">Showing 183 of 183 questions</div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         MAIN QUESTION BANK
+         ==================================================================== -->
+    <main id="questionContainer" aria-live="polite"></main>
+
+    <!-- Print-Only Appendix (Always prints after the 183 Verified Questions) -->
+    <section id="printPracticeAppendix" class="print-only-appendix" aria-hidden="true"></section>
+
+    <!-- ====================================================================
+         VERIFIED CANDIDATE SOURCES FOOTER (37 ACCOUNTS)
+         ==================================================================== -->
+    <footer class="sources-footer">
+      <button type="button" id="sourcesToggle" class="sources-toggle" aria-expanded="false" aria-controls="sourcesContent">
+        <span>Verified Candidate Sources — 37 First-Person Accounts (YouTube + Quora + Reddit)</span>
+        <span class="chevron" id="sourcesChevron">&#9662;</span>
+      </button>
+      <div class="sources-content" id="sourcesContent">
+        <div class="sources-grid">
+          <div class="sources-group">
+            <h4>YouTube — Mechanical Pantomath Series (14)</h4>
+            <ul>
+              <li>Mechanical Pantomath Interview-1 through Interview-7 (7 distinct candidates)</li>
+              <li>Mechanical Pantomath Interview-8 through Interview-14 (7 distinct candidates)</li>
+            </ul>
+          </div>
+          <div class="sources-group">
+            <h4>YouTube — Named Candidate Accounts (14)</h4>
+            <ul>
+              <li>Ashish Ranjan (2017)</li>
+              <li>Krishnendu Pal (2020) &bull; Ashok Kumar (2020)</li>
+              <li>Manish Mishra (2020) &bull; Vedith Reddy (2020)</li>
+              <li>Ishtdev Pandit (2020) &bull; Vasu Srivastava (2020)</li>
+              <li>Monirul Hassan (2020) &bull; Krishna Kumar Dwivedi (2020/2021)</li>
+              <li>Ayush Umang (2022) &bull; Pramesh Doi (2024)</li>
+              <li>Shubham Sinha &amp; Sachin Ramesh (GATE Wallah, 2024)</li>
+              <li>Anirban Singha (AIR 1, 2025) &bull; Abhishek Yadav (2026)</li>
+            </ul>
+          </div>
+          <div class="sources-group">
+            <h4>Written Accounts — Quora, Scribd &amp; Reddit (9)</h4>
+            <ul>
+              <li>Rushi Kariya (Scribd Transcript, May 2023)</li>
+              <li>Abhinav Dubey (Quora, Selected 2018)</li>
+              <li>Deshdeepak Gangwar (Quora, 2020)</li>
+              <li>Vivek Mishra (Quora)</li>
+              <li>Quora Mechanical Candidate Accounts (2014, 2017, May 2018, 2019, 2023)</li>
+              <li>Reddit r/GATEtard Mechanical Candidate (May 2026)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ====================================================================
+       WHITEBOARD MOCK DRILL MODAL (WITH INTERACTIVE TIMER)
+       ==================================================================== -->
+  <div class="modal-backdrop" id="drillModal" role="dialog" aria-modal="true" aria-labelledby="drillModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="drillModalTitle">Whiteboard Mock Drill</h3>
+        <button type="button" class="close-modal" id="closeDrillModal" aria-label="Close mock drill">&times;</button>
+      </div>
+
+      <!-- Mode Selector Toggle: Verified (183) vs Unreported Practice (30) -->
+      <div class="drill-mode-bar" role="group" aria-label="Mock drill question pool">
+        <button type="button" class="drill-mode-btn active-verified" id="drillModeVerifiedBtn">
+          Verified Questions Only (183)
+        </button>
+        <button type="button" class="drill-mode-btn" id="drillModePracticeBtn">
+          Unreported Practice Only (30)
+        </button>
+      </div>
+
+      <!-- Interactive Elapsed / Countdown Timer -->
+      <div class="drill-timer-bar">
+        <div>
+          <div style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:var(--text-muted);" id="timerModeLabel">Elapsed Time</div>
+          <div class="timer-display" id="timerDisplay">00:00</div>
+        </div>
+        <div class="timer-controls">
+          <button type="button" class="btn" id="timerStartPauseBtn">&#9654; Start</button>
+          <button type="button" class="btn" id="timerResetBtn">Reset</button>
+          <button type="button" class="btn" id="timerModeBtn">Mode: 5-Min Countdown</button>
+        </div>
+      </div>
+
+      <div id="drillBody"></div>
+
+      <div style="margin-bottom:0.85rem;">
+        <button type="button" class="btn" id="drillRevealBtn">&#128065; Reveal Source &amp; My Notes</button>
+      </div>
+      <div class="drill-reveal-box" id="drillRevealBox"></div>
+
+      <div class="modal-footer">
+        <div class="modal-footer-group">
+          <button type="button" class="btn" id="drillMasterBtn">Mark Mastered</button>
+          <button type="button" class="btn" id="drillFlagBtn">&#9734; Flag for Revision</button>
+        </div>
+        <button type="button" class="btn btn-primary" id="drillNextBtn">Next Random Question &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       RESET CONFIRMATION MODAL (NO NATIVE confirm())
+       ==================================================================== -->
+  <div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="modal-dialog small">
+      <div class="modal-header">
+        <h3 id="resetModalTitle">Reset All Progress?</h3>
+        <button type="button" class="close-modal" id="closeResetModal" aria-label="Close reset dialog">&times;</button>
+      </div>
+      <p style="margin: 0 0 1.2rem; font-size: 0.92rem; color: var(--text-secondary);">
+        This will permanently clear all <strong>Mastered</strong> checkmarks, <strong>Flagged</strong> bookmarks, and saved <strong>Whiteboard Notes</strong> from this browser.
+      </p>
+      <div class="modal-footer" style="justify-content: flex-end;">
+        <button type="button" class="btn" id="cancelResetBtn">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmResetBtn" style="background: var(--danger); color: #fff; border-color: var(--danger);">Yes, Reset Everything</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ------------------------------------------------------------------
+         SUBJECT METADATA (EXACT COUNTS = 183)
+         ------------------------------------------------------------------ */
+      const SUBJECTS = [
+        { code: "EM",  name: "Engineering Mechanics", total: 16 },
+        { code: "SOM", name: "Strength of Materials", total: 58 },
+        { code: "FM",  name: "Fluid Mechanics",       total: 40 },
+        { code: "HT",  name: "Heat Transfer",         total: 39 },
+        { code: "TD",  name: "Thermodynamics",        total: 30 }
+      ];
+
+      const PRACTICE_SUBJECTS = [
+        { code: "ALL",  name: "All Practice", total: 30 },
+        { code: "EM",   name: "Engineering Mechanics", total: 5 },
+        { code: "SOM",  name: "Strength of Materials", total: 6 },
+        { code: "FM",   name: "Fluid Mechanics", total: 6 },
+        { code: "HT",   name: "Heat Transfer", total: 6 },
+        { code: "TD",   name: "Thermodynamics", total: 5 },
+        { code: "TRAP", name: "Panel Traps: Math & Project", total: 2 }
+      ];
+
+      /* ------------------------------------------------------------------
+         ALL 30 UNREPORTED HIGH-YIELD PRACTICE TOPICS (STRICTLY SEGREGATED)
+         ------------------------------------------------------------------ */
+      const PRACTICE_QUESTIONS = [
+        // === Engineering Mechanics (5) ===
+        { id: "P-EM-01", subject: "EM", topic: "Rolling Without Slipping on an Incline",
+          text: "A solid cylinder, a hollow cylinder, and a solid sphere of identical mass m and outer radius R are released from rest simultaneously at the top of a rough inclined plane of angle &theta;.",
+          sub: [
+            "(a) Derive the minimum static friction coefficient &mu;<sub>s</sub> required for pure rolling for each body and determine which reaches the bottom first.",
+            "(b) Explain what happens to acceleration, friction force magnitude/direction, and mechanical energy dissipation if &mu;<sub>s</sub> falls below the critical value.",
+            "(c) How does the direction of static friction change if a driving torque vs. a braking torque is applied to a wheel on flat ground?"
+          ] },
+        { id: "P-EM-02", subject: "EM", topic: "Trusses & Zero-Force Members",
+          text: "Given a pin-jointed plane truss carrying vertical and horizontal loads:",
+          sub: [
+            "(a) State the physical equilibrium rules for spotting zero-force members by inspection without writing full truss equations.",
+            "(b) If a zero-force member carries zero load under nominal design loading, why is it still built into real bridges, cranes, and towers?",
+            "(c) Explain when you should prefer the Method of Sections over the Method of Joints, and why truss members are idealized as two-force members."
+          ] },
+        { id: "P-EM-03", subject: "EM", topic: "Principle of Virtual Work",
+          text: "Consider a hinged scissor-lift or symmetric four-bar linkage carrying a vertical weight W balanced by a horizontal force P.",
+          sub: [
+            "(a) Derive the equilibrium relation between P and W using the Principle of Virtual Work.",
+            "(b) Explain physically why internal constraint forces (ideal pin reactions, inextensible cord tensions) vanish from the virtual work equation.",
+            "(c) When does the standard virtual work formulation fail (e.g., sliding dry friction or deformable supports), and how is stability checked using potential energy d<sup>2</sup>V/d&theta;<sup>2</sup>?"
+          ] },
+        { id: "P-EM-04", subject: "EM", topic: "Oblique Impact & Coefficient of Restitution",
+          text: "A smooth sphere strikes a rigid smooth wall (or another moving sphere) obliquely at angle &alpha; with coefficient of restitution e.",
+          sub: [
+            "(a) Derive the post-impact velocity components along the line of impact and tangent plane, the rebound angle &beta;, and the fraction of kinetic energy lost.",
+            "(b) Analyze the limiting cases e = 1 (elastic) and e = 0 (perfectly plastic).",
+            "(c) How does adding wall friction change the rebound angle and induce spin?"
+          ] },
+        { id: "P-EM-05", subject: "EM", topic: "Instantaneous Center of Rotation & Rolling Kinematics",
+          text: "A wheel of radius R rolls without slipping on flat ground with center velocity v<sub>c</sub> and constant angular speed &omega;.",
+          sub: [
+            "(a) Sketch the velocity vector distribution along the vertical diameter (ground contact point, center, and top point) using the Instantaneous Center of Zero Velocity.",
+            "(b) Even though the instantaneous velocity of the bottom contact point is zero, is its acceleration zero? Derive its exact acceleration vector and explain physically."
+          ] },
+
+        // === Strength of Materials (6) ===
+        { id: "P-SOM-01", subject: "SOM", topic: "Combined Bending & Torsion in a Power Shaft",
+          text: "A solid circular steel shaft of diameter d transmits steady torque T while simultaneously supporting a bending moment M from an overhung pulley.",
+          sub: [
+            "(a) Sketch the 2D stress element at the critical outer fiber and derive the principal stresses &sigma;<sub>1</sub>, &sigma;<sub>2</sub> and maximum shear stress &tau;<sub>max</sub>.",
+            "(b) Derive the equivalent bending moment M<sub>e</sub> and equivalent torque T<sub>e</sub> expressions.",
+            "(c) Compare the required shaft diameter predicted by Rankine, Tresca, and von Mises failure theories for ductile steel vs. brittle cast iron."
+          ] },
+        { id: "P-SOM-02", subject: "SOM", topic: "Castigliano's Theorem & Curved-Beam Strain Energy",
+          text: "Consider a thin quarter-circle cantilever ring of radius R and flexural rigidity EI carrying a vertical point load P at its free tip.",
+          sub: [
+            "(a) State Castigliano's First and Second Theorems and the exact linearity assumption required for them to hold (contrast with Crotti–Engesser for nonlinear materials).",
+            "(b) Derive both the vertical and horizontal deflections at the free tip using Castigliano's theorem (using the dummy-load method for horizontal deflection)."
+          ] },
+        { id: "P-SOM-03", subject: "SOM", topic: "Shear Center & Unsymmetrical Bending",
+          text: "A thin-walled open C-channel cantilever beam is loaded vertically downward through its cross-sectional centroid.",
+          sub: [
+            "(a) Sketch the transverse shear flow distribution through the flanges and web, and prove physically why the beam twists as well as bends.",
+            "(b) Locate the shear center qualitatively (why does it lie outside the cross-section behind the web?) and explain why closed hollow sections resist twisting far better than open sections.",
+            "(c) In unsymmetrical bending when the load plane does not coincide with a principal axis of inertia, show how to find the tilted orientation of the neutral axis."
+          ] },
+        { id: "P-SOM-04", subject: "SOM", topic: "Mohr's Circle for Strain & Strain Rosettes",
+          text: "A 45&deg; rectangular strain rosette (three gauges at 0&deg;, 45&deg;, and 90&deg;) is bonded to the free outer surface of a steel pressure vessel.",
+          sub: [
+            "(a) Explain why &gamma;<sub>xy</sub> / 2 (and not &gamma;<sub>xy</sub>) must be plotted on the vertical axis of Mohr's circle for strain.",
+            "(b) Show how to compute &gamma;<sub>xy</sub>, principal strains &epsilon;<sub>1</sub>, &epsilon;<sub>2</sub>, and principal directions from the three gauge readings (&epsilon;<sub>a</sub>, &epsilon;<sub>b</sub>, &epsilon;<sub>c</sub>).",
+            "(c) Convert the measured principal strains into principal stresses under plane stress using Generalized Hooke's Law—and explain why out-of-plane strain &epsilon;<sub>z</sub> is non-zero even though &sigma;<sub>z</sub> = 0."
+          ] },
+        { id: "P-SOM-05", subject: "SOM", topic: "Fatigue, S–N Curve & Mean Stress Criteria",
+          text: "A rotating shaft or vibrating bracket undergoes cyclic fluctuating stress with mean stress &sigma;<sub>m</sub> &ne; 0 and alternating stress &sigma;<sub>a</sub> &ne; 0.",
+          sub: [
+            "(a) Draw the S–N curves for ferrous steel versus aluminum on the same log–log plot and explain why steel exhibits a distinct endurance limit while aluminum does not.",
+            "(b) Plot Soderberg, Goodman, and Gerber failure boundaries on a &sigma;<sub>a</sub> vs. &sigma;<sub>m</sub> diagram—which is most conservative, and why does a compressive mean stress affect fatigue differently from a tensile mean stress?",
+            "(c) Explain the roles of stress concentration factor K<sub>t</sub>, notch sensitivity q, and surface finish on fatigue life."
+          ] },
+        { id: "P-SOM-06", subject: "SOM", topic: "Curved Beams (Winkler–Bach Theory)",
+          text: "Consider a thick crane hook subjected to a pure bending moment M.",
+          sub: [
+            "(a) Explain physically why the straight-beam flexure formula &sigma; = My/I severely underpredicts the inner-fiber stress when radius of curvature R is comparable to section depth h.",
+            "(b) Explain why the neutral axis shifts inward toward the center of curvature and sketch the hyperbolic bending stress distribution across the cross-section."
+          ] },
+
+        // === Fluid Mechanics (6) ===
+        { id: "P-FM-01", subject: "FM", topic: "Stream Function, Velocity Potential & Irrotationality",
+          text: "Consider steady 2D incompressible flow with velocity field (u, v).",
+          sub: [
+            "(a) Define stream function &psi; and velocity potential &phi;, and prove why existence of &psi; automatically satisfies continuity while existence of &phi; requires irrotational flow (&nabla; &times; V = 0).",
+            "(b) Prove that lines of constant &psi; and lines of constant &phi; intersect orthogonally everywhere.",
+            "(c) Can a viscous (rotational) 2D incompressible flow possess a stream function &psi; even when no velocity potential &phi; exists? Explain."
+          ] },
+        { id: "P-FM-02", subject: "FM", topic: "Boundary-Layer Separation & Adverse Pressure Gradient",
+          text: "Consider external flow over a curved surface (cylinder or airfoil).",
+          sub: [
+            "(a) Evaluate the boundary-layer momentum equation at the solid wall (y = 0) to obtain &mu;(&part;<sup>2</sup>u/&part;y<sup>2</sup>)|<sub>y=0</sub> = dP/dx, and prove why flow separation can ONLY occur in an adverse pressure gradient (dP/dx &gt; 0).",
+            "(b) Sketch velocity profiles in favorable (dP/dx &lt; 0), zero, impending-separation (&part;u/&part;y|<sub>0</sub> = 0), and separated reverse-flow regions, marking the inflection point.",
+            "(c) Explain physically why a turbulent boundary layer resists separation longer than a laminar one (e.g., why golf balls have dimples)."
+          ] },
+        { id: "P-FM-03", subject: "FM", topic: "Moody Chart, Wall Roughness & Pipe Networks",
+          text: "Sketch the Moody chart (log f vs. log Re for varying relative roughness &epsilon;/D).",
+          sub: [
+            "(a) Explain physically why laminar Darcy friction factor f = 64/Re is completely independent of wall roughness.",
+            "(b) Explain why f becomes independent of Reynolds number in the fully rough turbulent zone (connecting roughness height &epsilon; to viscous sublayer thickness &delta;<sub>v</sub>).",
+            "(c) State the head-loss and discharge conservation rules for solving pipes in series versus pipes in parallel."
+          ] },
+        { id: "P-FM-04", subject: "FM", topic: "Dimensional Analysis & Buckingham &Pi; Theorem",
+          text: "Explain why dimensional analysis is foundational to experimental fluid mechanics.",
+          sub: [
+            "(a) Apply Buckingham &Pi; theorem to derive the dimensionless groups governing pressure drop &Delta;P in a rough pipe (or drag force F<sub>D</sub> on a submerged sphere).",
+            "(b) Distinguish geometric, kinematic, and dynamic similarity, and explain why you cannot simultaneously match both Reynolds number and Froude number in a scaled ship-model test using water."
+          ] },
+        { id: "P-FM-05", subject: "FM", topic: "Centrifugal Pump Cavitation & NPSH",
+          text: "Explain the physical mechanism of cavitation in a centrifugal pump and why vapor-bubble collapse causes severe impeller pitting and noise.",
+          sub: [
+            "(a) Define Net Positive Suction Head Available (NPSH<sub>A</sub>) and Required (NPSH<sub>R</sub>), and write the expression for NPSH<sub>A</sub> from Bernoulli's equation on the suction side.",
+            "(b) How does NPSH<sub>A</sub> change if (i) water temperature increases, (ii) the pump is moved to a high-altitude hill station, or (iii) the suction valve is throttled? Why must flow throttling always be done on the discharge side?"
+          ] },
+        { id: "P-FM-06", subject: "FM", topic: "Water Hammer & Surge Transients",
+          text: "A valve at the downstream end of a long water pipeline carrying flow at velocity V<sub>0</sub> is closed instantaneously.",
+          sub: [
+            "(a) Explain physically how the water hammer pressure wave propagates and reflects between the valve and the upstream reservoir.",
+            "(b) Derive the Joukowsky pressure rise &Delta;P = &rho;cV<sub>0</sub> from momentum conservation across the wave front, and explain how pipe-wall elasticity modifies wave speed c.",
+            "(c) Differentiate rapid vs. slow valve closure (comparing closure time t<sub>c</sub> to 2L/c) and list practical surge-protection methods."
+          ] },
+
+        // === Heat Transfer (6) ===
+        { id: "P-HT-01", subject: "HT", topic: "Extended Surfaces (Fins) — Efficiency vs. Effectiveness",
+          text: "Derive the 1D steady-state temperature profile for a uniform pin fin with an insulated tip versus an infinitely long fin, and sketch both on the same T–x graph.",
+          sub: [
+            "(a) Define fin efficiency &eta;<sub>f</sub> and fin effectiveness &epsilon;<sub>f</sub>, and state the physical difference between them.",
+            "(b) Prove using &epsilon;<sub>f</sub> why adding metal fins to a wall exposed to boiling water (very high h) is usually ineffective or counterproductive, whereas fins are highly effective on the air/gas side."
+          ] },
+        { id: "P-HT-02", subject: "HT", topic: "Radiation View Factors & Radiation Shields",
+          text: "Define the radiation view factor F<sub>ij</sub> and state the reciprocity and summation rules.",
+          sub: [
+            "(a) Find F<sub>12</sub>, F<sub>21</sub>, and F<sub>22</sub> for a small convex sphere (1) enclosed inside a larger concentric sphere (2).",
+            "(b) Draw the radiosity thermal resistance network (surface resistance + space resistance) for two infinite gray parallel plates, and prove why inserting N identical radiation shields reduces net radiative heat transfer by a factor of (N + 1)."
+          ] },
+        { id: "P-HT-03", subject: "HT", topic: "Pool Boiling — Nukiyama Curve & Burnout (CHF)",
+          text: "Sketch the complete pool boiling curve (log q&Prime; vs. log &Delta;T<sub>e</sub> = T<sub>w</sub> &minus; T<sub>sat</sub>) labeling natural convection, onset of nucleate boiling (ONB), Critical Heat Flux (CHF), transition boiling, Leidenfrost point, and film boiling.",
+          sub: [
+            "(a) Explain physically why heat flux drops in the transition boiling regime even though wall temperature increases.",
+            "(b) Contrast what happens when heat flux exceeds CHF in a heat-flux-controlled system (nuclear fuel rod or electric heater wire — burnout jump) versus a temperature-controlled system (steam-condensing tube)."
+          ] },
+        { id: "P-HT-04", subject: "HT", topic: "Filmwise vs. Dropwise Condensation",
+          text: "Compare filmwise and dropwise condensation physically and explain why dropwise condensation gives up to 10&times; higher heat transfer coefficients.",
+          sub: [
+            "(a) Using Nusselt film-condensation scaling on vertical plates vs. horizontal tubes, explain why industrial steam condensers use horizontal tube banks rather than long vertical tubes.",
+            "(b) Explain physically why even a tiny fraction (1–2%) of non-condensable air leaking into a steam condenser drastically drops condensation heat transfer."
+          ] },
+        { id: "P-HT-05", subject: "HT", topic: "Heat Exchanger &epsilon;–NTU Method & Limiting Cases",
+          text: "When must you use the &epsilon;–NTU method instead of the LMTD method in heat exchanger analysis?",
+          sub: [
+            "(a) Sketch effectiveness &epsilon; vs. NTU for both parallel-flow and counter-flow exchangers as heat-capacity ratio C<sub>r</sub> = C<sub>min</sub>/C<sub>max</sub> varies from 0 (phase-change condenser/evaporator) to 1 (balanced exchanger).",
+            "(b) Explain why both parallel-flow and counter-flow give identical &epsilon; = 1 &minus; exp(&minus;NTU) when C<sub>r</sub> = 0, and why parallel flow can never exceed &epsilon; = 0.5 when C<sub>r</sub> = 1."
+          ] },
+        { id: "P-HT-06", subject: "HT", topic: "Biot Number vs. Nusselt Number & Heisler Charts",
+          text: "Both Bi = hL<sub>c</sub>/k<sub>solid</sub> and Nu = hL/k<sub>fluid</sub> have identical dimensionless form—explain their completely different physical meanings!",
+          sub: [
+            "(a) Why is Bi &lt; 0.1 the criterion for lumped-capacitance transient conduction?",
+            "(b) When Bi &gt; 0.1, sketch the spatial temperature profile inside a cooling slab at small vs. large Fourier number Fo = &alpha;t/L<sub>c</sub><sup>2</sup>, and explain the physical meaning of Fourier number."
+          ] },
+
+        // === Thermodynamics (5) ===
+        { id: "P-TD-01", subject: "TD", topic: "Entropy Generation, Clausius Inequality & Irreversibility",
+          text: "State the Clausius inequality and write the general entropy balance for a closed system and a control volume, clearly distinguishing entropy transfer (&int; &delta;Q/T) from entropy generation (S<sub>gen</sub> &ge; 0).",
+          sub: [
+            "(a) Prove from the Second Law why heat transfer Q across a finite temperature difference (T<sub>H</sub> &gt; T<sub>C</sub>) always generates positive entropy.",
+            "(b) Can the entropy of a system decrease during an irreversible process without violating the Second Law? Give a physical example."
+          ] },
+        { id: "P-TD-02", subject: "TD", topic: "Exergy (Availability) & Gouy–Stodola Theorem",
+          text: "Define dead state (P<sub>0</sub>, T<sub>0</sub>) and exergy (maximum useful work) for a closed system and a steady-flow stream.",
+          sub: [
+            "(a) Derive the Gouy–Stodola theorem (I = T<sub>0</sub>S<sub>gen</sub>) connecting lost work directly to entropy generation.",
+            "(b) When an ideal gas undergoes adiabatic throttling through a valve, enthalpy (h<sub>1</sub> = h<sub>2</sub>) and temperature (T<sub>1</sub> = T<sub>2</sub>) remain unchanged—prove quantitatively that useful work potential (exergy) is still destroyed, and explain where it goes."
+          ] },
+        { id: "P-TD-03", subject: "TD", topic: "Maxwell Relations & General Thermodynamic Property Equations",
+          text: "Starting from the four fundamental Gibbs/Helmholtz potentials (U, H, F, G) and exact differential criteria, derive the four Maxwell relations.",
+          sub: [
+            "(a) Explain why Maxwell relations are essential in engineering thermodynamics (relating unmeasurable entropy derivatives to measurable P, v, T data).",
+            "(b) Sketch the derivation of the general relation c<sub>p</sub> &minus; c<sub>v</sub> = &minus;T(&part;v/&part;T)<sub>P</sub><sup>2</sup> / (&part;v/&part;P)<sub>T</sub> and explain why c<sub>p</sub> &ge; c<sub>v</sub> always, and why c<sub>p</sub> &approx; c<sub>v</sub> for incompressible liquids."
+          ] },
+        { id: "P-TD-04", subject: "TD", topic: "Joule–Thomson Coefficient & Inversion Curve",
+          text: "Define the Joule–Thomson coefficient &mu;<sub>JT</sub> = (&part;T/&part;P)<sub>h</sub> for an isenthalpic throttling process.",
+          sub: [
+            "(a) Prove from the thermodynamic relation &mu;<sub>JT</sub> = (1/c<sub>p</sub>)[T(&part;v/&part;T)<sub>P</sub> &minus; v] that &mu;<sub>JT</sub> = 0 identically for an ideal gas.",
+            "(b) Sketch constant-enthalpy lines and the inversion curve on a T–P diagram, and explain why throttling air at room temperature cools it (&mu;<sub>JT</sub> &gt; 0) whereas throttling hydrogen or helium at room temperature warms it (&mu;<sub>JT</sub> &lt; 0)."
+          ] },
+        { id: "P-TD-05", subject: "TD", topic: "Real-Gas Behavior & Generalized Compressibility Factor Z",
+          text: "State the physical assumptions of the ideal-gas model and under what pressure/temperature regimes it fails.",
+          sub: [
+            "(a) Sketch the generalized compressibility chart (Z = Pv/RT vs. reduced pressure P<sub>r</sub> at several reduced temperatures T<sub>r</sub>).",
+            "(b) Explain physically why Z dips below 1 at moderate pressures (intermolecular attraction) and rises above 1 at very high pressures (finite molecular volume exclusion), and interpret constants a and b in the van der Waals equation."
+          ] },
+
+        // === Non-Subject Panel Traps (2) ===
+        { id: "P-TRAP-01", subject: "TRAP", topic: "Instant Whiteboard Curve Sketching & Engineering Calculus",
+          text: "Without a calculator, rapidly sketch on the board: e<sup>&minus;x</sup>, 1 &minus; e<sup>&minus;x</sup>, ln(x), &radic;x, 1/x, 1/x<sup>2</sup>, and sin(x)/x, marking asymptotes and intercepts.",
+          sub: [
+            "(a) Explain the difference between continuity and differentiability at a sharp corner (e.g., |x| or a composite-wall thermal interface with different conductivities k<sub>1</sub> &ne; k<sub>2</sub>).",
+            "(b) Show how first-order Taylor series expansion f(x + dx) &approx; f(x) + f'(x)dx underpins differential control-volume derivations across SOM, FM, and HT, and explain the physical meaning of divergence (&nabla;&middot;V) and curl (&nabla;&times;V)."
+          ] },
+        { id: "P-TRAP-02", subject: "TRAP", topic: "B.Tech Final-Year Project First-Principles Defense",
+          text: "Prepare a structured 5-minute chalkboard defense of your B.Tech final-year project (or major mechanical design project):",
+          sub: [
+            "(a) State the engineering problem, physical mechanism, and why simpler conventional designs were inadequate.",
+            "(b) Write the governing equations from first principles and justify every simplifying assumption made.",
+            "(c) Explain what changes physically if a critical parameter (load, speed, degree of freedom, temperature, or link geometry) doubles or approaches a limiting case.",
+            "(d) Identify the primary failure mode/limitation and how you validated (or would validate) the design experimentally or analytically."
+          ] }
+      ];
+
+      /* ------------------------------------------------------------------
+         ALL 183 VERIFIED QUESTIONS IN FULL (Q1–Q183, ZERO TRUNCATION)
+         ------------------------------------------------------------------ */
+      const QUESTIONS = [
+        // === SUBJECT 1: ENGINEERING MECHANICS (EM) — 16 Questions ===
+        { id: 1, subject: "EM", topic: "Kinematics, Free Fall & Friction", source: "Mechanical Pantomath Interview-8", isNew: false,
+          text: "A ball of mass m is dropped from height h to the ground. Find the time taken to reach the ground and the impact velocity, and draw velocity, acceleration, and displacement versus time graphs.", sub: [] },
+        { id: 2, subject: "EM", topic: "Kinematics, Free Fall & Friction", source: "Mechanical Pantomath Interview-8", isNew: false,
+          text: "Two bodies of different masses (m<sub>1</sub> and m<sub>2</sub>) are dropped from the same height h. Will the time taken to reach the ground be the same or different? Explain the concept.", sub: [] },
+        { id: 3, subject: "EM", topic: "Kinematics, Free Fall & Friction", source: "Mechanical Pantomath Interview-8; Abhishek Yadav (2026)", isNew: false,
+          text: "A ball of mass m is dropped from a height H above a tank containing water of depth h. Draw the height versus time graph and explain terminal velocity.", sub: [] },
+        { id: 4, subject: "EM", topic: "Kinematics, Free Fall & Friction", source: "Mechanical Pantomath Interview-10", isNew: false,
+          text: "A block rests on the flat bed of an accelerating truck.",
+          sub: [
+            "(a) What is the maximum acceleration of the truck so that the block does not slip?",
+            "(b) What is the point of toppling?",
+            "(c) What is the minimum acceleration required for the block to topple?"
+          ] },
+        { id: 5, subject: "EM", topic: "Kinematics, Free Fall & Friction", source: "Ashok Kumar (2020)", isNew: false,
+          text: "While drawing water from a well using a rope and bucket passing over a pulley with friction, at what angle should you pull the rope so that the effort required is minimum?", sub: [] },
+
+        { id: 6, subject: "EM", topic: "Rigid-Body Statics, Pressure Equilibrium & Buoyancy Mechanics", source: "Mechanical Pantomath Interview-11", isNew: false,
+          text: "A 3D trapezoidal body resting on the ground has one vertical face of area 2A and the opposite face of area A, surrounded by uniform ambient pressure P.",
+          sub: [
+            "(a) What are the forces acting on the two surfaces, and what is the net force and its direction?",
+            "(b) Is it possible to propel a vehicle using uniform ambient pressure to save fuel?"
+          ] },
+        { id: 7, subject: "EM", topic: "Rigid-Body Statics, Pressure Equilibrium & Buoyancy Mechanics", source: "Quora Mechanical Candidate", isNew: false,
+          text: "A container mounted on wheels rests on a frictionless horizontal surface and holds a fluid at internal pressure P, with left vertical wall area 2A, right vertical wall area A, a flat bottom, and an inclined top. Will the container move? Explain why.", sub: [] },
+        { id: 8, subject: "EM", topic: "Rigid-Body Statics, Pressure Equilibrium & Buoyancy Mechanics", source: "Mechanical Pantomath Interview-11", isNew: false,
+          text: "A container holding 1 L of water sits on a mass balance.",
+          sub: [
+            "(a) What mass will the balance read?",
+            "(b) Now suspend a solid ball (mass 0.998 kg) from the ceiling by a string so it is fully submerged in the water without touching the walls or bottom—what will the mass balance read now?",
+            "(c) Hang that submerged ball from a spring balance instead—what are the readings of both the spring balance and the mass balance, and why?"
+          ] },
+
+        { id: 9, subject: "EM", topic: "Rotational Inertia, Center of Percussion, Pendulums & Dynamic Stress", source: "Mechanical Pantomath Interview-8", isNew: false,
+          text: "What is radius of gyration, and how do you explain its physical significance?", sub: [] },
+        { id: 10, subject: "EM", topic: "Rotational Inertia, Center of Percussion, Pendulums & Dynamic Stress", source: "Ishtdev Pandit (2020)", isNew: true,
+          text: "Two metal balls have the exact same outer diameter and exact same mass—one is solid and one is hollow. Without cutting, drilling, or weighing them, how can you distinguish which ball is hollow and which is solid?", sub: [] },
+        { id: 11, subject: "EM", topic: "Rotational Inertia, Center of Percussion, Pendulums & Dynamic Stress", source: "Mechanical Pantomath Interview-11", isNew: false,
+          text: "A solid bob oscillates as a simple pendulum.",
+          sub: [
+            "(a) What is the name of this motion, and what is specific about Simple Harmonic Motion (SHM)?",
+            "(b) Draw potential energy, kinetic energy, total energy, frequency, time period, velocity, and acceleration versus time.",
+            "(c) Replace the solid bob with a hollow bob filled with water that leaks continuously through a small hole at the bottom—redraw all the graphs above."
+          ] },
+        { id: 12, subject: "EM", topic: "Rotational Inertia, Center of Percussion, Pendulums & Dynamic Stress", source: "Mechanical Pantomath Interview-9", isNew: false,
+          text: "Write the expression for the time period of a simple pendulum.",
+          sub: [
+            "(a) What happens to the time period if the entire pendulum is submerged in an ideal (zero-viscosity) fluid?",
+            "(b) What happens if a spring–mass system is submerged in the same ideal fluid?"
+          ] },
+        { id: 13, subject: "EM", topic: "Rotational Inertia, Center of Percussion, Pendulums & Dynamic Stress", source: "Mechanical Pantomath Interview-14", isNew: false,
+          text: "Why does a carrom coin have a raised profile on its face? What type of striker (heavy vs. light) would you prefer for pocketing coins accurately, and why?", sub: [] },
+        { id: 14, subject: "EM", topic: "Rotational Inertia, Center of Percussion, Pendulums & Dynamic Stress", source: "Mechanical Pantomath Interview-14", isNew: false,
+          text: "Draw the side view of a cricket bat.",
+          sub: [
+            "(a) Which portion of the bat is heaviest?",
+            "(b) Where on the bat should the ball hit to produce minimum reaction force on the hands while hitting with maximum power for a six? Explain the underlying mechanics concept."
+          ] },
+        { id: 15, subject: "EM", topic: "Rotational Inertia, Center of Percussion, Pendulums & Dynamic Stress", source: "Abhishek Yadav (2026)", isNew: false,
+          text: "Why are the rear wheels of a tractor much larger than the front wheels? What problems occur if you use a car or bus tires for ploughing a field?", sub: [] },
+        { id: 16, subject: "EM", topic: "Rotational Inertia, Center of Percussion, Pendulums & Dynamic Stress", source: "Mechanical Pantomath Interview-13; Krishna Kumar Dwivedi (2020/2021)", isNew: false,
+          text: "A free rod has a force 3P acting at one end—what will be the stress along its length?",
+          sub: [
+            "(a) If a rod has a force 3P acting on one side and 5P acting on the other side, what stress is produced, and is it uniform along the length or varying?",
+            "(b) A ball is dropped from a height h towards the ground—while falling downward, will stress be induced in the ball?"
+          ] },
+
+        // === SUBJECT 2: STRENGTH OF MATERIALS (SOM) — 58 Questions ===
+        { id: 17, subject: "SOM", topic: "Stress–Strain Curve, Material Behavior & Testing", source: "Mechanical Pantomath Interview-11; Quora (2018)", isNew: false,
+          text: "How do you experimentally obtain Young's modulus (E) and yield strength of a material? Explain the tensile test experiment on a UTM.", sub: [] },
+        { id: 18, subject: "SOM", topic: "Stress–Strain Curve, Material Behavior & Testing", source: "Rushi Kariya (2023)", isNew: false,
+          text: "Draw the stress–strain diagrams of Mild Steel, Aluminum, and Cast Iron on the same graph.",
+          sub: [
+            "(a) Which is the most ductile among the three?",
+            "(b) What is the difference between ductile and brittle materials, and how do you measure ductility?"
+          ] },
+        { id: 19, subject: "SOM", topic: "Stress–Strain Curve, Material Behavior & Testing", source: "Rushi Kariya (2023); Mechanical Pantomath Interview-13", isNew: false,
+          text: "Draw a standard UTM tensile test specimen.",
+          sub: [
+            "(a) Why is this specific shape used?",
+            "(b) Draw the specimen's shape after loading on the same diagram and mark where it will fail.",
+            "(c) If the specimen is a uniform solid rod instead, where will it fail?"
+          ] },
+        { id: 20, subject: "SOM", topic: "Stress–Strain Curve, Material Behavior & Testing", source: "Mechanical Pantomath Interview-13", isNew: false,
+          text: "How do you experimentally measure strain during a tensile test, and how are strain gauges placed to measure strain in a given direction?", sub: [] },
+        { id: 21, subject: "SOM", topic: "Stress–Strain Curve, Material Behavior & Testing", source: "Krishnendu Pal (2020); Mechanical Pantomath Interview-8; Deshdeepak Gangwar (Quora, 2020)", isNew: false,
+          text: "Draw the Mild Steel stress–strain diagram and explain all key points and properties obtained from it. How do material properties and the stress–strain diagram change if temperature is increased, and why?", sub: [] },
+        { id: 22, subject: "SOM", topic: "Stress–Strain Curve, Material Behavior & Testing", source: "Mechanical Pantomath Interview-11; Quora (2018)", isNew: false,
+          text: "On the Mild Steel stress–strain diagram, why do we take the lower yield point rather than the upper yield point as the material's yield strength?", sub: [] },
+        { id: 23, subject: "SOM", topic: "Stress–Strain Curve, Material Behavior & Testing", source: "Rushi Kariya (2023)", isNew: false,
+          text: "On the Mild Steel stress–strain diagram, draw a horizontal line intersecting the curve at four different strains (A, B, C, D) for the same stress.",
+          sub: [
+            "(a) How is it possible to have four different strains at the same stress?",
+            "(b) If load is applied continuously in a UTM, why does stress drop after the upper yield point, stay constant, and then rise again?",
+            "(c) If you unload from point B, what path does it follow? After unloading from B, can you achieve point C on the same specimen, or do you need a different specimen?"
+          ] },
+        { id: 24, subject: "SOM", topic: "Stress–Strain Curve, Material Behavior & Testing", source: "Krishna Kumar Dwivedi (2020/2021); Mechanical Pantomath Interview-11 & 13; Quora (2018)", isNew: false,
+          text: "On the Mild Steel stress–strain curve, the breaking stress after necking is lower than the Ultimate Tensile Strength (UTS). Why does the material not fail at UTS (higher stress), nor at the earlier point before UTS that has the same stress level as the breaking stress?", sub: [] },
+        { id: 25, subject: "SOM", topic: "Stress–Strain Curve, Material Behavior & Testing", source: "Mechanical Pantomath Interview-11; Quora (2018)", isNew: false,
+          text: "Explain the difference between engineering stress and true stress. Which one do you choose for designing a component (such as a beam), and why?", sub: [] },
+        { id: 26, subject: "SOM", topic: "Stress–Strain Curve, Material Behavior & Testing", source: "Mechanical Pantomath Interview-11 & 13", isNew: false,
+          text: "Draw the stress–strain diagram for Aluminum (or a material without a distinct yield point).",
+          sub: [
+            "(a) Where is its yield point?",
+            "(b) How do you determine its design yield strength? Explain proof stress."
+          ] },
+        { id: 27, subject: "SOM", topic: "Stress–Strain Curve, Material Behavior & Testing", source: "Mechanical Pantomath Interview-11", isNew: false,
+          text: "If a ductile material is loaded beyond the yield point (between yield and UTS) and then unloaded, what path does it follow on the stress–strain diagram?", sub: [] },
+        { id: 28, subject: "SOM", topic: "Stress–Strain Curve, Material Behavior & Testing", source: "Mechanical Pantomath Interview-11; Quora (2018)", isNew: false,
+          text: "On the Mild Steel stress–strain diagram:",
+          sub: [
+            "(a) Mark the elastic strain and plastic strain.",
+            "(b) What does the area under the elastic triangle up to yield represent?",
+            "(c) Why is resilience important, and in which engineering designs/components is resilience a governing factor?",
+            "(d) If an external load is applied slowly, will the body still absorb strain energy?"
+          ] },
+        { id: 29, subject: "SOM", topic: "Stress–Strain Curve, Material Behavior & Testing", source: "Krishnendu Pal (2020)", isNew: false,
+          text: "If you cut a tensile bar to half its original length, draw its stress–strain graph—does it change?", sub: [] },
+
+        { id: 30, subject: "SOM", topic: "Axial Loading, Indeterminate Bars, Self-Weight & Thermal Stresses", source: "Mechanical Pantomath Interview-4", isNew: false,
+          text: "A vertical rod of length L hangs from a fixed top support under its own self-weight.",
+          sub: [
+            "(a) If density &rho; is constant, draw stress vs. length, strain vs. length, and deflection vs. length graphs.",
+            "(b) If density varies linearly along the length as &rho;(y) = &rho;<sub>0</sub>(1 + 0.3y), redraw stress vs. length, strain vs. length, and deflection vs. length."
+          ] },
+        { id: 31, subject: "SOM", topic: "Axial Loading, Indeterminate Bars, Self-Weight & Thermal Stresses", source: "Quora Mechanical Candidate", isNew: false,
+          text: "Consider a vertical bar hanging under its own self-weight. Is there any maximum limit for its length?", sub: [] },
+        { id: 32, subject: "SOM", topic: "Axial Loading, Indeterminate Bars, Self-Weight & Thermal Stresses", source: "Rushi Kariya (2023)", isNew: false,
+          text: "Consider a vertical column subjected to its own self-weight.",
+          sub: [
+            "(a) Plot stress, strain, and elongation along its height by intuition and concept (without writing equations first).",
+            "(b) Add a concentrated load acting at the CG of the column and re-plot stress, strain, and elongation along the height without calculation.",
+            "(c) Draw its FBD and design the element for ductile and brittle materials."
+          ] },
+        { id: 33, subject: "SOM", topic: "Axial Loading, Indeterminate Bars, Self-Weight & Thermal Stresses", source: "Monirul Hassan (2020)", isNew: true,
+          text: "A vertical prismatic bar is rigidly fixed at BOTH top and bottom ends, with a downward axial point load P applied at an intermediate point B.",
+          sub: [
+            "(a) Find the top and bottom support reactions using compatibility and plot stress, strain, and axial deflection along the length.",
+            "(b) Now include the bar's self-weight via superposition and redraw stress, strain, and deflection (locating the zero-strain maximum deflection point)."
+          ] },
+        { id: 34, subject: "SOM", topic: "Axial Loading, Indeterminate Bars, Self-Weight & Thermal Stresses", source: "Mechanical Pantomath Interview-10", isNew: false,
+          text: "Consider a vertical iron pillar standing outdoors.",
+          sub: [
+            "(a) Draw its stress vs. length diagram and its deflection diagram due to self-weight, explaining why the deflection curve is nonlinear.",
+            "(b) How does the stress in the pillar vary between 12:00 noon and 12:00 midnight?",
+            "(c) What is the density of iron, and how does the density vary between 12:00 noon and 12:00 midnight?",
+            "(d) What happens if you keep increasing the length of the pillar? Why does failure practically occur before crushing? What is its effective length?"
+          ] },
+        { id: 35, subject: "SOM", topic: "Axial Loading, Indeterminate Bars, Self-Weight & Thermal Stresses", source: "Mechanical Pantomath Interview-13; Krishnendu Pal (2020)", isNew: false,
+          text: "Two rods of the same material and same length—one of cross-sectional area 2A and the other of area A—are attached to a rigid frame at the bottom. A downward force is applied such that the rigid frame remains strictly horizontal. Which rod will fail first?", sub: [] },
+        { id: 36, subject: "SOM", topic: "Axial Loading, Indeterminate Bars, Self-Weight & Thermal Stresses", source: "Abhinav Dubey (Quora, 2018)", isNew: false,
+          text: "A metal bar is subjected to a uniform temperature rise &Delta;T. Determine the stress and strain when:",
+          sub: [
+            "(a) Both ends are free.",
+            "(b) One end is fixed and the other is free.",
+            "(c) Both ends are fixed."
+          ] },
+        { id: 37, subject: "SOM", topic: "Axial Loading, Indeterminate Bars, Self-Weight & Thermal Stresses", source: "Ayush Umang (2022)", isNew: true,
+          text: "Compare the thermal stress in a cylindrical bar when (a) heated first to 300&deg;C and then placed snugly between two rigid walls versus (b) placed between two rigid walls at 30&deg;C first and then heated to 300&deg;C. Next, with both ends rigidly clamped, maintain one end at 300&deg;C and the other end at 600&deg;C—draw the axial stress profile along the bar (linear, increasing, or constant?) and derive it mathematically using an elemental length dL.", sub: [] },
+        { id: 38, subject: "SOM", topic: "Axial Loading, Indeterminate Bars, Self-Weight & Thermal Stresses", source: "Quora Mechanical Candidate", isNew: false,
+          text: "Under hydrostatic loading conditions, how do you find the strain in the x-direction?", sub: [] },
+
+        { id: 39, subject: "SOM", topic: "SFD, BMD, Bending, Transverse & Longitudinal Shear", source: "Mechanical Pantomath Interview-1", isNew: false,
+          text: "A cantilever beam of length 2L carries a point load P at its midpoint (L).",
+          sub: [
+            "(a) Draw the SFD, BMD, and deflected shape.",
+            "(b) If another point load P is added at the free end, how do the SFD, BMD, and deflected shape change?"
+          ] },
+        { id: 40, subject: "SOM", topic: "SFD, BMD, Bending, Transverse & Longitudinal Shear", source: "Mechanical Pantomath Interview-2; Quora (2017)", isNew: false,
+          text: "For a cantilever beam with a point load, draw the SFD and BMD. If the self-weight of the beam is also considered, what happens to the SFD, BMD, and deflection diagram (including how its slope varies)?", sub: [] },
+        { id: 41, subject: "SOM", topic: "SFD, BMD, Bending, Transverse & Longitudinal Shear", source: "Vasu Srivastava (2020)", isNew: true,
+          text: "A cantilever beam carries multiple upward and downward point loads along its length. Draw its SFD, BMD, and deflected shape, locate the point of contraflexure, and find the deflection at the free end.", sub: [] },
+        { id: 42, subject: "SOM", topic: "SFD, BMD, Bending, Transverse & Longitudinal Shear", source: "Mechanical Pantomath Interview-7", isNew: false,
+          text: "A cantilever beam carries a UDL of 2 kN/m over half its length and a point load at the free end, with a rectangular cross-section (2x &times; x). Draw the SFD, BMD, shear stress distribution, bending stress distribution, and strain distribution.", sub: [] },
+        { id: 43, subject: "SOM", topic: "SFD, BMD, Bending, Transverse & Longitudinal Shear", source: "Quora Mechanical Candidate", isNew: false,
+          text: "A cantilever beam is subjected to a moment at one end and a point moment at the other end. Draw the BMD and deflection curve.", sub: [] },
+        { id: 44, subject: "SOM", topic: "SFD, BMD, Bending, Transverse & Longitudinal Shear", source: "Quora Mechanical Candidate (May 2018)", isNew: false,
+          text: "A simply supported beam carries two equal point loads P at a distance of L/4 from both supports.",
+          sub: [
+            "(a) Draw the SFD, BMD, and shape of the elastic curve.",
+            "(b) From where exactly will this beam fail, and why?",
+            "(c) What is direct/transverse shear stress? If the cross-section is square, what is its shear stress variation?"
+          ] },
+        { id: 45, subject: "SOM", topic: "SFD, BMD, Bending, Transverse & Longitudinal Shear", source: "Quora Mechanical Candidate", isNew: false,
+          text: "A simply supported beam of total length 3L carries a UDL over the entire span. Draw the SFD and BMD and analyze the resulting stresses.", sub: [] },
+        { id: 46, subject: "SOM", topic: "SFD, BMD, Bending, Transverse & Longitudinal Shear", source: "Mechanical Pantomath Interview-12", isNew: false,
+          text: "An overhanging beam is hinged at one end, has a roller support at distance 2L (with a load at midpoint L), and overhangs by length L with a point load at the overhanging end.",
+          sub: [
+            "(a) Draw the FBD, SFD, and BMD, and identify the failure points.",
+            "(b) If shear force and bending moment are both zero at a point, what does it signify?"
+          ] },
+        { id: 47, subject: "SOM", topic: "SFD, BMD, Bending, Transverse & Longitudinal Shear", source: "Abhishek Yadav (2026)", isNew: false,
+          text: "Draw the SFD and BMD for an overhanging beam carrying combined point loads with a UDL, a UVL (triangular load), and a parabolic varying load—first from basic equilibrium equations and then directly by visual/conceptual rules without calculation.", sub: [] },
+        { id: 48, subject: "SOM", topic: "SFD, BMD, Bending, Transverse & Longitudinal Shear", source: "Mechanical Pantomath Interview-9", isNew: false,
+          text: "What types of stresses come into play when a cantilever beam is subjected to transverse loading? What is longitudinal shear stress, what causes it, and what is the physical origin of such stress?", sub: [] },
+        { id: 49, subject: "SOM", topic: "SFD, BMD, Bending, Transverse & Longitudinal Shear", source: "Manish Mishra (2020)", isNew: false,
+          text: "A cantilever beam of length L with a rectangular cross-section carries a point load at L/3 from the free end.",
+          sub: [
+            "(a) Draw the SFD, BMD, and bending stress distribution across the depth.",
+            "(b) Move the load to L/2—how do the diagrams change?",
+            "(c) Add an axial (normal) force along the beam axis: draw the individual stress distributions and the superimposed resultant stress distribution. Does the neutral axis shift, and in which direction?",
+            "(d) Under this combined loading, would you choose a ductile material (mild steel) or a brittle material (cast iron) and why?"
+          ] },
+        { id: 50, subject: "SOM", topic: "SFD, BMD, Bending, Transverse & Longitudinal Shear", source: "Vedith Reddy (2020)", isNew: false,
+          text: "A simply supported beam is subjected to an inclined point load. Draw the FBD, axial force diagram, SFD, and BMD, and explain how to evaluate stresses at a specific point and design the beam.", sub: [] },
+        { id: 51, subject: "SOM", topic: "SFD, BMD, Bending, Transverse & Longitudinal Shear", source: "Reddit r/GATEtard (May 2026)", isNew: false,
+          text: "Consider a hanging L-shaped beam. Draw its BMD, flexure curve, and stress distribution (pure bending vs. combined loading). What cross-section would you choose to design it, and why?", sub: [] },
+        { id: 52, subject: "SOM", topic: "SFD, BMD, Bending, Transverse & Longitudinal Shear", source: "Mechanical Pantomath Interview-14", isNew: false,
+          text: "A bent pipe is fixed into a wall like a cantilever beam with water flowing through it. What types of loading act on the pipe, and how would you design it?", sub: [] },
+        { id: 53, subject: "SOM", topic: "SFD, BMD, Bending, Transverse & Longitudinal Shear", source: "Pramesh Doi (2024)", isNew: false,
+          text: "Model a tall industrial chimney as a vertical cantilever beam. Why is a chimney tapered instead of straight? Show the bending stress variation across a cross-section using the flexure formula and draw its SFD.", sub: [] },
+        { id: 54, subject: "SOM", topic: "SFD, BMD, Bending, Transverse & Longitudinal Shear", source: "Abhishek Yadav (2026)", isNew: false,
+          text: "Design a vertical electric utility pole subjected to self-weight and wind loading.",
+          sub: [
+            "(a) Identify all stresses induced (compressive, tensile, bending, twisting, shear) and size it using principal stress / failure theories (Rankine, Tresca).",
+            "(b) How do you minimize material while maximizing strength (solid vs. hollow, I-section, L-section, tapering from bottom to top, and base weld/fillet stress concentration reduction)?"
+          ] },
+        { id: 55, subject: "SOM", topic: "SFD, BMD, Bending, Transverse & Longitudinal Shear", source: "Mechanical Pantomath Interview-5", isNew: false,
+          text: "A pendulum is suspended from a support/rod and oscillates. Would you design the member for static or dynamic loading? Explain the stress variation, critical section, and neutral axis.", sub: [] },
+
+        { id: 56, subject: "SOM", topic: "Cross-Section Optimization, Cut/Stacked & Composite Beams", source: "Mechanical Pantomath Interview-2, 5, 6, 14", isNew: false,
+          text: "For a rectangular beam cross-section (b &times; h) subjected to bending, which orientation should you choose to minimize bending stress and maximize stiffness, and why?", sub: [] },
+        { id: 57, subject: "SOM", topic: "Cross-Section Optimization, Cut/Stacked & Composite Beams", source: "Quora Mechanical Candidate (2017)", isNew: false,
+          text: "Compare a square cross-section versus a diamond cross-section (the same square rotated by 45&deg;) under bending. Calculate I/y for both and decide which is better.", sub: [] },
+        { id: 58, subject: "SOM", topic: "Cross-Section Optimization, Cut/Stacked & Composite Beams", source: "Vasu Srivastava (2020)", isNew: true,
+          text: "Compare solid circular, square, and I-section cross-sections of equal area under pure bending: justify mathematically and physically why an I-section is preferred when bending stress is the governing criterion.", sub: [] },
+        { id: 59, subject: "SOM", topic: "Cross-Section Optimization, Cut/Stacked & Composite Beams", source: "Mechanical Pantomath Interview-7", isNew: false,
+          text: "Draw the bending stress distribution across a square/rectangular beam cross-section.",
+          sub: [
+            "(a) Cut the beam horizontally along its entire length into two halves—superimpose the new bending stress distribution on the original diagram (first if glued, then if unglued/free to slide), and compare their moments of resistance.",
+            "(b) Now cut the beam vertically along its entire length and draw the bending stress distribution."
+          ] },
+        { id: 60, subject: "SOM", topic: "Cross-Section Optimization, Cut/Stacked & Composite Beams", source: "Mechanical Pantomath Interview-6 & 9; Quora (2018)", isNew: false,
+          text: "Compare a solid circular cross-section and a hollow circular cross-section of the same cross-sectional area under bending. Compare their bending stress and shear stress distributions, and explain whether a hollow cross-section is good or bad for design.", sub: [] },
+        { id: 61, subject: "SOM", topic: "Cross-Section Optimization, Cut/Stacked & Composite Beams", source: "Quora Mechanical Candidate", isNew: false,
+          text: "For a cantilever beam with a point load at mid-span, if the required solid diameter d is not available and only d/2 is available, compare the bending stress between d and d/2.",
+          sub: [
+            "(a) If Aluminum replaces Steel, how does the stress profile differ?",
+            "(b) Consider a combined concentric section—a hollow pipe (OD = d, ID = d/2) with a solid rod of diameter d/2 inside—and draw its stress distribution."
+          ] },
+        { id: 62, subject: "SOM", topic: "Cross-Section Optimization, Cut/Stacked & Composite Beams", source: "Mechanical Pantomath Interview-3", isNew: false,
+          text: "Draw the stress distribution for an I-section and an H-section. Can an H-section be used in place of an I-section? Justify your answer.", sub: [] },
+        { id: 63, subject: "SOM", topic: "Cross-Section Optimization, Cut/Stacked & Composite Beams", source: "Mechanical Pantomath Interview-14", isNew: false,
+          text: "Explain the concept of composite beams. Why are they used in design, what are their advantages, how do the moment of inertia and resisting moment change, and where are they applied?", sub: [] },
+
+        { id: 64, subject: "SOM", topic: "Beam Deflection, Torsion & Columns/Buckling", source: "Ashok Kumar (2020)", isNew: false,
+          text: "In pure bending, the elastic curve is a circular arc, yet double integration (EI d<sup>2</sup>y/dx<sup>2</sup> = M) gives the equation of a parabola (y &prop; x<sup>2</sup>) rather than a circle (x<sup>2</sup> + y<sup>2</sup> = R<sup>2</sup>). Why do you get a parabola instead of a circle, and how can you derive the circle equation?", sub: [] },
+        { id: 65, subject: "SOM", topic: "Beam Deflection, Torsion & Columns/Buckling", source: "Mechanical Pantomath Interview-3", isNew: false,
+          text: "How do you design a shaft? Is it designed for static or dynamic conditions?", sub: [] },
+        { id: 66, subject: "SOM", topic: "Beam Deflection, Torsion & Columns/Buckling", source: "Quora Mechanical Candidate (2019)", isNew: false,
+          text: "A circular shaft under torsion undergoes a known angle of twist &theta; at its free end. To reduce this twist by 50%, a protruded bar at the free end strikes a stop pin to prevent free twisting. How would you design the stop pin?", sub: [] },
+        { id: 67, subject: "SOM", topic: "Beam Deflection, Torsion & Columns/Buckling", source: "Mechanical Pantomath Interview-9", isNew: false,
+          text: "Explain the phenomenon of buckling.",
+          sub: [
+            "(a) If buckling is more prominent in slender members, why do the spokes of a bicycle wheel not buckle under load?",
+            "(b) Write the expression for slenderness ratio.",
+            "(c) Draw the load vs. displacement curve for buckling.",
+            "(d) Plot the variation of buckling load versus slenderness ratio.",
+            "(e) Up to what value of slenderness ratio does Euler's expression give accurate results?"
+          ] },
+        { id: 68, subject: "SOM", topic: "Beam Deflection, Torsion & Columns/Buckling", source: "Krishnendu Pal (2020)", isNew: false,
+          text: "Two columns of the same material and length—one of cross-sectional area A and the other of area 2A—are embedded vertically in the ground and subjected to compressive loading. Which column will buckle/fail first, and why?", sub: [] },
+
+        { id: 69, subject: "SOM", topic: "Pressure Vessels, Mohr's Circle, Failure Theories & 3D Stress", source: "Mechanical Pantomath Interview-11; Quora (2018)", isNew: false,
+          text: "What are the types of pressure vessels/tanks?",
+          sub: [
+            "(a) Between rectangular, cylindrical, and spherical shapes, which is better and why? Give four reasons why a spherical shape is preferred.",
+            "(b) What types of stresses are produced in cylindrical and spherical thin tanks? Write their formulas, and derive the cylindrical shell stress formulas by integration.",
+            "(c) If spherical tanks are structurally superior, why are cylindrical tanks (and not spherical) used for underground fuel storage at petrol pumps?",
+            "(d) When designing a cylindrical tank, what is the first parameter you consider, and which criterion (strength vs. volumetric deflection) do you choose for underground petrol storage?"
+          ] },
+        { id: 70, subject: "SOM", topic: "Pressure Vessels, Mohr's Circle, Failure Theories & 3D Stress", source: "Mechanical Pantomath Interview-11; Quora (2018)", isNew: false,
+          text: "A rigid cylindrical tank of volume 200 L is to be maintained at 2 bar pressure by pumping water into it. How much mass of water is required? How does the analysis change if the tank is elastic instead of rigid?", sub: [] },
+        { id: 71, subject: "SOM", topic: "Pressure Vessels, Mohr's Circle, Failure Theories & 3D Stress", source: "Mechanical Pantomath Interview-8", isNew: false,
+          text: "Explain Lam&eacute;'s equations for a thick-walled cylinder and draw the radial stress and hoop stress distributions across the wall thickness.", sub: [] },
+        { id: 72, subject: "SOM", topic: "Pressure Vessels, Mohr's Circle, Failure Theories & 3D Stress", source: "Anirban Singha (2025)", isNew: false,
+          text: "A 2D stress element is subjected only to pure shear stress &tau; on its faces.",
+          sub: [
+            "(a) Can this be considered a plane stress condition? Why?",
+            "(b) Draw Mohr's circle for this state, label the axes (&sigma;, &tau;), and explain the physical meaning of the circle, the angle 2&theta;, and positive versus negative signs on the axes."
+          ] },
+        { id: 73, subject: "SOM", topic: "Pressure Vessels, Mohr's Circle, Failure Theories & 3D Stress", source: "Ishtdev Pandit (2020)", isNew: true,
+          text: "State Tresca (Maximum Shear Stress), von Mises, and Rankine theories of failure.",
+          sub: [
+            "(a) Why is Tresca's theory strictly valid only for ductile materials?",
+            "(b) Derive &tau;<sub>max</sub> = (&sigma;<sub>1</sub> &minus; &sigma;<sub>2</sub>)/2 from first principles using an inclined-plane FBD and differentiation, WITHOUT using Mohr's circle."
+          ] },
+        { id: 74, subject: "SOM", topic: "Pressure Vessels, Mohr's Circle, Failure Theories & 3D Stress", source: "Krishna Kumar Dwivedi (2020/2021)", isNew: false,
+          text: "Given a general 3D state of stress at a point represented as a 3&times;3 stress matrix, how do you find the three principal stresses &sigma;<sub>1</sub>, &sigma;<sub>2</sub>, &sigma;<sub>3</sub>?", sub: [] },
+
+        // === SUBJECT 3: FLUID MECHANICS (FM) — 40 Questions ===
+        { id: 75, subject: "FM", topic: "Hydrostatics, Surface Tension, Buoyancy & Curved Surfaces", source: "Mechanical Pantomath Interview-1; Monirul Hassan (2020); Quora (2017)", isNew: false,
+          text: "A cylindrical tank resting on the ground is completely filled with water.",
+          sub: [
+            "(a) Draw the pressure distribution along the height of the tank.",
+            "(b) How does the graph change if atmospheric pressure is included?",
+            "(c) Since pressure is higher at the bottom and lower at the top, if you connect a pipe from the bottom of the tank to the top, will water flow upward through the pipe? What minimum external energy/head is required to lift water to the top?"
+          ] },
+        { id: 76, subject: "FM", topic: "Hydrostatics, Surface Tension, Buoyancy & Curved Surfaces", source: "Mechanical Pantomath Interview-1", isNew: false,
+          text: "Derive the expression for atmospheric pressure variation along height/depth above the Earth's surface assuming air behaves as an isothermal ideal gas, and describe the mathematical nature of the curve.", sub: [] },
+        { id: 77, subject: "FM", topic: "Hydrostatics, Surface Tension, Buoyancy & Curved Surfaces", source: "Ayush Umang (2022)", isNew: true,
+          text: "A dam has a curved quarter-cylinder (quadrant) gate at its bottom holding water.",
+          sub: [
+            "(a) Calculate the horizontal and vertical hydrostatic forces on the curved gate.",
+            "(b) Close the top of the dam and pressurize the air space above the water surface—how do the forces change?",
+            "(c) Remove all water and fill the entire tank solely with pressurized air—recalculate the horizontal and vertical forces and explain why the water-weight method changes when fluid density is negligible."
+          ] },
+        { id: 78, subject: "FM", topic: "Hydrostatics, Surface Tension, Buoyancy & Curved Surfaces", source: "Deshdeepak Gangwar (Quora, 2020)", isNew: true,
+          text: "What is capillary action? Explain capillary rise and fall in small-diameter tubes (&lt;10 mm) and the balance between surface tension and fluid weight.", sub: [] },
+        { id: 79, subject: "FM", topic: "Hydrostatics, Surface Tension, Buoyancy & Curved Surfaces", source: "Quora Mechanical Candidate (2014)", isNew: true,
+          text: "Analyze a coupled Fluid Mechanics + Thermodynamics problem combining surface tension with the ideal gas equation (e.g., pressure inside a submerged gas bubble or soap bubble under varying temperature or ambient pressure).", sub: [] },
+        { id: 80, subject: "FM", topic: "Hydrostatics, Surface Tension, Buoyancy & Curved Surfaces", source: "Mechanical Pantomath Interview-10", isNew: false,
+          text: "State Archimedes' principle. For a block completely submerged in water with pressure force F<sub>1</sub> pushing down on its top face and F<sub>2</sub> pushing up on its bottom face, which force is larger, and is F<sub>2</sub> &minus; F<sub>1</sub> equal to the buoyant force? Explain why.", sub: [] },
+        { id: 81, subject: "FM", topic: "Hydrostatics, Surface Tension, Buoyancy & Curved Surfaces", source: "Mechanical Pantomath Interview-2; Quora (2017)", isNew: false,
+          text: "A flat plate is placed inside a tank of water—first horizontally and then vertically. Will either plate float, and why? How does a steel ship float on water (explain metacenter and metacentric height)?", sub: [] },
+        { id: 82, subject: "FM", topic: "Hydrostatics, Surface Tension, Buoyancy & Curved Surfaces", source: "Manish Mishra (2020)", isNew: false,
+          text: "For a flat plate submerged in water, explain the relative locations of its center of gravity (CG) and center of pressure (CP), and how the pressure distribution creates a turning moment on the plate.", sub: [] },
+        { id: 83, subject: "FM", topic: "Hydrostatics, Surface Tension, Buoyancy & Curved Surfaces", source: "Mechanical Pantomath Interview-2; Quora (2017)", isNew: false,
+          text: "A balloon filled with water is placed inside a tank filled with the same water. What happens to the balloon?", sub: [] },
+        { id: 84, subject: "FM", topic: "Hydrostatics, Surface Tension, Buoyancy & Curved Surfaces", source: "Mechanical Pantomath Interview-14", isNew: false,
+          text: "A glass containing steel balls floats in a tank of water at initial water level h.",
+          sub: [
+            "(a) If the steel balls are taken out of the glass and dropped into the tank water, does the new water level h' increase, decrease, or remain the same?",
+            "(b) Given h = 10 cm and &rho;<sub>steel</sub> = 2&rho;<sub>water</sub>, how do you determine the change in water level?"
+          ] },
+
+        { id: 85, subject: "FM", topic: "Continuity, Compressibility, Euler & Bernoulli Equations", source: "Vasu Srivastava (2020)", isNew: true,
+          text: "Starting from integral mass conservation (&#7745;<sub>in</sub> &minus; &#7745;<sub>out</sub> = d(&rho;V)/dt), justify pulling density &rho; outside the derivative. Explain the difference between an incompressible fluid and incompressible flow, and state whether density in compressible flow varies with time, space, or both.", sub: [] },
+        { id: 86, subject: "FM", topic: "Continuity, Compressibility, Euler & Bernoulli Equations", source: "Ashok Kumar (2020); Mechanical Pantomath Interview-3", isNew: false,
+          text: "What is the difference between Euler's equation and Bernoulli's equation? Derive Bernoulli's equation and state all its assumptions.", sub: [] },
+        { id: 87, subject: "FM", topic: "Continuity, Compressibility, Euler & Bernoulli Equations", source: "Ashok Kumar (2020); Mechanical Pantomath Interview-6", isNew: false,
+          text: "Why does a fluid flow? In an ideal (inviscid) horizontal pipe of constant diameter, datum, velocity, and pressure—and hence total head—are identical at sections 1 and 2. If total energy is constant everywhere with zero head drop, how does fluid flow take place? Can ideal flow occur in either direction?", sub: [] },
+
+        { id: 88, subject: "FM", topic: "Tank Draining, Orifices, Nozzles, Diffusers & Jets", source: "Ashok Kumar (2020); Mechanical Pantomath Interview-10", isNew: false,
+          text: "An open tank filled with water up to height H has a small hole at the bottom.",
+          sub: [
+            "(a) Derive the outlet velocity &radic;(2gH) and the total time required to empty the tank.",
+            "(b) Attach a short frictionless pipe of constant diameter to the hole: what is the outlet velocity, and is velocity constant inside the pipe? Apply Bernoulli's equation both from the top free surface and from the tank bottom to the pipe outlet.",
+            "(c) Replace the short pipe with a converging nozzle (inlet diameter D, outlet diameter D/2, or stepped d &rarr; d/2 &rarr; d/4): will the exit velocity still equal &radic;(2gH)? Find the velocities in all sections and plot pressure variation along the nozzle.",
+            "(d) Attach a diverging diffuser after the nozzle: how do the exit velocity and pressure variation change?"
+          ] },
+        { id: 89, subject: "FM", topic: "Tank Draining, Orifices, Nozzles, Diffusers & Jets", source: "Ashok Kumar (2020)", isNew: false,
+          text: "Two identical open tanks are filled to total height H with equal heights (H/2 each) of water and mercury: Tank 1 has water on top and mercury below; Tank 2 has mercury on top and water below. Without calculation, which tank empties completely first?", sub: [] },
+        { id: 90, subject: "FM", topic: "Tank Draining, Orifices, Nozzles, Diffusers & Jets", source: "Ashok Kumar (2020)", isNew: false,
+          text: "A completely closed rigid tank of height 50 m filled with water has a bottom opening such that no air can enter from outside. What happens when the bottom opening is opened?", sub: [] },
+        { id: 91, subject: "FM", topic: "Tank Draining, Orifices, Nozzles, Diffusers & Jets", source: "Rushi Kariya (2023); Vasu Srivastava (2020)", isNew: false,
+          text: "A closed tank holds water pressurized from above by nitrogen gas (N<sub>2</sub>) at 5 bar with a small bottom outlet.",
+          sub: [
+            "(a) Draw the outlet velocity versus time graph and explain how to solve the problem (including what thermodynamic process the trapped expanding gas undergoes).",
+            "(b) On the same graph, draw velocity versus time if there is no N<sub>2</sub> (open tank)—which tank takes longer to empty, and will all the water come out in the first case?",
+            "(c) What if the tank contains only N<sub>2</sub> at 5 bar (no water)? Find velocity versus time."
+          ] },
+        { id: 92, subject: "FM", topic: "Tank Draining, Orifices, Nozzles, Diffusers & Jets", source: "Mechanical Pantomath Interview-13", isNew: false,
+          text: "A water tank has three openings—two on opposite side walls and one on the bottom face—with three identical empty buckets placed below them. Compare the exit velocities and determine which bucket fills first, second, and third.", sub: [] },
+        { id: 93, subject: "FM", topic: "Tank Draining, Orifices, Nozzles, Diffusers & Jets", source: "Mechanical Pantomath Interview-14", isNew: false,
+          text: "A water tank has two taps at different heights discharging into two identical empty tanks. Which tank fills first, and why? If a solid ball is placed inside the upper tank, does the filling time change?", sub: [] },
+        { id: 94, subject: "FM", topic: "Tank Draining, Orifices, Nozzles, Diffusers & Jets", source: "Mechanical Pantomath Interview-10", isNew: false,
+          text: "A water tank has two small openings—one at mid-height and one at the bottom. Find the exit velocities, where each jet hits the ground, and how to find the point of intersection of the two jets.", sub: [] },
+        { id: 95, subject: "FM", topic: "Tank Draining, Orifices, Nozzles, Diffusers & Jets", source: "Mechanical Pantomath Interview-1", isNew: false,
+          text: "A closed pipe is attached to a water tank (closed at both ends) and both ends are suddenly opened. What happens, why does it happen, and which principle is acting here?", sub: [] },
+
+        { id: 96, subject: "FM", topic: "Connected Tanks & Unsteady Filling/Emptying", source: "Krishnendu Pal (2020); Abhinav Dubey (Quora, 2018); Mechanical Pantomath Interview-7", isNew: false,
+          text: "Two cylindrical tanks of diameters D and d contain water at different initial heights (e.g., 2 m and 4 m, or one full and one empty) connected by a bottom pipe with a closed valve.",
+          sub: [
+            "(a) When the valve is opened, what is the final equilibrium water height in both tanks?",
+            "(b) Draw height versus time graphs for both containers and justify whether the curves are linear, parabolic, or exponential.",
+            "(c) What happens if a weighted piston is placed on top of one tank?",
+            "(d) What happens if the second tank is sealed/closed at the top so air is trapped inside, and how do you solve for the final water level?"
+          ] },
+        { id: 97, subject: "FM", topic: "Connected Tanks & Unsteady Filling/Emptying", source: "Manish Mishra (2020); Mechanical Pantomath Interview-5 & 12", isNew: false,
+          text: "Water enters an open tank from a top inlet tap of diameter d at a constant flow rate Q, while a bottom/side outlet tap of the same diameter d is open simultaneously.",
+          sub: [
+            "(a) After some time t, will water remain in the tank or not?",
+            "(b) If water remains, what will its steady-state height be?",
+            "(c) Draw the water height h versus time t graph and justify its shape from mass conservation."
+          ] },
+
+        { id: 98, subject: "FM", topic: "Viscous Flow, Pipe & Annular Flow, Boundary Layers & Continuum", source: "Mechanical Pantomath Interview-5; Reddit r/GATEtard (May 2026)", isNew: false,
+          text: "What are laminar and turbulent flows? Draw and compare their velocity profiles in a pipe, identify which has higher centerline velocity, define Reynolds number, and explain how it distinguishes laminar from turbulent flow.", sub: [] },
+        { id: 99, subject: "FM", topic: "Viscous Flow, Pipe & Annular Flow, Boundary Layers & Continuum", source: "Ashok Kumar (2020); Mechanical Pantomath Interview-9", isNew: false,
+          text: "Derive the parabolic velocity profile for steady laminar fully developed flow in a circular pipe from the Navier–Stokes equations, stating every assumption. Write the expression for head loss (Hagen–Poiseuille equation).", sub: [] },
+        { id: 100, subject: "FM", topic: "Viscous Flow, Pipe & Annular Flow, Boundary Layers & Continuum", source: "Mechanical Pantomath Interview-9", isNew: false,
+          text: "For laminar flow through an annular tube (between two concentric tubes), sketch the velocity profile and explain the head loss expression.", sub: [] },
+        { id: 101, subject: "FM", topic: "Viscous Flow, Pipe & Annular Flow, Boundary Layers & Continuum", source: "Krishna Kumar Dwivedi (2020/2021)", isNew: false,
+          text: "What is a boundary layer? If fluid flows over a needle or at the micro/molecular scale, will a boundary layer form? Where do the continuum hypothesis and boundary-layer theory fail?", sub: [] },
+        { id: 102, subject: "FM", topic: "Viscous Flow, Pipe & Annular Flow, Boundary Layers & Continuum", source: "Abhishek Yadav (2026)", isNew: false,
+          text: "A sphere is dropped into an infinite quiescent fluid. Draw its velocity versus time graph and explain how drag, buoyancy, and gravity balance at terminal velocity.", sub: [] },
+
+        { id: 103, subject: "FM", topic: "Flow Measurement, Venturimeter, Pitot Tube & Manometers", source: "Ashok Kumar (2020); Mechanical Pantomath Interview-4 & 6", isNew: false,
+          text: "How do you measure the flow rate of water in a pipe? Name all flow-measuring devices. If a venturimeter, rotameter, and orifice meter are unavailable, how do you measure flow using a Pitot tube—where do you place it and do you need a wall tap?", sub: [] },
+        { id: 104, subject: "FM", topic: "Flow Measurement, Venturimeter, Pitot Tube & Manometers", source: "Ishtdev Pandit (2020)", isNew: true,
+          text: "Water is flowing inside an opaque pipe and you have NO measuring instruments available. How can you determine the direction of water flow using only basic physical principles?", sub: [] },
+        { id: 105, subject: "FM", topic: "Flow Measurement, Venturimeter, Pitot Tube & Manometers", source: "Mechanical Pantomath Interview-4 & 6; Ishtdev Pandit (2020)", isNew: false,
+          text: "Explain the working principle of a venturimeter.",
+          sub: [
+            "(a) Is a venturimeter symmetric about the y-axis or x-axis? Why is the diverging cone longer, and what is backflow?",
+            "(b) Why do we reduce area using a converging section, and what is the throat diameter ratio?",
+            "(c) Why don't we reduce the throat diameter to capillary size for a more precise reading?",
+            "(d) Draw velocity and pressure variation along the venturimeter length for inviscid versus real flow.",
+            "(e) Can we connect the manometer between the throat and the diverging section instead of inlet and throat?",
+            "(f) If one mercury U-tube manometer is connected across the converging section (h<sub>1</sub>) and another across the diverging section (h<sub>2</sub>), compare h<sub>1</sub> and h<sub>2</sub>.",
+            "(g) Why doesn't the manometer fluid blow out when high-pressure fluid flows through the pipe?",
+            "(h) What happens if water replaces mercury as the manometric fluid?"
+          ] },
+        { id: 106, subject: "FM", topic: "Flow Measurement, Venturimeter, Pitot Tube & Manometers", source: "Ishtdev Pandit (2020)", isNew: true,
+          text: "In a venturimeter fitted with mercury U-tube manometers (inlet-to-throat and throat-to-outlet):",
+          sub: [
+            "(a) If mercury is removed so only water fills the inlet-to-throat U-tube, will water flow through the manometer tube? What if mercury is removed from the throat-to-outlet U-tube—in which direction will water flow?",
+            "(b) If the manometer tap tube is pushed inward to the pipe centerline facing into the flow (like a Pitot tube) versus open sideways at the centerline, how does the pressure head reading change?",
+            "(c) What happens if you keep shrinking the throat diameter further and further?"
+          ] },
+        { id: 107, subject: "FM", topic: "Flow Measurement, Venturimeter, Pitot Tube & Manometers", source: "Quora Mechanical Candidate (2017/2023)", isNew: true,
+          text: "In a venturimeter's diverging section, pressure increases along the flow direction—why does fluid flow from low pressure to high pressure? Also, to measure a very small pressure difference without switching away from mercury to a lighter fluid in an inverted manometer, how can you modify the manometer geometry?", sub: [] },
+
+        { id: 108, subject: "FM", topic: "Applied Fluid Mechanics, Pumps, Turbines & Cavitation", source: "Pramesh Doi (2024)", isNew: false,
+          text: "For flue gases flowing upward through a tall chimney of given height and flow rate:",
+          sub: [
+            "(a) Express the pressures at the inlet and outlet sections in terms of velocity head and static head.",
+            "(b) Up to what height will the plume rise after exiting the chimney?",
+            "(c) How do turbulence (Reynolds number) and density variations due to temperature and pressure changes affect the power required to push gases out of the chimney?"
+          ] },
+        { id: 109, subject: "FM", topic: "Applied Fluid Mechanics, Pumps, Turbines & Cavitation", source: "Krishna Kumar Dwivedi (2020/2021)", isNew: false,
+          text: "How do you calculate from first principles the pump power required to lift water from a ground reservoir up to a temple on a high hill?", sub: [] },
+        { id: 110, subject: "FM", topic: "Applied Fluid Mechanics, Pumps, Turbines & Cavitation", source: "Abhishek Yadav (2026)", isNew: false,
+          text: "Explain the design and working of a centrifugal pump and a hydraulic/steam turbine from first principles—draw all main components, explain blade geometry, select casing and blade materials, and discuss how turbines commonly fail.", sub: [] },
+        { id: 111, subject: "FM", topic: "Applied Fluid Mechanics, Pumps, Turbines & Cavitation", source: "Quora Mechanical Candidate (2014)", isNew: true,
+          text: "Explain cavitation and Net Positive Suction Head (NPSH — available vs. required) in a centrifugal pump, and explain practical methods to prevent cavitation.", sub: [] },
+        { id: 112, subject: "FM", topic: "Applied Fluid Mechanics, Pumps, Turbines & Cavitation", source: "Krishnendu Pal (2020)", isNew: false,
+          text: "How does an air cooler / water atomizer work using fluid mechanics principles?", sub: [] },
+        { id: 113, subject: "FM", topic: "Applied Fluid Mechanics, Pumps, Turbines & Cavitation", source: "Mechanical Pantomath Interview-8", isNew: false,
+          text: "Why does an aeroplane require a long runway for takeoff?", sub: [] },
+        { id: 114, subject: "FM", topic: "Applied Fluid Mechanics, Pumps, Turbines & Cavitation", source: "Quora Mechanical Candidate (2017)", isNew: false,
+          text: "Consider two identical tanks filled with fluid placed at height h above the ground with different bottom outlets/pressures—which tank's fluid jet will hit the ground first?", sub: [] },
+
+        // === SUBJECT 4: HEAT TRANSFER (HT) — 39 Questions ===
+        { id: 115, subject: "HT", topic: "Conduction, Plane Walls, Composite Slabs & Variable Conductivity", source: "Mechanical Pantomath Interview-5 & 10", isNew: false,
+          text: "What are the modes of heat transfer? State the governing law for conduction.", sub: [] },
+        { id: 116, subject: "HT", topic: "Conduction, Plane Walls, Composite Slabs & Variable Conductivity", source: "Krishna Kumar Dwivedi (2020/2021)", isNew: false,
+          text: "Where is the Taylor series expansion used in differential heat conduction analysis?", sub: [] },
+        { id: 117, subject: "HT", topic: "Conduction, Plane Walls, Composite Slabs & Variable Conductivity", source: "Mechanical Pantomath Interview-10", isNew: false,
+          text: "Two slabs of equal thickness x and thermal conductivities k and k/2 are placed in series with outer face temperatures T<sub>1</sub> &gt; T<sub>2</sub>. Draw the temperature versus length graph and explain why the slope differs in the two slabs.", sub: [] },
+        { id: 118, subject: "HT", topic: "Conduction, Plane Walls, Composite Slabs & Variable Conductivity", source: "Manish Mishra (2020)", isNew: false,
+          text: "Two slabs—one copper and one steel—are joined in series between temperatures T<sub>1</sub> and T<sub>2</sub>. Draw the temperature profile, compare their slopes, and state all assumptions made (such as 1D heat transfer and constant versus temperature-dependent k).", sub: [] },
+        { id: 119, subject: "HT", topic: "Conduction, Plane Walls, Composite Slabs & Variable Conductivity", source: "Mechanical Pantomath Interview-2; Quora (2017)", isNew: false,
+          text: "Two different materials of thicknesses x<sub>1</sub> and x<sub>2</sub> are joined together by a nut and bolt, with inner surface temperature T<sub>1</sub> and outer surface temperature T<sub>2</sub> (T<sub>1</sub> &gt; T<sub>2</sub>). Draw the temperature distribution diagram.", sub: [] },
+        { id: 120, subject: "HT", topic: "Conduction, Plane Walls, Composite Slabs & Variable Conductivity", source: "Krishna Kumar Dwivedi (2020/2021)", isNew: false,
+          text: "Three composite slabs have conductivities k<sub>1</sub> &gt; k<sub>2</sub> &gt; k<sub>3</sub>, where k<sub>3</sub> varies with temperature as k<sub>3</sub> = k<sub>0</sub>(1 + &beta;T), with fluid boundaries on the outside. Draw the temperature profile across the entire composite wall by physical intuition without writing full equations first.", sub: [] },
+        { id: 121, subject: "HT", topic: "Conduction, Plane Walls, Composite Slabs & Variable Conductivity", source: "Krishna Kumar Dwivedi (2020/2021)", isNew: false,
+          text: "A composite cylinder consists of aluminum surrounded by silver and then platinum. Draw the radial temperature profile. At the interface between aluminum and silver, is the temperature curve continuous or discontinuous, and is it differentiable?", sub: [] },
+        { id: 122, subject: "HT", topic: "Conduction, Plane Walls, Composite Slabs & Variable Conductivity", source: "Mechanical Pantomath Interview-10", isNew: false,
+          text: "Two slabs of conductivities k<sub>1</sub> and k<sub>2</sub> in series receive a constant heat flux q on one face and reject heat to ambient air (T<sub>&infin;</sub>) on the other face.",
+          sub: [
+            "(a) Write expressions for the surface and interface temperatures T<sub>1</sub>, T<sub>2</sub>, T<sub>3</sub> and draw the temperature profile (including across the slab–air interface).",
+            "(b) If the heat flux is doubled (q &rarr; 2q), redraw the temperature profile and compare the new slopes with the original slopes."
+          ] },
+        { id: 123, subject: "HT", topic: "Conduction, Plane Walls, Composite Slabs & Variable Conductivity", source: "Mechanical Pantomath Interview-12", isNew: false,
+          text: "A plane wall of conductivity k separates two different fluids (Fluid 1 on the left, Fluid 2 on the right) with surface temperatures T<sub>1</sub> and T<sub>2</sub>. Draw the temperature profile, write the governing temperature equation, and explain how convection on both sides modifies the profile.", sub: [] },
+        { id: 124, subject: "HT", topic: "Conduction, Plane Walls, Composite Slabs & Variable Conductivity", source: "Mechanical Pantomath Interview-6", isNew: false,
+          text: "A wall has hot fluid at 300&deg;C on its inner face and ambient air at 30&deg;C on its outer face. Draw the temperature versus length graph, specify the slope during convection, and explain how the temperature gradient behaves inside the thermal boundary layer.", sub: [] },
+
+        { id: 125, subject: "HT", topic: "Variable-Area Conduction, Heat Generation, Fins & Critical Radius", source: "Mechanical Pantomath Interview-7", isNew: false,
+          text: "Two solid cylinders of diameters d and 2d (same material k, curved surfaces insulated) have end temperatures of 100&deg;C and 30&deg;C. Draw and compare their axial temperature distributions along the length.", sub: [] },
+        { id: 126, subject: "HT", topic: "Variable-Area Conduction, Heat Generation, Fins & Critical Radius", source: "Mechanical Pantomath Interview-9", isNew: false,
+          text: "Draw the axial temperature profile for a cylinder insulated on its curved surface, first assuming constant thermal conductivity k and then assuming k &prop; T.", sub: [] },
+        { id: 127, subject: "HT", topic: "Variable-Area Conduction, Heat Generation, Fins & Critical Radius", source: "Vasu Srivastava (2020); Mechanical Pantomath Interview-3 & 5", isNew: true,
+          text: "Draw the radial temperature profile across a hollow cylindrical pipe wall carrying hot water (and when its inner surface is insulated). Prove mathematically why the curve inside the solid wall is logarithmic rather than linear or parabolic.", sub: [] },
+        { id: 128, subject: "HT", topic: "Variable-Area Conduction, Heat Generation, Fins & Critical Radius", source: "Ashish Ranjan (2017)", isNew: false,
+          text: "A solid cylinder is attached to a conical frustum (changing diameter along the length) under steady 1D axial conduction. Draw the temperature profile first for the simple cylinder and then for the cylinder–frustum assembly—is the frustum profile linear, concave, or convex, and why?", sub: [] },
+        { id: 129, subject: "HT", topic: "Variable-Area Conduction, Heat Generation, Fins & Critical Radius", source: "Mechanical Pantomath Interview-13", isNew: false,
+          text: "A solid conical body (curved surface insulated) has one end at 400&deg;C and the other end at 300&deg;C.",
+          sub: [
+            "(a) Plot the temperature profile along its length.",
+            "(b) If the cold end is exposed to air at 300&deg;C, will a thermal boundary layer form? If so, what does it look like and what is its thickness?",
+            "(c) Drill a uniform circular hole through the entire length of the cone—redraw temperature versus length and explain whether the curve's nature and local slope change."
+          ] },
+        { id: 130, subject: "HT", topic: "Variable-Area Conduction, Heat Generation, Fins & Critical Radius", source: "Mechanical Pantomath Interview-1", isNew: false,
+          text: "A hollow conical tube of length L has uniform wall thickness and end temperatures T<sub>1</sub> and T<sub>2</sub>. Draw temperature (T) versus distance (x) and temperature gradient (dT/dx) versus distance (x).", sub: [] },
+        { id: 131, subject: "HT", topic: "Variable-Area Conduction, Heat Generation, Fins & Critical Radius", source: "Ayush Umang (2022)", isNew: true,
+          text: "A cylindrical rod has steady-state internal heat generation with both end faces maintained at 300&deg;C (exposed to 30&deg;C ambient) and its lateral surface insulated.",
+          sub: [
+            "(a) Draw the axial temperature profile and justify why the slope is zero at the midpoint and increases toward the ends.",
+            "(b) How does the temperature profile change if the lateral insulation is removed so heat transfers from all sides?"
+          ] },
+        { id: 132, subject: "HT", topic: "Variable-Area Conduction, Heat Generation, Fins & Critical Radius", source: "Ishtdev Pandit (2020)", isNew: true,
+          text: "Two rods joined in series—Copper (length L/2) and Steel (length L/2)—have BOTH outer ends held at 400&deg;C while their lateral surfaces are uninsulated and convect heat to ambient air (composite pin fin). Draw the axial temperature profile across both rods and explain where the minimum temperature occurs and why.", sub: [] },
+        { id: 133, subject: "HT", topic: "Variable-Area Conduction, Heat Generation, Fins & Critical Radius", source: "Ashok Kumar (2020)", isNew: false,
+          text: "Compare insulation placed on an electrical wire versus insulation placed on a steam pipe.",
+          sub: [
+            "(a) Why is insulation used in both cases when one aims to maximize heat transfer and the other aims to minimize it?",
+            "(b) Draw the heat transfer rate versus outer radius graph, explain critical radius of insulation, and explain why total resistance reaches a minimum.",
+            "(c) How do you determine the optimum insulation thickness for a steam pipe in practice?"
+          ] },
+
+        { id: 134, subject: "HT", topic: "Transient Conduction, Lumped Capacitance & Cooling/Heating", source: "Krishna Kumar Dwivedi (2020/2021)", isNew: false,
+          text: "A hot solid metal cylinder is taken out of a furnace and cooled in ambient air. Sketch its radial temperature profile at t = 0 and at successive instants (t<sub>1</sub>, t<sub>2</sub>, &hellip;), explaining how temperature varies with both radius and time.", sub: [] },
+        { id: 135, subject: "HT", topic: "Transient Conduction, Lumped Capacitance & Cooling/Heating", source: "Krishna Kumar Dwivedi (2020/2021)", isNew: false,
+          text: "Explain the physical significance of the thermal time constant in lumped-capacitance analysis, and explain how the ambient reference temperature governs the thermal response of a body.", sub: [] },
+        { id: 136, subject: "HT", topic: "Transient Conduction, Lumped Capacitance & Cooling/Heating", source: "Quora Mechanical Candidate (2017)", isNew: false,
+          text: "A hot sphere of radius R is placed in ambient air. Draw its temperature versus time graph by physical intuition, and draw the temperature profile from the centerline of the sphere out into the ambient environment (stating the underlying Biot number condition).", sub: [] },
+        { id: 137, subject: "HT", topic: "Transient Conduction, Lumped Capacitance & Cooling/Heating", source: "Abhinav Dubey (Quora, 2018); Rushi Kariya (2023)", isNew: false,
+          text: "Two spherical metal balls of the same outer diameter—one hollow and one solid—start at the same elevated temperature (100&deg;C) in ambient air (30&deg;C).",
+          sub: [
+            "(a) Which ball cools faster, and why? Plot temperature versus time for both on the same graph and explain why the curve decays exponentially.",
+            "(b) What if both balls have the same mass instead of the same outer diameter? Re-plot on the same graph.",
+            "(c) What if both balls are rolled down an inclined plane (free vs. forced convection)? How do the curves, slopes, and dimensionless correlations change?",
+            "(d) What if the hollow ball's cavity is filled with water—which ball cools faster now, and why?"
+          ] },
+        { id: 138, subject: "HT", topic: "Transient Conduction, Lumped Capacitance & Cooling/Heating", source: "Manish Mishra (2020)", isNew: false,
+          text: "Two geometrically similar vessels of different sizes (or identical cups placed in a small room versus a large room) hold hot water at the same initial temperature. Which cools faster, and why?", sub: [] },
+        { id: 139, subject: "HT", topic: "Transient Conduction, Lumped Capacitance & Cooling/Heating", source: "Krishnendu Pal (2020)", isNew: false,
+          text: "An ice block is placed on a steel rod versus a copper rod.",
+          sub: [
+            "(a) Which melts the ice faster, and why? Draw temperature versus time graphs for both.",
+            "(b) How do the graph and its slope change if the rod's insulation is removed?",
+            "(c) If hot water is mixed with ice, how do you determine whether all the ice melts and what the final equilibrium temperature is? Draw temperature versus time for both water and ice, explaining why the slope decreases with time."
+          ] },
+        { id: 140, subject: "HT", topic: "Transient Conduction, Lumped Capacitance & Cooling/Heating", source: "Rushi Kariya (2023)", isNew: false,
+          text: "A vessel filled with water is heated from the bottom at a constant heat rate Q. Draw the bottom plate temperature (T<sub>1</sub>) and water temperature (T<sub>2</sub>) versus time on the same graph, and draw the vertical temperature variation across the bottom plate and water.", sub: [] },
+
+        { id: 141, subject: "HT", topic: "Convection, Boundary Layers, Heat Exchangers & Boiling", source: "Abhishek Yadav (2026)", isNew: false,
+          text: "A rectangular flat plate has length L much greater than width W (L &gt; W) and is cooled by a fan (forced convection). Compare blowing air along the length (L) versus along the width (W)—in which case is the average heat transfer coefficient h&#772; higher and cooling faster? Derive/integrate local h(x) to justify your answer.", sub: [] },
+        { id: 142, subject: "HT", topic: "Convection, Boundary Layers, Heat Exchangers & Boiling", source: "Vasu Srivastava (2020)", isNew: true,
+          text: "For external flow over a flat plate, plot the local convective heat transfer coefficient h<sub>x</sub> versus distance x across laminar, transition, and turbulent regimes, explaining its shape. When both natural and forced convection act simultaneously on a body, what dimensionless criterion (Gr/Re<sup>2</sup>) determines which mode dominates?", sub: [] },
+        { id: 143, subject: "HT", topic: "Convection, Boundary Layers, Heat Exchangers & Boiling", source: "Krishna Kumar Dwivedi (2020/2021)", isNew: false,
+          text: "A hot cylinder sits in ambient air (with air 10 m away at ambient temperature) and also encloses air inside it. Draw the temperature distribution from the interior air, across the cylinder wall, to the air 10 m outside.", sub: [] },
+        { id: 144, subject: "HT", topic: "Convection, Boundary Layers, Heat Exchangers & Boiling", source: "Monirul Hassan (2020); Reddit r/GATEtard (May 2026); Quora (2017/2023)", isNew: false,
+          text: "A vertical pipe carries water at a centerline temperature of 90&deg;C at very low velocity, with ambient air 20 m away at 20&deg;C.",
+          sub: [
+            "(a) Draw the temperature profile from the pipe centerline to 20 m away, explaining where the temperature actually reaches ambient T<sub>&infin;</sub> (thermal boundary layer thickness).",
+            "(b) Compare velocity and temperature profiles in pipe flow for laminar versus turbulent regimes and across different Prandtl numbers. When flow transitions from laminar to turbulent, how do thermal boundary layer thickness, heat transfer coefficient, and wall temperature change?"
+          ] },
+        { id: 145, subject: "HT", topic: "Convection, Boundary Layers, Heat Exchangers & Boiling", source: "Mechanical Pantomath Interview-8", isNew: false,
+          text: "Hot water flows through a pipe surrounded by cold ambient air.",
+          sub: [
+            "(a) Draw the temperature profile of the hot water along the pipe length.",
+            "(b) Draw the hydrodynamic and thermal boundary layers inside the pipe.",
+            "(c) Explain fully developed flow and entry length—what happens to entry length if the pipe diameter is doubled?"
+          ] },
+        { id: 146, subject: "HT", topic: "Convection, Boundary Layers, Heat Exchangers & Boiling", source: "Ashish Ranjan (2017); Mechanical Pantomath Interview-4, 5 & 13", isNew: false,
+          text: "Water enters a heated pipe at 1 atm and 0&deg;C / 25&deg;C / 30&deg;C and exits at 140&deg;C / 150&deg;C / 160&deg;C / 300&deg;C under constant wall heat flux.",
+          sub: [
+            "(a) Draw water temperature vs. length and pipe wall temperature vs. length.",
+            "(b) Why is there a horizontal segment at 100&deg;C? Does phase change occur only at 100&deg;C?",
+            "(c) At what temperature does phase change occur at 1 atm gauge vs. 1 atm absolute?",
+            "(d) If there is a pressure drop of 0.2 bar along the pipe, how does the graph change?",
+            "(e) Compare slopes of liquid-heating and vapor-superheating regions.",
+            "(f) Compare lengths L<sub>1</sub> (liquid), L<sub>2</sub> (phase change), and L<sub>3</sub> (superheated vapor)—which is largest and why?",
+            "(g) How does mean fluid temperature vary along the length, what is the wall heat transfer equation, and how does the thermal boundary layer develop?"
+          ] },
+        { id: 147, subject: "HT", topic: "Convection, Boundary Layers, Heat Exchangers & Boiling", source: "Shubham Sinha & Sachin Ramesh (GATE Wallah, 2024)", isNew: true,
+          text: "Draw and explain the boiling and condensation regimes—specifically how forced convection transitions into nucleate boiling (and sketch the boiling curve).", sub: [] },
+        { id: 148, subject: "HT", topic: "Convection, Boundary Layers, Heat Exchangers & Boiling", source: "Ishtdev Pandit (2020)", isNew: true,
+          text: "Given the inlet and outlet temperatures of hot and cold fluids, design a compact heat exchanger (parallel vs. counterflow).",
+          sub: [
+            "(a) What happens to LMTD and the temperature profiles in the special case where &Delta;T<sub>1</sub> = &Delta;T<sub>2</sub> (equal heat capacity rates in counterflow)?",
+            "(b) Write the overall heat transfer coefficient U (including wall conduction resistance) and explain how h is found via Nusselt number correlations.",
+            "(c) State the physical significance of Prandtl number (&delta;<sub>h</sub> / &delta;<sub>t</sub> &prop; Pr<sup>1/3</sup>) and compare velocity and temperature boundary layer profiles for Pr = 1."
+          ] },
+        { id: 149, subject: "HT", topic: "Convection, Boundary Layers, Heat Exchangers & Boiling", source: "Abhishek Yadav (2026)", isNew: false,
+          text: "Design a boiler and condenser for a thermal power plant—discuss material selection, corrosion/pitting failures, and the effect of alloying elements (Cr, Mo, Nb, C) in boiler steels.", sub: [] },
+
+        { id: 150, subject: "HT", topic: "Combined Modes & Radiation", source: "Mechanical Pantomath Interview-1", isNew: false,
+          text: "Two oil reservoirs at different temperatures (T<sub>1</sub> &gt; T<sub>2</sub>) are separated by solid walls enclosing a vacuum cavity, with top and bottom boundaries insulated. Draw the temperature versus distance profile across the entire system and identify the heat transfer mechanism in each zone.", sub: [] },
+        { id: 151, subject: "HT", topic: "Combined Modes & Radiation", source: "Quora Mechanical Candidate (2017/2019)", isNew: false,
+          text: "Under what physical conditions does thermal radiation become the dominant/most efficient mode of heat transfer compared to conduction and convection?", sub: [] },
+        { id: 152, subject: "HT", topic: "Combined Modes & Radiation", source: "Krishna Kumar Dwivedi (2020/2021)", isNew: false,
+          text: "An infinite-length cylinder holds a fluid restrained by plates; the plates are suddenly removed so the fluid drops, and insulation is suddenly applied and removed. Sketch the temperature variation with distance.", sub: [] },
+        { id: 153, subject: "HT", topic: "Combined Modes & Radiation", source: "Krishnendu Pal (2020)", isNew: false,
+          text: "If cooling water is directly mixed with a hot object/stream vs. indirect cooling, why isn't direct mixing always used in practical thermal systems?", sub: [] },
+
+        // === SUBJECT 5: THERMODYNAMICS (TD) — 30 Questions ===
+        { id: 154, subject: "TD", topic: "Laws of Thermodynamics, Processes & Temperature Scales", source: "Mechanical Pantomath Interview-2 & 12", isNew: false,
+          text: "State the Zeroth, First, Second, and Third Laws of Thermodynamics. What is the practical application of the Zeroth Law, and what are the different units of temperature?", sub: [] },
+        { id: 155, subject: "TD", topic: "Laws of Thermodynamics, Processes & Temperature Scales", source: "Mechanical Pantomath Interview-8; Vivek Mishra (Quora)", isNew: false,
+          text: "What is the thermodynamic temperature scale, and how do you derive its expression from a T–S diagram?", sub: [] },
+        { id: 156, subject: "TD", topic: "Laws of Thermodynamics, Processes & Temperature Scales", source: "Deshdeepak Gangwar (Quora, 2020)", isNew: true,
+          text: "Draw all fundamental thermodynamic processes (isochoric, isobaric, isothermal, adiabatic/isentropic, polytropic) on both P–V and T–S diagrams and compare their slopes.", sub: [] },
+
+        { id: 157, subject: "TD", topic: "Pure Substances, Phase Change, Boiling & Psychrometry", source: "Ashish Ranjan (2017); Mechanical Pantomath Interview-13", isNew: false,
+          text: "What are the triple point and critical point temperatures and pressures of water, and what is their physical significance?", sub: [] },
+        { id: 158, subject: "TD", topic: "Pure Substances, Phase Change, Boiling & Psychrometry", source: "Quora Mechanical Candidates (2014 & 2017)", isNew: true,
+          text: "State the Clausius–Clapeyron equation and explain its physical significance during phase change (including why boiling occurs below 100&deg;C at slightly reduced pressure).", sub: [] },
+        { id: 159, subject: "TD", topic: "Pure Substances, Phase Change, Boiling & Psychrometry", source: "Mechanical Pantomath Interview-6", isNew: false,
+          text: "A beaker containing ice at &minus;10&deg;C is heated at a constant rate.",
+          sub: [
+            "(a) Draw temperature versus time from solid to vapor, and compare slopes of solid, liquid, and vapor regions (citing specific heats).",
+            "(b) Compare phase-change times t<sub>1</sub> (melting) and t<sub>2</sub> (vaporization), and state latent heats of fusion and vaporization.",
+            "(c) Draw the T–v diagram for this process.",
+            "(d) Cover the beaker with a weighted piston (and then a frictionless piston / clamped lid)—how does the temperature vs. time graph change?"
+          ] },
+        { id: 160, subject: "TD", topic: "Pure Substances, Phase Change, Boiling & Psychrometry", source: "Mechanical Pantomath Interview-7 & 10; Quora (2017)", isNew: false,
+          text: "An open beaker/pot of water at 30&deg;C is heated on a furnace at a constant rate.",
+          sub: [
+            "(a) Draw temperature vs. time and mass of water vs. time (does mass reach zero, and why does superheated steam not appear for an open beaker?).",
+            "(b) Draw specific heat (c) vs. temperature (T) and explain its shape.",
+            "(c) Draw volume vs. time for the water.",
+            "(d) How does boiling time change on top of a hill?",
+            "(e) How does latent heat vary with pressure, and does water take longer to boil at higher or lower pressure?"
+          ] },
+        { id: 161, subject: "TD", topic: "Pure Substances, Phase Change, Boiling & Psychrometry", source: "Ishtdev Pandit (2020)", isNew: true,
+          text: "A rigid sealed container holds superheated steam at 1 bar and 400&deg;C and is left in a room at ambient temperature (25&deg;C) for one month. Describe the constant-volume cooling process on a T–v / P–v diagram and determine the final state and final pressure inside the container.", sub: [] },
+        { id: 162, subject: "TD", topic: "Pure Substances, Phase Change, Boiling & Psychrometry", source: "Mechanical Pantomath Interview-1", isNew: false,
+          text: "A closed box contains moist air. How do you calculate its specific humidity practically, and what is the name and procedure of the experiment used?", sub: [] },
+        { id: 163, subject: "TD", topic: "Pure Substances, Phase Change, Boiling & Psychrometry", source: "Mechanical Pantomath Interview-8", isNew: false,
+          text: "Explain evaporative cooling in an earthen clay pot and an air cooler on a psychrometric chart—why is a desert air cooler ineffective in Mumbai?", sub: [] },
+
+        { id: 164, subject: "TD", topic: "Ideal Gases, Piston–Cylinder Systems & Equilibrium", source: "Mechanical Pantomath Interview-10", isNew: false,
+          text: "State Boyle's law and Charles's law. If Boyle's law states PV = constant, why do both pressure and volume increase simultaneously when inflating a balloon? How does mass relate to P and V?", sub: [] },
+        { id: 165, subject: "TD", topic: "Ideal Gases, Piston–Cylinder Systems & Equilibrium", source: "Mechanical Pantomath Interview-10", isNew: false,
+          text: "A car tire initially at pressure P heats up during a long drive so its pressure rises to P<sub>1</sub>. How much air should be removed so that the pressure returns to P?", sub: [] },
+        { id: 166, subject: "TD", topic: "Ideal Gases, Piston–Cylinder Systems & Equilibrium", source: "Krishnendu Pal (2020)", isNew: false,
+          text: "A piston–cylinder contains helium gas with many small stones resting on the piston. The stones are removed one by one along a given T–V curve.",
+          sub: [
+            "(a) Explain why work is reversible/quasi-static and justify the sign in dW = P<sub>ext</sub> dV.",
+            "(b) Convert the given T–V curve to a P–V diagram and determine the work done and heat transfer."
+          ] },
+        { id: 167, subject: "TD", topic: "Ideal Gases, Piston–Cylinder Systems & Equilibrium", source: "Mechanical Pantomath Interview-5", isNew: false,
+          text: "Two insulated piston–cylinder arrangements contain two different ideal gases at the exact same initial state (P<sub>1</sub>, V<sub>1</sub>, T<sub>1</sub>) and receive the same amount of heat.",
+          sub: [
+            "(a) Which gas produces more work?",
+            "(b) Draw the P–V diagram.",
+            "(c) Which gas has greater expansion, and which gas has higher heat capacity?"
+          ] },
+        { id: 168, subject: "TD", topic: "Ideal Gases, Piston–Cylinder Systems & Equilibrium", source: "Mechanical Pantomath Interview-4", isNew: false,
+          text: "A gas in a piston–cylinder at (P<sub>1</sub>, V<sub>1</sub>, T<sub>1</sub>) is heated while weights are added onto the piston to keep volume constant. Draw the process on P–V and T–S diagrams.", sub: [] },
+        { id: 169, subject: "TD", topic: "Ideal Gases, Piston–Cylinder Systems & Equilibrium", source: "Vasu Srivastava (2020); Ayush Umang (2022)", isNew: true,
+          text: "A metallic (non-insulated) piston–cylinder holds air at atmospheric pressure and room temperature. Suddenly drop a heavy mass (10 kg) onto the piston, then leave the system undisturbed for a long time (10 hours).",
+          sub: [
+            "(a) Draw both stages (sudden adiabatic compression and subsequent isobaric cooling to ambient) on P–V and T–S diagrams, showing how to locate the final equilibrium state using the initial isotherm.",
+            "(b) Replace air with helium (&gamma; = 1.67 vs. 1.4) and redraw both stages on the same P–V diagram."
+          ] },
+        { id: 170, subject: "TD", topic: "Ideal Gases, Piston–Cylinder Systems & Equilibrium", source: "Ishtdev Pandit (2020)", isNew: true,
+          text: "A vertical metallic cylinder has small holes drilled around its mid-height wall and a weighted piston held above the holes by a latch. Release the latch so the piston drops past the holes, compressing the trapped air and cooling to room temperature; then remove the weight from the piston—will the piston return above the holes or stop below? Plot the full cycle on P–V and T–S diagrams. Finally, what changes on the P–V diagram if a small explosive charge releases energy inside the cylinder?", sub: [] },
+        { id: 171, subject: "TD", topic: "Ideal Gases, Piston–Cylinder Systems & Equilibrium", source: "Abhinav Dubey (Quora, 2018); Mechanical Pantomath Interview-14", isNew: false,
+          text: "A vertical frictionless piston–cylinder contains gas of mass m at (P<sub>1</sub>, V<sub>1</sub>, T<sub>1</sub>) under a piston of weight W and atmospheric pressure.",
+          sub: [
+            "(a) Find the piston's equilibrium position when suspended under gravity and after inverting the cylinder upside down, and plot both states on a P–V diagram.",
+            "(b) If one state reading is taken during the day and another at night, plot the process on a P–V diagram and describe the piston's motion from day to night."
+          ] },
+        { id: 172, subject: "TD", topic: "Ideal Gases, Piston–Cylinder Systems & Equilibrium", source: "Mechanical Pantomath Interview-11; Quora (2018)", isNew: false,
+          text: "A vertical piston–cylinder has upper stoppers and gas initially at state 1. Turn on a heater so the piston moves up until it strikes the stoppers, keep heating after it hits the stoppers, then turn off the heater and apply a large impact force to push the piston back to its original position. Draw the complete process on a P–V diagram and name every process.", sub: [] },
+        { id: 173, subject: "TD", topic: "Ideal Gases, Piston–Cylinder Systems & Equilibrium", source: "Monirul Hassan (2020)", isNew: true,
+          text: "A vertical piston–cylinder is heated from below until the piston hits upper stoppers, continues heating isochorically, and is then allowed to cool naturally in ambient air. At what exact condition (pressure/temperature) does the piston leave the stoppers and begin moving downward, and where does it finally settle?", sub: [] },
+        { id: 174, subject: "TD", topic: "Ideal Gases, Piston–Cylinder Systems & Equilibrium", source: "Mechanical Pantomath Interview-9", isNew: false,
+          text: "An insulated piston–cylinder with a weighted piston and external atmospheric pressure has an external force applied to push the piston downward (with a small opening). Draw the P–V diagram for the state change.", sub: [] },
+        { id: 175, subject: "TD", topic: "Ideal Gases, Piston–Cylinder Systems & Equilibrium", source: "Mechanical Pantomath Interview-2; Quora (2017)", isNew: false,
+          text: "Two rigid tanks—Tank 1 at (P, 4V, T) and Tank 2 at (2P, 2V, T)—are connected by a pipe with a closed valve at constant temperature. What happens when the valve is opened, and what is the final pressure?", sub: [] },
+        { id: 176, subject: "TD", topic: "Ideal Gases, Piston–Cylinder Systems & Equilibrium", source: "Rushi Kariya (2023); Reddit r/GATEtard (May 2026)", isNew: false,
+          text: "A closed horizontal cylinder is divided into two compartments by a freely moving piston with ideal gases at given initial states on both sides.",
+          sub: [
+            "(a) Explain the procedure to find the final equilibrium position of the separator/piston.",
+            "(b) Rotate the cylinder vertically by 90&deg;: calculate final P, V, T on both sides and plot on P–V and T–S diagrams (adiabatic piston).",
+            "(c) Now assume the piston is thermally conducting and wait a long time—recalculate final P, V, T and plot on the same P–V and T–S diagrams."
+          ] },
+
+        { id: 177, subject: "TD", topic: "Compressors, Carnot, Rankine & IC Engine Cycles", source: "Mechanical Pantomath Interview-3", isNew: false,
+          text: "Between isothermal, adiabatic, and isentropic compression in a compressor, which consumes minimum work? Prove it graphically on a P–V diagram and theoretically.", sub: [] },
+        { id: 178, subject: "TD", topic: "Compressors, Carnot, Rankine & IC Engine Cycles", source: "Mechanical Pantomath Interview-2, 8 & 11; Quora (2017)", isNew: false,
+          text: "Explain the Carnot cycle. Do Carnot and Rankine cycles exist naturally or are they engineered models? If the Carnot cycle is not practical, why do we study it, and why is it the most efficient cycle?", sub: [] },
+        { id: 179, subject: "TD", topic: "Compressors, Carnot, Rankine & IC Engine Cycles", source: "Pramesh Doi (2024); Abhishek Yadav (2026); Mechanical Pantomath Interview-2 & 11", isNew: false,
+          text: "Explain the working and components of a thermal power plant / Rankine cycle, and draw it on T–S and h–s (Mollier) diagrams.",
+          sub: [
+            "(a) Does temperature increase linearly in the boiler? Show this on the T–S diagram.",
+            "(b) Why don't we remove the condenser to make it an open cycle instead of a closed cycle?",
+            "(c) What parameters (boiler/condenser pressure, superheating, reheat, regeneration) increase Rankine cycle efficiency, and derive their effect from T–S areas?"
+          ] },
+        { id: 180, subject: "TD", topic: "Compressors, Carnot, Rankine & IC Engine Cycles", source: "Ayush Umang (2022); Quora (2018)", isNew: true,
+          text: "For a 1000 MW coal-fired thermal power plant:",
+          sub: [
+            "(a) Calculate daily coal consumption from first principles (stating assumed overall efficiency, boiler efficiency, and calorific value) and explain whether steam mass flow rate is needed.",
+            "(b) Explain why overall efficiency is ~30% instead of 60–70% (Second Law limit) and why a steam power plant can exceed IC engine efficiency.",
+            "(c) Give four reasons why the Rankine cycle is preferred over the Carnot cycle.",
+            "(d) Explain how to compute mean temperature of heat addition (T<sub>m</sub>), whether entropy change can be found without steam tables/Mollier chart, and why condenser pressure is kept below atmospheric (vacuum)."
+          ] },
+        { id: 181, subject: "TD", topic: "Compressors, Carnot, Rankine & IC Engine Cycles", source: "Pramesh Doi (2024); Abhishek Yadav (2026); Mechanical Pantomath Interview-2; Quora (2017)", isNew: false,
+          text: "Compare identical steam power plants placed in different climates/locations (e.g., Shimla vs. Mumbai, or Rajasthan vs. Leh-Ladakh vs. England). Which produces higher net power output and efficiency theoretically, what happens to pump work, and what changes practically?", sub: [] },
+        { id: 182, subject: "TD", topic: "Compressors, Carnot, Rankine & IC Engine Cycles", source: "Mechanical Pantomath Interview-3, 8 & 11; Quora (2018)", isNew: false,
+          text: "Explain the Brayton cycle and the 4-stroke Diesel cycle (along with Otto, Dual, Stirling, Ericsson, Atkinson, and Lenoir cycles). At which point on the Diesel cycle do you design the engine cylinder and flywheel (T–&theta; diagram)?", sub: [] },
+        { id: 183, subject: "TD", topic: "Compressors, Carnot, Rankine & IC Engine Cycles", source: "Abhishek Yadav (2026); Mechanical Pantomath Interview-11", isNew: false,
+          text: "Why do real heat transfer and expansion processes in power cycles generate entropy, and how does the T–S diagram visually represent both reversible work and heat transfer?", sub: [] }
+      ];
+
+      /* ------------------------------------------------------------------
+         LOCALSTORAGE PERSISTENCE
+         ------------------------------------------------------------------ */
+      const STORAGE_KEYS = {
+        mastered: "barc_me_183_mastered_v2",
+        flagged:  "barc_me_183_flagged_v2",
+        notes:    "barc_me_183_notes_v2",
+        theme:    "barc_me_183_theme_v2",
+        pMastered: "barc_me_practice_30_mastered_v1",
+        pFlagged:  "barc_me_practice_30_flagged_v1",
+        pNotes:    "barc_me_practice_30_notes_v1"
+      };
+
+      function loadJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) { return fallback; }
+      }
+
+      function saveJSON(key, val) {
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+      }
+
+      const state = {
+        mastered: new Set(loadJSON(STORAGE_KEYS.mastered, [])),
+        flagged:  new Set(loadJSON(STORAGE_KEYS.flagged, [])),
+        notes:    loadJSON(STORAGE_KEYS.notes, {}),
+        pMastered: new Set(loadJSON(STORAGE_KEYS.pMastered, [])),
+        pFlagged:  new Set(loadJSON(STORAGE_KEYS.pFlagged, [])),
+        pNotes:    loadJSON(STORAGE_KEYS.pNotes, {}),
+        theme:    loadJSON(STORAGE_KEYS.theme, "light"),
+        subject:  "ALL",          // "ALL" | "EM" | "SOM" | "FM" | "HT" | "TD" | "PRACTICE"
+        practiceSubject: "ALL",   // "ALL" | "EM" | "SOM" | "FM" | "HT" | "TD" | "TRAP"
+        status:   "all",
+        search:   "",
+        collapsedTopics: new Set(),
+        openNotes: new Set(),
+        drillPool: "verified",    // "verified" | "practice"
+        currentDrillId: null,
+        timerSeconds: 0,
+        timerMode: "elapsed",
+        timerRunning: false,
+        timerInterval: null
+      };
+
+      /* ------------------------------------------------------------------
+         DOM REFERENCES
+         ------------------------------------------------------------------ */
+      const dom = {
+        themeToggle: document.getElementById("themeToggle"),
+        themeIcon: document.getElementById("themeIcon"),
+        themeLabel: document.getElementById("themeLabel"),
+        headerMockDrillBtn: document.getElementById("headerMockDrillBtn"),
+        exportJsonBtn: document.getElementById("exportJsonBtn"),
+        printBtn: document.getElementById("printBtn"),
+        overallCount: document.getElementById("overallCount"),
+        overallPercent: document.getElementById("overallPercent"),
+        overallFill: document.getElementById("overallFill"),
+        overallProgressBar: document.getElementById("overallProgressBar"),
+        practiceProgressPill: document.getElementById("practiceProgressPill"),
+        subjectCards: document.getElementById("subjectCards"),
+        subjectTabs: document.getElementById("subjectTabs"),
+        statusPills: document.getElementById("statusPills"),
+        searchInput: document.getElementById("searchInput"),
+        clearSearchBtn: document.getElementById("clearSearchBtn"),
+        toggleExpandBtn: document.getElementById("toggleExpandBtn"),
+        resetBtn: document.getElementById("resetBtn"),
+        resultsInfo: document.getElementById("resultsInfo"),
+        questionContainer: document.getElementById("questionContainer"),
+        printPracticeAppendix: document.getElementById("printPracticeAppendix"),
+        sourcesToggle: document.getElementById("sourcesToggle"),
+        sourcesContent: document.getElementById("sourcesContent"),
+        sourcesChevron: document.getElementById("sourcesChevron"),
+        drillModal: document.getElementById("drillModal"),
+        closeDrillModal: document.getElementById("closeDrillModal"),
+        drillModeVerifiedBtn: document.getElementById("drillModeVerifiedBtn"),
+        drillModePracticeBtn: document.getElementById("drillModePracticeBtn"),
+        drillBody: document.getElementById("drillBody"),
+        drillRevealBtn: document.getElementById("drillRevealBtn"),
+        drillRevealBox: document.getElementById("drillRevealBox"),
+        drillMasterBtn: document.getElementById("drillMasterBtn"),
+        drillFlagBtn: document.getElementById("drillFlagBtn"),
+        drillNextBtn: document.getElementById("drillNextBtn"),
+        timerModeLabel: document.getElementById("timerModeLabel"),
+        timerDisplay: document.getElementById("timerDisplay"),
+        timerStartPauseBtn: document.getElementById("timerStartPauseBtn"),
+        timerResetBtn: document.getElementById("timerResetBtn"),
+        timerModeBtn: document.getElementById("timerModeBtn"),
+        resetModal: document.getElementById("resetModal"),
+        closeResetModal: document.getElementById("closeResetModal"),
+        cancelResetBtn: document.getElementById("cancelResetBtn"),
+        confirmResetBtn: document.getElementById("confirmResetBtn"),
+        toast: document.getElementById("toast")
+      };
+
+      /* ------------------------------------------------------------------
+         HELPERS
+         ------------------------------------------------------------------ */
+      function showToast(msg) {
+        dom.toast.textContent = msg;
+        dom.toast.classList.add("show");
+        setTimeout(() => dom.toast.classList.remove("show"), 2600);
+      }
+
+      function stripHtml(html) {
+        const tmp = document.createElement("div");
+        tmp.innerHTML = html;
+        return (tmp.textContent || tmp.innerText || "").toLowerCase();
+      }
+
+      function getSubjectName(code) {
+        if (code === "TRAP") return "Panel Traps: Math & Project";
+        const s = SUBJECTS.find(x => x.code === code);
+        return s ? s.name : code;
+      }
+
+      function getFilteredPracticeQuestions() {
+        const term = state.search.trim().toLowerCase();
+        return PRACTICE_QUESTIONS.filter(q => {
+          if (state.practiceSubject !== "ALL" && q.subject !== state.practiceSubject) return false;
+          if (state.status === "mastered" && !state.pMastered.has(q.id)) return false;
+          if (state.status === "remaining" && state.pMastered.has(q.id)) return false;
+          if (state.status === "flagged" && !state.pFlagged.has(q.id)) return false;
+          if (term) {
+            const haystack = [
+              q.id.toLowerCase(),
+              stripHtml(q.text),
+              q.sub.map(stripHtml).join(" "),
+              q.topic.toLowerCase(),
+              getSubjectName(q.subject).toLowerCase(),
+              (state.pNotes[q.id] || "").toLowerCase()
+            ].join(" ");
+            if (!haystack.includes(term)) return false;
+          }
+          return true;
+        });
+      }
+
+      function getFilteredQuestions() {
+        const term = state.search.trim().toLowerCase();
+        return QUESTIONS.filter(q => {
+          if (state.subject !== "ALL" && q.subject !== state.subject) return false;
+          if (state.status === "mastered" && !state.mastered.has(q.id)) return false;
+          if (state.status === "remaining" && state.mastered.has(q.id)) return false;
+          if (state.status === "flagged" && !state.flagged.has(q.id)) return false;
+          if (state.status === "new" && !q.isNew) return false;
+          if (term) {
+            const haystack = [
+              "q" + q.id,
+              String(q.id),
+              stripHtml(q.text),
+              q.sub.map(stripHtml).join(" "),
+              q.topic.toLowerCase(),
+              q.source.toLowerCase(),
+              getSubjectName(q.subject).toLowerCase(),
+              (state.notes[q.id] || "").toLowerCase()
+            ].join(" ");
+            if (!haystack.includes(term)) return false;
+          }
+          return true;
+        });
+      }
+
+      /* ------------------------------------------------------------------
+         THEME
+         ------------------------------------------------------------------ */
+      function applyTheme() {
+        document.documentElement.setAttribute("data-theme", state.theme);
+        if (state.theme === "dark") {
+          dom.themeIcon.innerHTML = "&#9728;";
+          dom.themeLabel.textContent = "Light Mode";
+        } else {
+          dom.themeIcon.innerHTML = "&#9790;";
+          dom.themeLabel.textContent = "Dark Mode";
+        }
+      }
+
+      /* ------------------------------------------------------------------
+         DASHBOARD & TABS
+         ------------------------------------------------------------------ */
+      function renderDashboard() {
+        const total = QUESTIONS.length;
+        const masteredCount = state.mastered.size;
+        const pct = total ? Math.round((masteredCount / total) * 100) : 0;
+
+        dom.overallCount.textContent = `Verified Bank: ${masteredCount} / ${total}`;
+        dom.overallPercent.textContent = `${pct}%`;
+        dom.overallFill.style.width = `${pct}%`;
+        dom.overallProgressBar.setAttribute("aria-valuenow", masteredCount);
+        dom.practiceProgressPill.textContent = `Practice Topics: ${state.pMastered.size} / ${PRACTICE_QUESTIONS.length}`;
+
+        dom.subjectCards.innerHTML = SUBJECTS.map(s => {
+          const sMastered = QUESTIONS.filter(q => q.subject === s.code && state.mastered.has(q.id)).length;
+          const sPct = Math.round((sMastered / s.total) * 100);
+          return `
+            <button type="button" class="subj-card ${state.subject === s.code ? "active" : ""}" data-subj="${s.code}">
+              <div class="subj-card-top">
+                <span class="subj-code tag-${s.code}">${s.code}</span>
+                <span class="subj-count">${sMastered} / ${s.total}</span>
+              </div>
+              <div class="subj-name" title="${s.name}">${s.name}</div>
+              <div class="mini-track"><div class="mini-fill fill-${s.code}" style="width: ${sPct}%"></div></div>
+            </button>
+          `;
+        }).join("");
+
+        const verifiedTabs = [
+          { code: "ALL", label: `All Verified (${total})` },
+          ...SUBJECTS.map(s => ({ code: s.code, label: `${s.name} (${s.total})` }))
+        ];
+        dom.subjectTabs.innerHTML =
+          verifiedTabs.map(t => `
+            <button type="button" role="tab" class="tab-btn ${state.subject === t.code ? "active" : ""}"
+              data-subj="${t.code}" aria-selected="${state.subject === t.code}">${t.label}</button>
+          `).join("") +
+          `<span class="tab-divider" aria-hidden="true"></span>` +
+          `<button type="button" role="tab" class="tab-btn practice-tab ${state.subject === "PRACTICE" ? "active" : ""}"
+            data-subj="PRACTICE" aria-selected="${state.subject === "PRACTICE"}">Unreported Practice Topics (${PRACTICE_QUESTIONS.length})</button>`;
+
+        // Toggle "Newly Added (27)" pill visibility based on active mode
+        const newPill = dom.statusPills.querySelector('[data-status="new"]');
+        const allPill = dom.statusPills.querySelector('[data-status="all"]');
+        if (state.subject === "PRACTICE") {
+          if (newPill) newPill.style.display = "none";
+          if (allPill) allPill.textContent = `All (${PRACTICE_QUESTIONS.length})`;
+          if (state.status === "new") {
+            state.status = "all";
+            dom.statusPills.querySelectorAll(".pill-btn").forEach(p => p.classList.remove("active"));
+            if (allPill) allPill.classList.add("active");
+          }
+        } else {
+          if (newPill) newPill.style.display = "";
+          if (allPill) allPill.textContent = `All (${QUESTIONS.length})`;
+        }
+      }
+
+      /* ------------------------------------------------------------------
+         RENDER UNREPORTED PRACTICE VIEW (STRICTLY SEGREGATED)
+         ------------------------------------------------------------------ */
+      function renderPracticeView() {
+        const filtered = getFilteredPracticeQuestions();
+        dom.resultsInfo.textContent = `Showing ${filtered.length} of ${PRACTICE_QUESTIONS.length} unreported practice topics`;
+
+        let html = `
+          <div class="practice-disclaimer" role="note">
+            <strong>UNREPORTED HIGH-YIELD PRACTICE TOPICS — AI-Curated Conceptual Drill Set (NOT Historically Reported BARC Candidate Questions)</strong>
+            These 30 problems target important conceptual gaps under-represented in public candidate transcripts and are kept strictly separate from the 183 verified questions.
+          </div>
+          <div class="practice-subfilters" id="practiceSubfilters" role="group" aria-label="Practice subject sub-filters">
+            ${PRACTICE_SUBJECTS.map(ps => `
+              <button type="button" class="pill-btn ${state.practiceSubject === ps.code ? "active" : ""}" data-psubj="${ps.code}">
+                ${ps.name} (${ps.total})
+              </button>
+            `).join("")}
+          </div>
+        `;
+
+        if (filtered.length === 0) {
+          html += `
+            <div class="empty-state">
+              <h3>No matching practice topics found</h3>
+              <p>Try clearing your search keyword or switching the practice subject / status filter.</p>
+            </div>
+          `;
+          dom.questionContainer.innerHTML = html;
+          return;
+        }
+
+        const grouped = new Map();
+        for (const q of filtered) {
+          if (!grouped.has(q.subject)) grouped.set(q.subject, []);
+          grouped.get(q.subject).push(q);
+        }
+
+        for (const [subjCode, items] of grouped.entries()) {
+          const subjName = getSubjectName(subjCode);
+          html += `<section class="subject-block" aria-label="Practice: ${subjName}">`;
+          html += `<div class="subject-banner banner-${subjCode}"><h2>${subjName} — Practice Set</h2><span>${items.length} topic${items.length === 1 ? "" : "s"}</span></div>`;
+          html += `<div class="subtopic-body" style="padding:0;">`;
+
+          for (const q of items) {
+            const isMastered = state.pMastered.has(q.id);
+            const isFlagged = state.pFlagged.has(q.id);
+            const noteVal = state.pNotes[q.id] || "";
+            const hasNote = noteVal.trim().length > 0;
+            const isNoteOpen = state.openNotes.has(q.id);
+
+            html += `
+              <article class="q-card practice-card ${isMastered ? "mastered" : ""} ${isFlagged ? "flagged" : ""}" data-pid="${q.id}">
+                <div class="q-top">
+                  <div class="q-badges">
+                    <span class="q-id">${q.id}</span>
+                    <span class="q-subj-tag tag-${q.subject}">${q.subject}</span>
+                    <span class="q-practice-badge">UNREPORTED PRACTICE &middot; NOT REPORTED AT BARC</span>
+                  </div>
+                  <div class="q-controls">
+                    <label class="q-check-label">
+                      <input type="checkbox" class="p-master-checkbox" data-pid="${q.id}" ${isMastered ? "checked" : ""} />
+                      <span>Mastered</span>
+                    </label>
+                    <button type="button" class="icon-btn p-flag-btn ${isFlagged ? "flagged-active" : ""}"
+                      data-pid="${q.id}" aria-pressed="${isFlagged}" title="Flag for revision">
+                      ${isFlagged ? "&#9733;" : "&#9734;"}
+                    </button>
+                    <button type="button" class="icon-btn p-note-toggle-btn ${hasNote ? "has-note" : ""}"
+                      data-pid="${q.id}" aria-expanded="${isNoteOpen}" title="Whiteboard Notes">
+                      &#9998; Notes${hasNote ? " &bull;" : ""}
+                    </button>
+                  </div>
+                </div>
+                <div style="font-size:0.84rem; font-weight:700; color:var(--text-muted); margin-bottom:0.35rem;">${q.topic}</div>
+                <p class="q-text">${q.text}</p>
+                ${q.sub.length ? `<ul class="q-subs">${q.sub.map(s => `<li>${s}</li>`).join("")}</ul>` : ""}
+                <div class="notes-panel ${isNoteOpen ? "open" : ""}" id="p-notes-panel-${q.id}">
+                  <label for="p-note-input-${q.id}">Whiteboard Notes (${q.id})</label>
+                  <textarea id="p-note-input-${q.id}" class="p-note-textarea" data-pid="${q.id}" placeholder="Key derivations, assumptions, graphs, or conceptual traps...">${noteVal.replace(/</g, "&lt;")}</textarea>
+                </div>
+              </article>
+            `;
+          }
+          html += `</div></section>`;
+        }
+
+        dom.questionContainer.innerHTML = html;
+      }
+
+      /* ------------------------------------------------------------------
+         PRINT APPENDIX RENDERER (FOR CLEAN PAGE-BREAK PDF EXPORT)
+         ------------------------------------------------------------------ */
+      function renderPrintAppendix() {
+        let html = `
+          <div class="print-appendix-banner">
+            <h2>APPENDIX: UNREPORTED HIGH-YIELD PRACTICE TOPICS (AI-CURATED PRACTICE — NOT REPORTED BARC QUESTIONS)</h2>
+            <p>These 30 conceptual practice problems cover high-yield Mechanical Engineering topics under-represented in public candidate transcripts and are strictly segregated from the 183 verified candidate-reported questions above.</p>
+          </div>
+        `;
+        for (const q of PRACTICE_QUESTIONS) {
+          html += `
+            <article class="q-card" style="margin-bottom:0.55rem;">
+              <div class="q-top">
+                <div class="q-badges">
+                  <span class="q-id">${q.id}</span>
+                  <span class="q-subj-tag tag-${q.subject}">${getSubjectName(q.subject)}</span>
+                  <span class="q-practice-badge">UNREPORTED PRACTICE</span>
+                </div>
+              </div>
+              <div style="font-size:0.82rem; font-weight:700; margin-bottom:0.25rem;">${q.topic}</div>
+              <p class="q-text">${q.text}</p>
+              ${q.sub.length ? `<ul class="q-subs">${q.sub.map(s => `<li>${s}</li>`).join("")}</ul>` : ""}
+            </article>
+          `;
+        }
+        dom.printPracticeAppendix.innerHTML = html;
+      }
+
+      /* ------------------------------------------------------------------
+         QUESTION LIST RENDERING
+         ------------------------------------------------------------------ */
+      function renderQuestions() {
+        if (state.subject === "PRACTICE") {
+          renderPracticeView();
+          return;
+        }
+        const filtered = getFilteredQuestions();
+        dom.resultsInfo.textContent = `Showing ${filtered.length} of ${QUESTIONS.length} verified questions`;
+          }
+          dom.timerDisplay.textContent = formatTime(state.timerSeconds);
+        }, 1000);
+      }
+
+      function openRandomDrill() {
+        const isPractice = state.drillPool === "practice";
+        const pool = isPractice ? PRACTICE_QUESTIONS : getFilteredQuestions();
+        const fallbackPool = isPractice ? PRACTICE_QUESTIONS : QUESTIONS;
+        const activePool = pool.length ? pool : fallbackPool;
+
+        if (!activePool.length) {
+          showToast("No questions available in selected drill pool.");
+          return;
+        }
+        let candidates = activePool;
+        if (activePool.length > 1 && state.currentDrillId !== null) {
+          candidates = activePool.filter(q => q.id !== state.currentDrillId);
+        }
+        const q = candidates[Math.floor(Math.random() * candidates.length)];
+        state.currentDrillId = q.id;
+
+        const idLabel = isPractice ? q.id : `Q${q.id}`;
+        const originBadge = isPractice
+          ? `<div class="drill-origin-badge drill-origin-practice">UNREPORTED PRACTICE TOPIC &middot; NOT REPORTED AT BARC</div>`
+          : `<div class="drill-origin-badge drill-origin-verified">VERIFIED CANDIDATE QUESTION</div>`;
+
+        dom.drillBody.innerHTML = `
+          ${originBadge}
+          <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.45rem; flex-wrap:wrap;">
+            <span class="q-id">${idLabel}</span>
+            <span class="q-subj-tag tag-${q.subject}">${getSubjectName(q.subject)}</span>
+            ${(!isPractice && q.isNew) ? `<span class="q-new-badge">NEW</span>` : ""}
+          </div>
+          <div class="drill-subtopic">${q.topic}</div>
+          <div class="drill-question-box">
+            <p class="q-text">${q.text}</p>
+            ${q.sub.length ? `<ul class="q-subs">${q.sub.map(s => `<li>${s}</li>`).join("")}</ul>` : ""}
+          </div>
+        `;
+
+        const savedNoteRaw = isPractice ? state.pNotes[q.id] : state.notes[q.id];
+        const savedNote = savedNoteRaw ? savedNoteRaw.replace(/</g, "&lt;") : "<em>No personal notes saved yet for this question.</em>";
+        const sourceLine = isPractice
+          ? `<strong>Classification:</strong> AI-Curated Unreported High-Yield Practice Topic (Not historically reported at BARC)`
+          : `<strong>Source:</strong> ${q.source}`;
+        dom.drillRevealBox.innerHTML = `${sourceLine}<br/><strong>My Notes:</strong> ${savedNote}`;
+        dom.drillRevealBox.classList.remove("open");
+        dom.drillRevealBtn.innerHTML = "&#128065; Reveal Source &amp; My Notes";
+
+        updateDrillModeButtons();
+        updateDrillButtons(q.id);
+        resetTimer();
+        startTimer();
+        dom.drillModal.classList.add("open");
+      }
+
+      function updateDrillModeButtons() {
+        const isP = state.drillPool === "practice";
+        dom.drillModeVerifiedBtn.className = `drill-mode-btn ${!isP ? "active-verified" : ""}`;
+        dom.drillModePracticeBtn.className = `drill-mode-btn ${isP ? "active-practice" : ""}`;
+      }
+
+      function updateDrillButtons(id) {
+        const isP = state.drillPool === "practice";
+        const isM = isP ? state.pMastered.has(id) : state.mastered.has(id);
+        const isF = isP ? state.pFlagged.has(id) : state.flagged.has(id);
+        dom.drillMasterBtn.textContent = isM ? "✓ Mastered" : "Mark Mastered";
+        dom.drillMasterBtn.style.borderColor = isM ? "var(--success)" : "";
+        dom.drillMasterBtn.style.color = isM ? "var(--success)" : "";
+
+        dom.drillFlagBtn.innerHTML = isF ? "&#9733; Flagged" : "&#9734; Flag for Revision";
+        dom.drillFlagBtn.style.borderColor = isF ? "var(--warning)" : "";
+        dom.drillFlagBtn.style.color = isF ? "var(--warning)" : "";
+      }
+
+      /* ------------------------------------------------------------------
+         EXPORT NOTES / PROGRESS JSON (VERIFIED & PRACTICE STRICTLY SEPARATED)
+         ------------------------------------------------------------------ */
+      function exportProgressJSON() {
+        const payload = {
+          exportedAt: new Date().toISOString(),
+          bank: "BARC OCES/DGFS Mechanical Engineering — 183 Verified + 30 Unreported Practice",
+          verified: {
+            total: QUESTIONS.length,
+            masteredCount: state.mastered.size,
+            masteredIds: Array.from(state.mastered).sort((a, b) => a - b),
+            flaggedIds: Array.from(state.flagged).sort((a, b) => a - b),
+            notes: state.notes
+          },
+          practice: {
+            total: PRACTICE_QUESTIONS.length,
+            masteredCount: state.pMastered.size,
+            masteredIds: Array.from(state.pMastered).sort(),
+            flaggedIds: Array.from(state.pFlagged).sort(),
+            notes: state.pNotes
+          }
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "barc_oces_me_progress_notes.json";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("Exported Verified & Practice progress/notes to JSON");
+      }
+        let candidates = pool;
+        if (pool.length > 1 && state.currentDrillId !== null) {
+          candidates = pool.filter(q => q.id !== state.currentDrillId);
+        }
+        const q = candidates[Math.floor(Math.random() * candidates.length)];
+        state.currentDrillId = q.id;
+
+        dom.drillBody.innerHTML = `
+          <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.45rem; flex-wrap:wrap;">
+            <span class="q-id">Q${q.id}</span>
+            <span class="q-subj-tag tag-${q.subject}">${getSubjectName(q.subject)}</span>
+            ${q.isNew ? `<span class="q-new-badge">NEW</span>` : ""}
+          </div>
+          <div class="drill-subtopic">${q.topic}</div>
+          <div class="drill-question-box">
+            <p class="q-text">${q.text}</p>
+            ${q.sub.length ? `<ul class="q-subs">${q.sub.map(s => `<li>${s}</li>`).join("")}</ul>` : ""}
+          </div>
+        `;
+
+        const savedNote = state.notes[q.id] ? state.notes[q.id].replace(/</g, "&lt;") : "<em>No personal notes saved yet for this question.</em>";
+        dom.drillRevealBox.innerHTML = `<strong>Source:</strong> ${q.source}<br/><strong>My Notes:</strong> ${savedNote}`;
+        dom.drillRevealBox.classList.remove("open");
+        dom.drillRevealBtn.innerHTML = "&#128065; Reveal Source &amp; My Notes";
+
+        updateDrillButtons(q.id);
+        resetTimer();
+        startTimer();
+        dom.drillModal.classList.add("open");
+      }
+
+      function updateDrillButtons(id) {
+        const isM = state.mastered.has(id);
+        const isF = state.flagged.has(id);
+        dom.drillMasterBtn.textContent = isM ? "✓ Mastered" : "Mark Mastered";
+        dom.drillMasterBtn.style.borderColor = isM ? "var(--success)" : "";
+        dom.drillMasterBtn.style.color = isM ? "var(--success)" : "";
+
+        dom.drillFlagBtn.innerHTML = isF ? "&#9733; Flagged" : "&#9734; Flag for Revision";
+        dom.drillFlagBtn.style.borderColor = isF ? "var(--warning)" : "";
+        dom.drillFlagBtn.style.color = isF ? "var(--warning)" : "";
+      }
+
+      /* ------------------------------------------------------------------
+         EXPORT NOTES / PROGRESS JSON
+         ------------------------------------------------------------------ */
+      function exportProgressJSON() {
+        const payload = {
+          exportedAt: new Date().toISOString(),
+          bank: "BARC OCES/DGFS Mechanical Engineering (183 Questions | 37 Accounts)",
+          masteredCount: state.mastered.size,
+          masteredIds: Array.from(state.mastered).sort((a, b) => a - b),
+          flaggedIds: Array.from(state.flagged).sort((a, b) => a - b),
+          notes: state.notes
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "barc_oces_me_progress_notes.json";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("Exported progress & notes to barc_oces_me_progress_notes.json");
+      }
+
+      /* ------------------------------------------------------------------
+      dom.headerMockDrillBtn.addEventListener("click", () => {
+        state.drillPool = state.subject === "PRACTICE" ? "practice" : "verified";
+        openRandomDrill();
+      });
+      dom.practiceProgressPill.addEventListener("click", () => {
+        state.subject = "PRACTICE";
+        renderDashboard();
+        renderQuestions();
+      });
+      dom.exportJsonBtn.addEventListener("click", exportProgressJSON);
+      dom.printBtn.addEventListener("click", () => window.print());
+
+      dom.subjectCards.addEventListener("click", e => {
+        const card = e.target.closest(".subj-card");
+        if (!card) return;
+        const code = card.dataset.subj;
+        state.subject = (state.subject === code) ? "ALL" : code;
+        renderDashboard();
+        renderQuestions();
+      });
+
+      dom.subjectTabs.addEventListener("click", e => {
+        const tab = e.target.closest(".tab-btn");
+        if (!tab) return;
+        state.subject = tab.dataset.subj;
+        renderDashboard();
+        renderQuestions();
+      });
+
+      dom.statusPills.addEventListener("click", e => {
+        const pill = e.target.closest(".pill-btn");
+        if (!pill) return;
+        state.status = pill.dataset.status;
+        dom.statusPills.querySelectorAll(".pill-btn").forEach(p => p.classList.remove("active"));
+        pill.classList.add("active");
+        renderQuestions();
+      });
+
+      dom.searchInput.addEventListener("input", e => {
+        state.search = e.target.value;
+        dom.clearSearchBtn.classList.toggle("visible", state.search.length > 0);
+        renderQuestions();
+      });
+
+      dom.clearSearchBtn.addEventListener("click", () => {
+        state.search = "";
+        dom.searchInput.value = "";
+        dom.clearSearchBtn.classList.remove("visible");
+        dom.searchInput.focus();
+        renderQuestions();
+      });
+
+      dom.toggleExpandBtn.addEventListener("click", () => {
+        const headers = dom.questionContainer.querySelectorAll(".subtopic-header");
+        const anyOpen = Array.from(headers).some(h => !h.classList.contains("collapsed"));
+        headers.forEach(h => {
+          const key = decodeURIComponent(h.dataset.topicKey);
+          if (anyOpen) state.collapsedTopics.add(key);
+          else state.collapsedTopics.delete(key);
+        });
+        renderQuestions();
+      });
+
+      // Mock Drill Modal Events
+      dom.closeDrillModal.addEventListener("click", () => { stopTimer(); dom.drillModal.classList.remove("open"); });
+      dom.drillModeVerifiedBtn.addEventListener("click", () => {
+        if (state.drillPool === "verified") return;
+        state.drillPool = "verified";
+        state.currentDrillId = null;
+        openRandomDrill();
+      });
+      dom.drillModePracticeBtn.addEventListener("click", () => {
+        if (state.drillPool === "practice") return;
+        state.drillPool = "practice";
+        state.currentDrillId = null;
+        openRandomDrill();
+      });
+      dom.drillNextBtn.addEventListener("click", openRandomDrill);
+      dom.drillRevealBtn.addEventListener("click", () => {
+        const open = dom.drillRevealBox.classList.toggle("open");
+        dom.drillRevealBtn.innerHTML = open ? "&#128065; Hide Source &amp; Notes" : "&#128065; Reveal Source &amp; My Notes";
+      });
+      dom.drillMasterBtn.addEventListener("click", () => {
+        if (state.currentDrillId === null) return;
+        if (state.drillPool === "practice") {
+          if (state.pMastered.has(state.currentDrillId)) state.pMastered.delete(state.currentDrillId);
+          else state.pMastered.add(state.currentDrillId);
+          saveJSON(STORAGE_KEYS.pMastered, Array.from(state.pMastered));
+        } else {
+          if (state.mastered.has(state.currentDrillId)) state.mastered.delete(state.currentDrillId);
+          else state.mastered.add(state.currentDrillId);
+          saveJSON(STORAGE_KEYS.mastered, Array.from(state.mastered));
+        }
+        updateDrillButtons(state.currentDrillId);
+        renderDashboard();
+        renderQuestions();
+      });
+      dom.drillFlagBtn.addEventListener("click", () => {
+        if (state.currentDrillId === null) return;
+        if (state.drillPool === "practice") {
+          if (state.pFlagged.has(state.currentDrillId)) state.pFlagged.delete(state.currentDrillId);
+          else state.pFlagged.add(state.currentDrillId);
+          saveJSON(STORAGE_KEYS.pFlagged, Array.from(state.pFlagged));
+        } else {
+          if (state.flagged.has(state.currentDrillId)) state.flagged.delete(state.currentDrillId);
+          else state.flagged.add(state.currentDrillId);
+          saveJSON(STORAGE_KEYS.flagged, Array.from(state.flagged));
+        }
+        updateDrillButtons(state.currentDrillId);
+        renderQuestions();
+      });
+
+      dom.timerStartPauseBtn.addEventListener("click", () => {
+        if (state.timerRunning) stopTimer();
+        else startTimer();
+      });
+      dom.timerResetBtn.addEventListener("click", resetTimer);
+      dom.timerModeBtn.addEventListener("click", () => {
+        state.timerMode = state.timerMode === "elapsed" ? "countdown" : "elapsed";
+        resetTimer();
+      });
+
+      // Reset Modal
+      dom.resetBtn.addEventListener("click", () => dom.resetModal.classList.add("open"));
+      dom.closeResetModal.addEventListener("click", () => dom.resetModal.classList.remove("open"));
+      dom.cancelResetBtn.addEventListener("click", () => dom.resetModal.classList.remove("open"));
+      dom.confirmResetBtn.addEventListener("click", () => {
+        state.mastered.clear();
+        state.flagged.clear();
+        state.notes = {};
+        state.pMastered.clear();
+        state.pFlagged.clear();
+        state.pNotes = {};
+        state.openNotes.clear();
+        saveJSON(STORAGE_KEYS.mastered, []);
+        saveJSON(STORAGE_KEYS.flagged, []);
+        saveJSON(STORAGE_KEYS.notes, {});
+        saveJSON(STORAGE_KEYS.pMastered, []);
+        saveJSON(STORAGE_KEYS.pFlagged, []);
+        saveJSON(STORAGE_KEYS.pNotes, {});
+        dom.resetModal.classList.remove("open");
+        renderDashboard();
+        renderQuestions();
+        showToast("All Verified & Practice progress and notes cleared.");
+      });
+
+      [dom.drillModal, dom.resetModal].forEach(m => {
+        m.addEventListener("click", e => {
+          if (e.target === m) {
+            if (m === dom.drillModal) stopTimer();
+            m.classList.remove("open");
+          }
+        });
+      });
+
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") {
+          stopTimer();
+          dom.drillModal.classList.remove("open");
+          dom.resetModal.classList.remove("open");
+        }
+      });
+
+      // Delegated events inside Question Container
+      dom.questionContainer.addEventListener("click", e => {
+        const pSubjBtn = e.target.closest("#practiceSubfilters .pill-btn");
+        if (pSubjBtn) {
+          state.practiceSubject = pSubjBtn.dataset.psubj;
+          renderQuestions();
+          return;
+        }
+        const pFlagBtn = e.target.closest(".p-flag-btn");
+        if (pFlagBtn) {
+          const id = pFlagBtn.dataset.pid;
+          if (state.pFlagged.has(id)) state.pFlagged.delete(id);
+          else state.pFlagged.add(id);
+          saveJSON(STORAGE_KEYS.pFlagged, Array.from(state.pFlagged));
+          renderQuestions();
+          return;
+        }
+        const pNoteBtn = e.target.closest(".p-note-toggle-btn");
+        if (pNoteBtn) {
+          const id = pNoteBtn.dataset.pid;
+          const panel = document.getElementById(`p-notes-panel-${id}`);
+          if (state.openNotes.has(id)) {
+            state.openNotes.delete(id);
+            panel.classList.remove("open");
+            pNoteBtn.setAttribute("aria-expanded", "false");
+          } else {
+            state.openNotes.add(id);
+            panel.classList.add("open");
+            pNoteBtn.setAttribute("aria-expanded", "true");
+            const ta = panel.querySelector("textarea");
+            if (ta) ta.focus();
+          }
+          return;
+        }
+        const header = e.target.closest(".subtopic-header");
+        if (header) {
+          const key = decodeURIComponent(header.dataset.topicKey);
+          if (state.collapsedTopics.has(key)) state.collapsedTopics.delete(key);
+          else state.collapsedTopics.add(key);
+          renderQuestions();
+          return;
+        }
+        const flagBtn = e.target.closest(".flag-btn");
+        if (flagBtn) {
+          const id = Number(flagBtn.dataset.qid);
+          if (state.flagged.has(id)) state.flagged.delete(id);
+          else state.flagged.add(id);
+          saveJSON(STORAGE_KEYS.flagged, Array.from(state.flagged));
+          renderQuestions();
+          return;
+        }
+        const noteBtn = e.target.closest(".note-toggle-btn");
+        if (noteBtn) {
+          const id = Number(noteBtn.dataset.qid);
+          const panel = document.getElementById(`notes-panel-${id}`);
+          if (state.openNotes.has(id)) {
+            state.openNotes.delete(id);
+            panel.classList.remove("open");
+            noteBtn.setAttribute("aria-expanded", "false");
+          } else {
+            state.openNotes.add(id);
+            panel.classList.add("open");
+            noteBtn.setAttribute("aria-expanded", "true");
+            const ta = panel.querySelector("textarea");
+            if (ta) ta.focus();
+          }
+        }
+      });
+
+      dom.questionContainer.addEventListener("change", e => {
+        if (e.target.classList.contains("master-checkbox")) {
+          const id = Number(e.target.dataset.qid);
+          if (state.mastered.has(id)) state.mastered.delete(id);
+          else state.mastered.add(id);
+          saveJSON(STORAGE_KEYS.mastered, Array.from(state.mastered));
+          renderDashboard();
+          renderQuestions();
+        } else if (e.target.classList.contains("p-master-checkbox")) {
+          const id = e.target.dataset.pid;
+          if (state.pMastered.has(id)) state.pMastered.delete(id);
+          else state.pMastered.add(id);
+          saveJSON(STORAGE_KEYS.pMastered, Array.from(state.pMastered));
+          renderDashboard();
+          renderQuestions();
+        }
+      });
+
+      dom.questionContainer.addEventListener("input", e => {
+        if (e.target.classList.contains("note-textarea")) {
+          const id = Number(e.target.dataset.qid);
+          state.notes[id] = e.target.value;
+          saveJSON(STORAGE_KEYS.notes, state.notes);
+          const card = e.target.closest(".q-card");
+          const btn = card ? card.querySelector(".note-toggle-btn") : null;
+          if (btn) {
+            const hasText = e.target.value.trim().length > 0;
+            btn.classList.toggle("has-note", hasText);
+            btn.innerHTML = `&#9998; Notes${hasText ? " &bull;" : ""}`;
+          }
+        } else if (e.target.classList.contains("p-note-textarea")) {
+          const id = e.target.dataset.pid;
+          state.pNotes[id] = e.target.value;
+          saveJSON(STORAGE_KEYS.pNotes, state.pNotes);
+          const card = e.target.closest(".q-card");
+          const btn = card ? card.querySelector(".p-note-toggle-btn") : null;
+          if (btn) {
+            const hasText = e.target.value.trim().length > 0;
+            btn.classList.toggle("has-note", hasText);
+            btn.innerHTML = `&#9998; Notes${hasText ? " &bull;" : ""}`;
+          }
+        }
+      });
+
+      dom.sourcesToggle.addEventListener("click", () => {
+        const open = dom.sourcesContent.classList.toggle("open");
+        dom.sourcesToggle.setAttribute("aria-expanded", open);
+        dom.sourcesChevron.style.transform = open ? "rotate(180deg)" : "rotate(0deg)";
+      });
+
+      /* ------------------------------------------------------------------
+         INIT
+         ------------------------------------------------------------------ */
+      applyTheme();
+      renderDashboard();
+      renderQuestions();
+      renderPrintAppendix();
+    })();
+  </script>
+</body>
+</html>
