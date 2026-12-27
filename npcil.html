@@ -1,0 +1,2155 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NPCIL ET Mechanical — Complete Verified Interview Question Bank (107 Verified + 25 Practice)</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & THEME (100% OFFLINE — ZERO EXTERNAL DEPENDENCIES)
+       ========================================================================== */
+    :root {
+      --bg-page: #f3f6f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-muted: #edf2f7;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      /* Verified Accent: Deep Technical Blue / Teal */
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-soft: #eff6ff;
+      --accent-border: #3b82f6;
+
+      /* Semantic Status */
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+
+      /* Practice Accent: Warm Amber */
+      --practice-accent: #b45309;
+      --practice-bg: #fffbeb;
+      --practice-border: #f59e0b;
+
+      /* 9 Verified Subject Colors */
+      --c-fm:   #0e7490; --c-fm-bg:   #ecfeff;
+      --c-td:   #be123c; --c-td-bg:   #fff1f2;
+      --c-som:  #6d28d9; --c-som-bg:  #f5f3ff;
+      --c-ht:   #c2410c; --c-ht-bg:   #fff7ed;
+      --c-rac:  #0284c7; --c-rac-bg:  #f0f9ff;
+      --c-tom:  #4338ca; --c-tom-bg:  #eef2ff;
+      --c-mat:  #0f766e; --c-mat-bg:  #f0fdfa;
+      --c-em:   #1d4ed8; --c-em-bg:   #eff6ff;
+      --c-nuc:  #9333ea; --c-nuc-bg:  #faf5ff;
+
+      /* 5 Practice Sub-Category Colors */
+      --c-nucp: #b45309; --c-nucp-bg: #fef3c7;
+      --c-pmp:  #0369a1; --c-pmp-bg:  #e0f2fe;
+      --c-thm:  #c2410c; --c-thm-bg:  #ffedd5;
+      --c-des:  #047857; --c-des-bg:  #d1fae5;
+      --c-trap: #4338ca; --c-trap-bg: #e0e7ff;
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 20px 44px rgba(15, 23, 42, 0.24);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 12px;
+      --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0b1120;
+      --bg-surface: #111827;
+      --bg-subtle: #1e293b;
+      --bg-muted: #1f2937;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+      --border-strong: #334155;
+
+      --accent: #60a5fa;
+      --accent-hover: #93c5fd;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --accent-border: #3b82f6;
+
+      --success: #34d399;
+      --success-soft: rgba(16, 185, 129, 0.15);
+      --warning: #fbbf24;
+      --warning-soft: rgba(245, 158, 11, 0.16);
+      --danger: #f87171;
+      --danger-soft: rgba(239, 68, 68, 0.16);
+
+      --practice-accent: #fbbf24;
+      --practice-bg: rgba(245, 158, 11, 0.14);
+      --practice-border: #f59e0b;
+
+      --c-fm:   #22d3ee; --c-fm-bg:   rgba(14, 116, 144, 0.22);
+      --c-td:   #fb7185; --c-td-bg:   rgba(190, 18, 60, 0.22);
+      --c-som:  #a78bfa; --c-som-bg:  rgba(109, 40, 217, 0.22);
+      --c-ht:   #fb923c; --c-ht-bg:   rgba(194, 65, 12, 0.22);
+      --c-rac:  #38bdf8; --c-rac-bg:  rgba(2, 132, 199, 0.22);
+      --c-tom:  #818cf8; --c-tom-bg:  rgba(67, 56, 202, 0.24);
+      --c-mat:  #2dd4bf; --c-mat-bg:  rgba(15, 118, 110, 0.22);
+      --c-em:   #60a5fa; --c-em-bg:   rgba(29, 78, 216, 0.22);
+      --c-nuc:  #c084fc; --c-nuc-bg:  rgba(147, 51, 234, 0.22);
+
+      --c-nucp: #fbbf24; --c-nucp-bg: rgba(245, 158, 11, 0.2);
+      --c-pmp:  #38bdf8; --c-pmp-bg:  rgba(3, 105, 161, 0.22);
+      --c-thm:  #fb923c; --c-thm-bg:  rgba(194, 65, 12, 0.22);
+      --c-des:  #34d399; --c-des-bg:  rgba(4, 120, 87, 0.22);
+      --c-trap: #818cf8; --c-trap-bg: rgba(67, 56, 202, 0.24);
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.5);
+      --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.72);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    /* ==========================================================================
+       STICKY ULTRA-COMPACT HEADER (QUESTIONS VISIBLE ABOVE THE FOLD)
+       ========================================================================== */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .sticky-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0.5rem 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .brand-row h1 {
+      margin: 0;
+      font-size: clamp(0.95rem, 1.8vw, 1.16rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.14rem 0.52rem;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .stat-pill.practice-pill {
+      border-color: var(--practice-border);
+      background: var(--practice-bg);
+      color: var(--practice-accent);
+      cursor: pointer;
+    }
+    .stat-pill.practice-pill:hover { filter: brightness(0.95); }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      padding: 0.32rem 0.62rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      font-size: 0.76rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { background: var(--bg-muted); border-color: var(--accent); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    [data-theme="dark"] .btn-primary { color: #0b1120; }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+
+    /* ==========================================================================
+       MAIN CONTAINER, 9-SUBJECT KPI STRIP & TOOLBAR
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0.6rem 0.9rem 2.5rem;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(9, minmax(0, 1fr));
+      gap: 0.35rem;
+      margin-bottom: 0.55rem;
+    }
+    .kpi-card {
+      text-align: left;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.32rem 0.45rem;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+      box-shadow: var(--shadow-sm);
+    }
+    .kpi-card:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+    .kpi-card.active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+
+    .kpi-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.15rem;
+      margin-bottom: 0.12rem;
+    }
+    .kpi-code { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 800; padding: 0.04rem 0.28rem; border-radius: 4px; }
+    .kpi-count { font-family: var(--font-mono); font-size: 0.67rem; font-weight: 700; color: var(--text-muted); }
+    .kpi-name { font-size: 0.65rem; font-weight: 600; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 0.2rem; }
+    .mini-track { width: 100%; height: 3.5px; background: var(--bg-muted); border-radius: 999px; overflow: hidden; }
+    .mini-fill { height: 100%; width: 0%; border-radius: 999px; transition: width 0.25s ease; }
+
+    /* Subject Color Utilities */
+    .tag-FM   { color: var(--c-fm);   background: var(--c-fm-bg); }
+    .tag-TD   { color: var(--c-td);   background: var(--c-td-bg); }
+    .tag-SOM  { color: var(--c-som);  background: var(--c-som-bg); }
+    .tag-HT   { color: var(--c-ht);   background: var(--c-ht-bg); }
+    .tag-RAC  { color: var(--c-rac);  background: var(--c-rac-bg); }
+    .tag-TOM  { color: var(--c-tom);  background: var(--c-tom-bg); }
+    .tag-MAT  { color: var(--c-mat);  background: var(--c-mat-bg); }
+    .tag-EM   { color: var(--c-em);   background: var(--c-em-bg); }
+    .tag-NUC  { color: var(--c-nuc);  background: var(--c-nuc-bg); }
+
+    .tag-NUC_P { color: var(--c-nucp); background: var(--c-nucp-bg); }
+    .tag-PMP   { color: var(--c-pmp);  background: var(--c-pmp-bg); }
+    .tag-THM   { color: var(--c-thm);  background: var(--c-thm-bg); }
+    .tag-DES   { color: var(--c-des);  background: var(--c-des-bg); }
+    .tag-TRAP  { color: var(--c-trap); background: var(--c-trap-bg); }
+
+    .fill-FM  { background: var(--c-fm); }
+    .fill-TD  { background: var(--c-td); }
+    .fill-SOM { background: var(--c-som); }
+    .fill-HT  { background: var(--c-ht); }
+    .fill-RAC { background: var(--c-rac); }
+    .fill-TOM { background: var(--c-tom); }
+    .fill-MAT { background: var(--c-mat); }
+    .fill-EM  { background: var(--c-em); }
+    .fill-NUC { background: var(--c-nuc); }
+
+    /* Toolbar */
+    .toolbar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.52rem 0.75rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 0.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .tab-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.24rem;
+      padding-bottom: 0.42rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .tab-btn {
+      padding: 0.26rem 0.52rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all 0.14s ease;
+    }
+    .tab-btn:hover { background: var(--bg-muted); color: var(--text-primary); }
+    .tab-btn.active { background: var(--accent); color: #fff; }
+    [data-theme="dark"] .tab-btn.active { color: #0b1120; }
+
+    .tab-divider {
+      width: 2px;
+      height: 20px;
+      background: var(--border-strong);
+      margin: 0 0.22rem;
+    }
+    .tab-btn.practice-tab {
+      border: 1px solid var(--practice-border);
+      background: var(--practice-bg);
+      color: var(--practice-accent);
+      font-weight: 700;
+    }
+    .tab-btn.practice-tab.active {
+      background: var(--practice-border);
+      border-color: var(--practice-border);
+      color: #fff;
+    }
+    [data-theme="dark"] .tab-btn.practice-tab.active { color: #0b1120; }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 0.28rem; align-items: center; }
+    .pill-btn {
+      padding: 0.22rem 0.54rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .pill-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .pill-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .pill-btn.p-active { background: var(--practice-bg); border-color: var(--practice-border); color: var(--practice-accent); }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 210px;
+      max-width: 340px;
+    }
+    .search-wrap input {
+      width: 100%;
+      padding: 0.34rem 1.8rem 0.34rem 0.65rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      font-size: 0.8rem;
+    }
+    .search-wrap input:focus { outline: none; border-color: var(--accent); background: var(--bg-surface); }
+    .clear-btn {
+      position: absolute;
+      right: 0.3rem;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      padding: 0.1rem 0.3rem;
+      display: none;
+    }
+    .clear-btn.visible { display: inline-block; }
+
+    .results-bar {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       PRACTICE DISCLAIMER BANNER
+       ========================================================================== */
+    .practice-banner {
+      background: var(--practice-bg);
+      border: 2px solid var(--practice-border);
+      border-radius: var(--radius-md);
+      padding: 0.68rem 0.9rem;
+      margin-bottom: 0.65rem;
+      font-size: 0.83rem;
+    }
+    .practice-banner strong {
+      color: var(--practice-accent);
+      display: block;
+      font-size: 0.86rem;
+      margin-bottom: 0.15rem;
+    }
+
+    /* ==========================================================================
+       QUESTION CARDS
+       ========================================================================== */
+    .subject-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.42rem 0.78rem;
+      margin: 0.85rem 0 0.45rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent);
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+    .subject-heading:first-child { margin-top: 0; }
+    .subject-heading.h-FM    { border-left-color: var(--c-fm); }
+    .subject-heading.h-TD    { border-left-color: var(--c-td); }
+    .subject-heading.h-SOM   { border-left-color: var(--c-som); }
+    .subject-heading.h-HT    { border-left-color: var(--c-ht); }
+    .subject-heading.h-RAC   { border-left-color: var(--c-rac); }
+    .subject-heading.h-TOM   { border-left-color: var(--c-tom); }
+    .subject-heading.h-MAT   { border-left-color: var(--c-mat); }
+    .subject-heading.h-EM    { border-left-color: var(--c-em); }
+    .subject-heading.h-NUC   { border-left-color: var(--c-nuc); }
+    .subject-heading.h-NUC_P { border-left-color: var(--c-nucp); }
+    .subject-heading.h-PMP   { border-left-color: var(--c-pmp); }
+    .subject-heading.h-THM   { border-left-color: var(--c-thm); }
+    .subject-heading.h-DES   { border-left-color: var(--c-des); }
+    .subject-heading.h-TRAP  { border-left-color: var(--c-trap); }
+    .subject-heading span { font-family: var(--font-mono); font-size: 0.73rem; color: var(--text-muted); font-weight: 600; }
+
+    .cards-stack { display: flex; flex-direction: column; gap: 0.48rem; }
+
+    .q-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.72rem 0.9rem;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .q-card.mastered { background: var(--success-soft); border-color: rgba(5, 150, 105, 0.4); }
+    .q-card.flagged { border-left: 4px solid var(--warning); }
+    .q-card.practice-card { border-left: 4px solid var(--practice-border); }
+
+    .q-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.36rem;
+    }
+    .q-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 0.32rem; }
+    .q-id {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 800;
+      padding: 0.1rem 0.4rem;
+      border-radius: 5px;
+      background: var(--bg-muted);
+      border: 1px solid var(--border-strong);
+    }
+    .q-subj {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.1rem 0.4rem;
+      border-radius: 5px;
+    }
+    .q-corrob {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 0.09rem 0.44rem;
+      border-radius: 999px;
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid var(--success);
+    }
+    .q-practice-tag {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 0.09rem 0.42rem;
+      border-radius: 4px;
+      background: var(--practice-bg);
+      color: var(--practice-accent);
+      border: 1px solid var(--practice-border);
+    }
+
+    .q-actions { display: flex; align-items: center; gap: 0.3rem; }
+    .check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.18rem 0.44rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+    .check-pill input { accent-color: var(--success); width: 13px; height: 13px; margin: 0; cursor: pointer; }
+
+    .mini-btn {
+      padding: 0.18rem 0.44rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .mini-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .mini-btn.flagged-on { background: var(--warning-soft); border-color: var(--warning); color: var(--warning); }
+    .mini-btn.has-note { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+    .q-text { margin: 0; font-size: 0.91rem; font-weight: 500; color: var(--text-primary); }
+    .q-subs { margin: 0.34rem 0 0 1.2rem; padding: 0; font-size: 0.85rem; color: var(--text-secondary); }
+    .q-subs li { margin-bottom: 0.16rem; }
+    .q-source-line {
+      margin-top: 0.38rem;
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .notes-box {
+      display: none;
+      margin-top: 0.48rem;
+      padding-top: 0.45rem;
+      border-top: 1px dashed var(--border-strong);
+    }
+    .notes-box.open { display: block; }
+    .notes-box textarea {
+      width: 100%;
+      min-height: 60px;
+      padding: 0.45rem 0.6rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      font-size: 0.81rem;
+      resize: vertical;
+    }
+    .notes-box textarea:focus { outline: none; border-color: var(--accent); background: var(--bg-surface); }
+
+    .empty-state {
+      text-align: center;
+      padding: 2.2rem 1rem;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       EXPANDABLE FOOTER SOURCE AUDIT DRAWER
+       ========================================================================== */
+    .audit-drawer {
+      margin-top: 1.5rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .audit-drawer summary {
+      padding: 0.7rem 1rem;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .audit-drawer summary::-webkit-details-marker { display: none; }
+    .audit-drawer summary::after { content: "▼"; font-size: 0.72rem; color: var(--text-muted); }
+    .audit-drawer[open] summary::after { content: "▲"; }
+    .audit-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      padding: 0.85rem 1rem;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--border);
+    }
+    .audit-col h3 { margin: 0 0 0.4rem; font-size: 0.84rem; color: var(--text-primary); }
+    .audit-col ol { margin: 0; padding-left: 1.2rem; }
+    .audit-col li { margin-bottom: 0.2rem; }
+
+    /* ==========================================================================
+       DUAL-MODE WHITEBOARD MOCK DRILL MODAL
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 1000;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 720px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      padding: 1.1rem 1.25rem;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 0.7rem;
+    }
+    .modal-head h2 { margin: 0; font-size: 1rem; font-weight: 800; }
+    .close-btn {
+      border: none;
+      background: var(--bg-muted);
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+    }
+    .close-btn:hover { background: var(--danger-soft); color: var(--danger); }
+
+    .drill-controls-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+      margin-bottom: 0.65rem;
+    }
+    .pool-toggle {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.16rem;
+      gap: 0.16rem;
+    }
+    .pool-btn {
+      padding: 0.3rem 0.58rem;
+      border-radius: 4px;
+      border: none;
+      background: transparent;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+    .pool-btn.active-v { background: var(--accent); color: #fff; }
+    [data-theme="dark"] .pool-btn.active-v { color: #0b1120; }
+    .pool-btn.active-p { background: var(--practice-border); color: #fff; }
+    [data-theme="dark"] .pool-btn.active-p { color: #0b1120; }
+
+    .drill-select {
+      padding: 0.32rem 0.55rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      font-size: 0.77rem;
+      font-weight: 600;
+    }
+
+    .timer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.45rem 0.75rem;
+      margin-bottom: 0.7rem;
+    }
+    .timer-readout {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .origin-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 0.14rem 0.5rem;
+      border-radius: 999px;
+      margin-bottom: 0.4rem;
+    }
+    .origin-verified { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
+    .origin-practice { background: var(--practice-bg); color: var(--practice-accent); border: 1px solid var(--practice-border); }
+
+    .drill-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.85rem;
+      margin-bottom: 0.65rem;
+    }
+    .reveal-box {
+      display: none;
+      background: var(--bg-muted);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 0.8rem;
+      font-size: 0.81rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.7rem;
+    }
+    .reveal-box.open { display: block; }
+
+    .modal-foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.45rem;
+      padding-top: 0.6rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 1.1rem;
+      right: 1.1rem;
+      background: var(--text-primary);
+      color: var(--bg-surface);
+      padding: 0.55rem 0.9rem;
+      border-radius: var(--radius-md);
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: all 0.2s ease;
+      z-index: 1200;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Print-Only Full Sections */
+    .print-verified-all, .print-appendix { display: none; }
+
+    @media (max-width: 1024px) {
+      .kpi-strip { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      .kpi-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .audit-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ==========================================================================
+       PRINT / SAVE PDF STYLESHEET
+       ========================================================================== */
+    @media print {
+      :root, [data-theme="dark"] {
+        --bg-page: #fff; --bg-surface: #fff; --bg-subtle: #fff; --bg-muted: #f3f4f6;
+        --text-primary: #000; --text-secondary: #111; --text-muted: #444;
+        --border: #d1d5db; --border-strong: #9ca3af;
+      }
+      body { background: #fff !important; color: #000 !important; font-size: 9.2pt; }
+      .sticky-header { position: static; box-shadow: none; border-bottom: 2px solid #000; }
+      .header-actions, .kpi-strip, .toolbar, .q-actions, .modal-backdrop, .toast, #questionFeed { display: none !important; }
+      .container { max-width: 100%; padding: 0.4rem 0 0; }
+      .q-card { page-break-inside: avoid; break-inside: avoid; box-shadow: none; background: #fff !important; margin-bottom: 0.35rem; }
+      .subject-heading { page-break-after: avoid; border: 1px solid #000; }
+      .print-verified-all { display: block !important; }
+      .print-appendix { display: block !important; page-break-before: always; break-before: page; }
+      .audit-drawer { page-break-before: always; break-before: page; }
+    }
+  </style>
+</head>
+<body>
+  <!-- STICKY COMPACT HEADER -->
+  <header class="sticky-header">
+    <div class="sticky-inner">
+      <div class="brand-row">
+        <h1>NPCIL ET Mechanical &mdash; Complete Verified Interview Question Bank</h1>
+        <span class="stat-pill" id="verifiedPill">Verified: 0 / 107</span>
+        <button type="button" class="stat-pill practice-pill" id="practicePill" title="Open Unreported Practice Topics">
+          Practice: 0 / 25
+        </button>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary" id="openDrillBtn">&#127922; Whiteboard Mock Drill</button>
+        <button type="button" class="btn" id="exportJsonBtn">&#128190; Export JSON</button>
+        <button type="button" class="btn" id="printPdfBtn">&#128424; Print / PDF</button>
+        <button type="button" class="btn" id="themeBtn"><span id="themeIcon">&#9790;</span> <span id="themeText">Dark</span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- COMPACT 9-SUBJECT KPI STRIP -->
+    <section class="kpi-strip" id="kpiStrip" aria-label="Verified subject mastery"></section>
+
+    <!-- SUBJECT TABS & FILTER TOOLBAR -->
+    <section class="toolbar" aria-label="Subject tabs and filters">
+      <div class="tab-row" id="navTabs" role="tablist"></div>
+      <div class="filter-row">
+        <div class="pill-group" id="filterPills" role="group" aria-label="Filter pills"></div>
+        <div class="search-wrap">
+          <input type="search" id="searchInput" placeholder="Search Q-number, keyword, or source..." aria-label="Search questions" />
+          <button type="button" class="clear-btn" id="clearSearchBtn" aria-label="Clear search">&times;</button>
+        </div>
+        <div class="results-bar" id="resultsBar">Showing 107 of 107 verified questions</div>
+      </div>
+    </section>
+
+    <!-- MAIN QUESTION FEED (RENDERS IMMEDIATELY ABOVE THE FOLD) -->
+    <main id="questionFeed" aria-live="polite"></main>
+
+    <!-- PRINT-ONLY FULL VERIFIED & PAGE-BREAK PRACTICE APPENDIX -->
+    <section id="printVerifiedAll" class="print-verified-all" aria-hidden="true"></section>
+    <section id="printAppendix" class="print-appendix" aria-hidden="true"></section>
+
+    <!-- EXPANDABLE FOOTER SOURCE AUDIT DRAWER -->
+    <details class="audit-drawer" id="sourceAuditDrawer">
+      <summary>Source Audit: 26 Verified First-Person NPCIL ET Mechanical Accounts (12 YouTube + 14 Quora, 2017&ndash;2026)</summary>
+      <div class="audit-grid">
+        <div class="audit-col">
+          <h3>YouTube Candidate Accounts (12)</h3>
+          <ol>
+            <li>Abhishek Kumar (2023)</li>
+            <li>Ashish Kumar (2023)</li>
+            <li>Bhagirath (2024)</li>
+            <li>Raaz Gupta (2023)</li>
+            <li>Sachin Mishra (2023)</li>
+            <li>Reetesh Gupta (2023)</li>
+            <li>Rahul Gaurav (2022)</li>
+            <li>Satyam Singh (2023)</li>
+            <li>Kumar Shanu (2023)</li>
+            <li>Rohit Kumar (2025)</li>
+            <li>Sameer Ahmad (2022)</li>
+            <li>Rank 1 Anushakti Nagar (2025)</li>
+          </ol>
+        </div>
+        <div class="audit-col">
+          <h3>Quora Candidate Accounts (14)</h3>
+          <ol>
+            <li>Mumbai 23/05/19</li>
+            <li>Bangalore 24/05/19</li>
+            <li>Mumbai DRDO JRF</li>
+            <li>Saurav 18/06/22</li>
+            <li>Mumbai 2024 Pump/MV</li>
+            <li>Narora 81-Marks</li>
+            <li>Hut Beam</li>
+            <li>Rahul Bangalore 20/05/19</li>
+            <li>Delhi 20/05/19</li>
+            <li>Mumbai Panel-1 20/05/19</li>
+            <li>24 May 7-Member Panel</li>
+            <li>NPCIL 2019 Boiler/Watch</li>
+            <li>Creep/Spring/Salt Candidate</li>
+            <li>Quora 2017 ICE/MD/FM/RAC</li>
+          </ol>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <!-- DUAL-MODE WHITEBOARD MOCK DRILL MODAL -->
+  <div class="modal-backdrop" id="drillModal" role="dialog" aria-modal="true" aria-labelledby="drillTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h2 id="drillTitle">Whiteboard Mock Drill &mdash; NPCIL ET Mechanical</h2>
+        <button type="button" class="close-btn" id="closeDrillBtn" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="drill-controls-top">
+        <div class="pool-toggle" role="group" aria-label="Drill question pool">
+          <button type="button" class="pool-btn active-v" id="poolVerifiedBtn">Verified Questions Only (107)</button>
+          <button type="button" class="pool-btn" id="poolPracticeBtn">Unreported Practice Only (25)</button>
+        </div>
+        <select id="drillSubjectSelect" class="drill-select" aria-label="Filter drill subject"></select>
+      </div>
+
+      <div class="timer-bar">
+        <div>
+          <div style="font-size:0.68rem; font-weight:700; text-transform:uppercase; color:var(--text-muted);" id="timerLabel">5-Min Countdown</div>
+          <div class="timer-readout" id="timerDisplay">05:00</div>
+        </div>
+        <div style="display:flex; gap:0.35rem; flex-wrap:wrap;">
+          <button type="button" class="btn" id="timerToggleBtn">&#9654; Start</button>
+          <button type="button" class="btn" id="timerResetBtn">Reset</button>
+          <button type="button" class="btn" id="timerModeBtn">Switch to Stopwatch</button>
+        </div>
+      </div>
+
+      <div id="drillContent"></div>
+
+      <div style="margin-bottom:0.55rem;">
+        <button type="button" class="btn" id="toggleRevealBtn">&#128065; Reveal Source &amp; Notes</button>
+      </div>
+      <div class="reveal-box" id="drillRevealBox"></div>
+
+      <div class="modal-foot">
+        <div style="display:flex; gap:0.38rem; flex-wrap:wrap;">
+          <button type="button" class="btn" id="drillMasterBtn">Mark Mastered</button>
+          <button type="button" class="btn" id="drillFlagBtn">&#9734; Flag</button>
+        </div>
+        <button type="button" class="btn btn-primary" id="nextDrillBtn">Next Random &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ========================================================================
+         1. SAFE STORAGE HELPER (TRY/CATCH + IN-MEMORY FALLBACK)
+         ======================================================================== */
+      const memStore = {};
+      const safeStorage = {
+        get(key, fallback) {
+          try {
+            const raw = window.localStorage.getItem(key);
+            if (raw !== null) return JSON.parse(raw);
+          } catch (e) {
+            if (Object.prototype.hasOwnProperty.call(memStore, key)) return memStore[key];
+          }
+          return fallback;
+        },
+        set(key, value) {
+          memStore[key] = value;
+          try {
+            window.localStorage.setItem(key, JSON.stringify(value));
+          } catch (e) {
+            /* Safely persisted in memStore */
+          }
+        }
+      };
+
+      const KEYS = {
+        verified: "npcil_et_me_verified_v2",
+        practice: "npcil_et_me_practice_v2",
+        theme:    "npcil_et_me_theme_v2"
+      };
+
+      /* ========================================================================
+         2. SUBJECT & PRACTICE CATEGORY METADATA
+         ======================================================================== */
+      const VERIFIED_SUBJECTS = [
+        { code: "FM",  tab: "Fluid & Machinery",      name: "Fluid Mechanics & Hydraulic Machinery",         total: 28 },
+        { code: "TD",  tab: "Thermo & Power Plant",   name: "Thermodynamics, Power Plant & IC Engines",      total: 19 },
+        { code: "SOM", tab: "SOM",                    name: "Strength of Materials",                         total: 16 },
+        { code: "HT",  tab: "Heat Transfer",          name: "Heat Transfer",                                 total: 8  },
+        { code: "RAC", tab: "RAC & HVAC",             name: "Refrigeration & Air Conditioning",              total: 5  },
+        { code: "TOM", tab: "TOM & Design",           name: "Theory of Machines & Machine Design",           total: 12 },
+        { code: "MAT", tab: "Materials, Mfg & NDT",   name: "Material Science, Manufacturing & NDT",         total: 7  },
+        { code: "EM",  tab: "Engg Mechanics",         name: "Engineering Mechanics",                         total: 6  },
+        { code: "NUC", tab: "Nuclear & Plant Gen",    name: "Nuclear Basics, Instrumentation, Quality & Gen",total: 6  }
+      ];
+
+      const PRACTICE_CATS = [
+        { code: "ALL",   name: "All Practice",       total: 25 },
+        { code: "NUC_P", name: "Nuclear Plant",      total: 7  },
+        { code: "PMP",   name: "Pumps & Piping",     total: 5  },
+        { code: "THM",   name: "Thermal & HT",       total: 5  },
+        { code: "DES",   name: "Design & Materials", total: 4  },
+        { code: "TRAP",  name: "Panel Traps",        total: 4  }
+      ];
+
+      /* ========================================================================
+         3. COMPLETE 107 VERIFIED QUESTIONS (VERBATIM — Q1..Q107)
+         ======================================================================== */
+      const VERIFIED_QUESTIONS = [
+        // === FM (28: Q1–Q28) ===
+        { id: "Q1", subject: "FM", corrob: 6, source: "Raaz 2023, Mumbai 23/05/19, Sameer 2022, Bangalore 20/05/19, Sachin 2023, Quora 2017",
+          text: "Classify industrial pumps (centrifugal, reciprocating, rotary/screw, submersible) and explain the construction and working principle of centrifugal vs. reciprocating pumps.",
+          sub: ["Explain the working and applications of a screw pump.", "Which type of pump is used in the crude oil industry and why?"] },
+        { id: "Q2", subject: "FM", corrob: 5, source: "Raaz 2023, Sameer 2022, Mumbai 20/05/19, Quora 2024, Rank 1 2025",
+          text: "Draw and explain the operating characteristic curves (Head vs. Discharge, Power vs. Discharge, Efficiency vs. Discharge) for centrifugal, reciprocating, and axial-flow pumps.",
+          sub: ["Draw the piping system resistance curve on the same H-Q plot and locate the operating point."] },
+        { id: "Q3", subject: "FM", corrob: 2, source: "Sameer 2022, Quora 2024",
+          text: "Draw the combined H-Q characteristic curves for two centrifugal pumps connected in series and in parallel on the same graph along with the system curve.",
+          sub: ["Where do you use series connection versus parallel connection in plant operations?"] },
+        { id: "Q4", subject: "FM", corrob: 1, source: "Quora Mumbai 2024",
+          text: "What happens in a centrifugal pump when it operates at shut-off head (closed discharge valve)?",
+          sub: ["Is volute casing bursting possible at shut-off head or not?", "How can running at shut-off head damage the centrifugal pump bearings?"] },
+        { id: "Q5", subject: "FM", corrob: 2, source: "Saurav 2022, Quora 2017",
+          text: "Given a required discharge pressure and volumetric flow rate, what exact technical specifications and design parameters do you need to purchase/select a suitable pump?",
+          sub: [] },
+        { id: "Q6", subject: "FM", corrob: 2, source: "Mumbai 23/05/19, Quora 2017",
+          text: "Why must a centrifugal pump be filled with water before starting? What is this process called, and what happens if you start the pump without priming?",
+          sub: ["Why can we not pump air through a standard centrifugal water pump?"] },
+        { id: "Q7", subject: "FM", corrob: 6, source: "Ashish 2023, Rahul Gaurav 2022, Rohit 2025, Bangalore 20/05/19, Mumbai 23/05/19, Delhi 20/05/19",
+          text: "Can a centrifugal pump (or a person using a straw) lift water from a sump 10 m, 12 m, or 20 m below? Explain cavitation and define NPSH (Available vs. Required) on the board.",
+          sub: ["Given ambient temperature 35°C and water vapor pressure 4 kPa, calculate the exact maximum theoretical suction lift using Bernoulli's equation.", "Why does boiling/cavitation start around 7 m instead of 10.3 m?", "How do you detect cavitation in an operating pump, how does it damage impeller blades, and how can you prevent it?"] },
+        { id: "Q8", subject: "FM", corrob: 3, source: "Mumbai 23/05/19, Quora gatemechanical, Quora 2017",
+          text: "To pump water from ground level to the top of a 15 m or 20 m building (or into an overhead tank pressurized at 5 bar), what discharge pressure is required and where should you install the pump?",
+          sub: ["Why do we not place the pump directly at the top of the building?", "Why is ground-level placement also preferred for maintenance, and how does an underground submersible pump lift water from deep boreholes?"] },
+        { id: "Q9", subject: "FM", corrob: 1, source: "Quora Creep/Spring",
+          text: "If salt is dissolved in the water being pumped by a centrifugal pump, will the shaft power required by the pump increase, decrease, or remain unchanged? Explain why.",
+          sub: [] },
+        { id: "Q10", subject: "FM", corrob: 1, source: "Mumbai 23/05/19",
+          text: "While analyzing pumps and piping systems, why do engineers express fluid energy in terms of \"head\" (meters) rather than Joules?",
+          sub: ["For fluid flowing inside a pipe, write the expression for its total energy at any section in Joules."] },
+        { id: "Q11", subject: "FM", corrob: 1, source: "Quora Mumbai 2024",
+          text: "What physical and hydraulic modifications are required to convert a centrifugal pump into a hydraulic turbine (Pump-as-Turbine)?",
+          sub: [] },
+        { id: "Q12", subject: "FM", corrob: 1, source: "Sachin Mishra 2023",
+          text: "Classify hydraulic turbines (Impulse vs. Reaction: Pelton, Francis, Kaplan) and compare centrifugal pump vs. Francis turbine blade profiles.",
+          sub: ["Explain backward-curved, forward-curved, and radial impeller blades—which profile is used in centrifugal pumps and why?"] },
+        { id: "Q13", subject: "FM", corrob: 4, source: "Sachin 2023, Bangalore 20/05/19, NPCIL 2019, Mumbai 20/05/19",
+          text: "Differentiate clearly between a pump and a compressor. Classify compressors (centrifugal, axial, reciprocating/positive displacement).",
+          sub: ["Explain the working of a centrifugal compressor using Euler's turbomachinery equation.", "Explain the working of a reciprocating compressor and where intermittent positive-displacement flow is required."] },
+        { id: "Q14", subject: "FM", corrob: 1, source: "Sachin Mishra 2023",
+          text: "How is an electric motor mechanically coupled to a pump or compressor shaft? What types of couplings/mechanisms are used?",
+          sub: [] },
+        { id: "Q15", subject: "FM", corrob: 1, source: "Satyam Singh 2023",
+          text: "Given a completely closed tank of fixed capacity filled with air, how will you create a vacuum inside it?",
+          sub: ["How would you estimate/select the vacuum pump capacity, and what limits an ordinary vacuum pump?"] },
+        { id: "Q16", subject: "FM", corrob: 6, source: "Reetesh 2023, Sameer 2022, DRDO JRF Quora, NPCIL 2019, Quora 2017, Quora 2024",
+          text: "Name all pipe discharge flow-measuring devices (venturimeter, orifice meter, rotameter, flow nozzle) and explain the working principle of a venturimeter.",
+          sub: ["Why does a venturimeter have a converging–diverging geometry (with a longer diverging cone)?", "Does a vena contracta occur in a venturimeter or in an orifice meter?"] },
+        { id: "Q17", subject: "FM", corrob: 1, source: "Quora 2017/2024",
+          text: "Draw an orifice meter on the board, explain vena contracta, and discuss how it affects pressure drop and discharge coefficient.",
+          sub: ["Differentiate between a square-edged orifice and a beveled-edge orifice, and show how changing edge orientation shifts the vena contracta location."] },
+        { id: "Q18", subject: "FM", corrob: 1, source: "DRDO JRF Quora",
+          text: "What are the main types of valves used in industrial piping systems (gate valve, globe/flow-control valve, check valve, butterfly valve) and what are their specific roles?",
+          sub: [] },
+        { id: "Q19", subject: "FM", corrob: 1, source: "Sachin Mishra 2023",
+          text: "An open tank filled with water has a bottom hole—derive the time to empty it. If a second identical hole is added at the bottom, compare the emptying time.",
+          sub: ["Apply Bernoulli's equation between two points in the tank while draining.", "If the bottom hole is closed, can you still apply Bernoulli's equation? Compare the pressure distribution inside the tank with the hole open versus closed."] },
+        { id: "Q20", subject: "FM", corrob: 1, source: "Reetesh Gupta 2023",
+          text: "A completely sealed 15 m high tank contains 10 m of water with 5 m of gas above it at 10 bar, and the tank is rated for 11 bar. How can you continuously measure the water level with minimal modification?",
+          sub: ["Where should you install the pressure gauge (top gas space vs. bottom) to verify safety against bursting, and does the gauge measure gauge or absolute pressure?"] },
+        { id: "Q21", subject: "FM", corrob: 1, source: "Sameer Ahmad 2022",
+          text: "A glass partially filled with water up to height H is sealed at the top, and a pressure gauge is connected via a tube positioned above the water level. What pressure will the gauge indicate (gauge vs. absolute)?",
+          sub: [] },
+        { id: "Q22", subject: "FM", corrob: 1, source: "Bangalore 24/05/19",
+          text: "Arrange -30 cm of Hg (gauge), -90 cm of Hg (gauge), and +30 cm of Hg (gauge) in ascending order and plot them on a gauge vs. absolute pressure diagram. (Watch out for the physical limit of absolute vacuum!)",
+          sub: [] },
+        { id: "Q23", subject: "FM", corrob: 1, source: "Bangalore 20/05/19",
+          text: "Explain the working principle of a siphon. What is the physical meaning of 10.3 m of water, and what are the SI and CGS units of pressure?",
+          sub: [] },
+        { id: "Q24", subject: "FM", corrob: 2, source: "Sachin 2023, Mumbai 23/05/19",
+          text: "Define surface tension and capillary action. Multiple perfectly horizontal pipes with diameters ranging from 100 mm down to 1 mm are filled with water and closed at both ends; when one side valve is opened, what will be the flow condition in each pipe?",
+          sub: [] },
+        { id: "Q25", subject: "FM", corrob: 1, source: "DRDO JRF Quora",
+          text: "Define buoyancy and explain why an ice cube floats in water.",
+          sub: ["What happens if you place the same ice cube in oil having a relative density of 0.85?"] },
+        { id: "Q26", subject: "FM", corrob: 1, source: "Quora 24 May",
+          text: "A fluid is undergoing laminar flow inside a pipe. How can you make the flow turbulent without changing the fluid or the pipe geometry?",
+          sub: [] },
+        { id: "Q27", subject: "FM", corrob: 1, source: "Mumbai 23/05/19",
+          text: "Draw an aerofoil cross-section, explain why this specific profile is required, where it is used, and how lift is generated on an aeroplane wing.",
+          sub: [] },
+        { id: "Q28", subject: "FM", corrob: 1, source: "Quora 2017/2024",
+          text: "Write down the pump Affinity Laws on the board and explain their physical significance and practical industrial usefulness.",
+          sub: [] },
+
+        // === TD (19: Q29–Q47) ===
+        { id: "Q29", subject: "TD", corrob: 5, source: "Raaz 2023, Sameer 2022, Rohit 2025, Bhagirath 2024, Quora 24 May",
+          text: "State the Zeroth, First, Second, and Third Laws of Thermodynamics formally (as physical statements, not just formulas).",
+          sub: ["What does the Second Law signify, why does entropy of an isolated system always increase, and how does the Zeroth Law establish thermometry?"] },
+        { id: "Q30", subject: "TD", corrob: 1, source: "Quora 2015",
+          text: "What are the thermodynamic process names for constant temperature, constant pressure, constant volume, constant internal energy, constant enthalpy, and constant entropy processes?",
+          sub: [] },
+        { id: "Q31", subject: "TD", corrob: 1, source: "Bangalore 24/05/19",
+          text: "If a half-filled plastic water bottle sitting on a table is squeezed by hand, does the entropy of the water increase or decrease?",
+          sub: ["What happens to the entropy of the surrounding room?"] },
+        { id: "Q32", subject: "TD", corrob: 1, source: "Bangalore 24/05/19",
+          text: "Arrange the following temperatures in ascending order: -50°C, 50 K, and -50°F.",
+          sub: [] },
+        { id: "Q33", subject: "TD", corrob: 1, source: "Mumbai 20/05/19",
+          text: "What happens if 1 kg of water at 35°C is mixed with 1 kg of ice at 0°C in an insulated container?",
+          sub: ["Deduce the final equilibrium temperature and whether any ice remains unmelted purely by physical observation without lengthy calculation."] },
+        { id: "Q34", subject: "TD", corrob: 1, source: "Sachin Mishra 2023",
+          text: "Define thermal energy reservoir, heat source, and heat sink using a power cycle example.",
+          sub: ["What is an \"Ultimate Heat Sink\" (crucial in nuclear plants), and is a power plant boiler an \"ultimate heat source\"? Why or why not?"] },
+        { id: "Q35", subject: "TD", corrob: 9, source: "Abhishek 2023, Ashish 2023, Reetesh 2023, Satyam 2023, Rohit 2025, Mumbai 20/05/19, Quora 24 May, NPCIL 2019, Rank 1 2025",
+          text: "Draw the Carnot and Rankine cycles overlaid on T-S, h-s, and P-V diagrams with the vapor dome and number every process.",
+          sub: ["Why do we study the Carnot cycle if it is practically impossible to build?", "Give the four reasons Rankine is used instead of Carnot (wet vapor pumping vs. liquid pumping, blade erosion, isothermal heat addition limits).", "Between Carnot and Rankine, which produces more specific work output?"] },
+        { id: "Q36", subject: "TD", corrob: 5, source: "Ashish 2023, Reetesh 2023, Mumbai 20/05/19, Quora 24 May, Quora 2015",
+          text: "Show superheating, subcooling, and reheating on a Rankine T-S diagram and explain how each affects efficiency and dryness fraction.",
+          sub: ["If superheating increases Rankine work output, why does its efficiency still stay below Carnot efficiency?", "Between HPT and LPT, up to what state do we reheat steam and why?", "What happens to exit dryness fraction if maximum steam pressure increases at fixed T_max and P_cond?"] },
+        { id: "Q37", subject: "TD", corrob: 1, source: "Mumbai 20/05/19",
+          text: "Since a feedwater pump in a Rankine cycle is meant to raise water pressure, why does the water temperature also increase slightly after pumping?",
+          sub: [] },
+        { id: "Q38", subject: "TD", corrob: 4, source: "Abhishek 2023, Reetesh 2023, Mumbai 20/05/19, Quora 24 May",
+          text: "What is the role of the condenser in a steam power plant, and what happens if you remove it?",
+          sub: ["What is the typical operating pressure of a condenser relative to atmospheric pressure, how is vacuum maintained inside it, and what are the main types of condensers?"] },
+        { id: "Q39", subject: "TD", corrob: 1, source: "Rohit Kumar 2025",
+          text: "How would you represent a Perpetual Motion Machine of the Second Kind (PMM-2) on a Rankine cycle diagram, and why is it physically impossible?",
+          sub: [] },
+        { id: "Q40", subject: "TD", corrob: 2, source: "Ashish 2023, Reetesh 2023",
+          text: "Compare subcritical, supercritical, and ultra-supercritical boilers (operating pressures, temperatures, typical plant efficiencies, and supercritical T-S curve shape).",
+          sub: ["Why must turbine blade and boiler tube materials change for supercritical/ultra-supercritical operation?"] },
+        { id: "Q41", subject: "TD", corrob: 1, source: "NPCIL 2019",
+          text: "What is a boiler and how do you design one? Explain the thermodynamic working difference between a pressure cooker and an open kettle.",
+          sub: [] },
+        { id: "Q42", subject: "TD", corrob: 1, source: "Sachin Mishra 2023",
+          text: "Explain the purpose and working principle of a power plant chimney (stack effect) and a cooling tower.",
+          sub: [] },
+        { id: "Q43", subject: "TD", corrob: 4, source: "Abhishek 2023, Satyam 2023, Rank 1 2025, Quora Creep",
+          text: "Draw the Brayton cycle on P-V and T-S diagrams, compare its efficiency and applications with the Rankine cycle, and explain the role of intercoolers.",
+          sub: ["Explain a Combined Cycle Power Plant (Brayton + Rankine): are the gas and steam turbines mounted on a single shaft or separate shafts/generators, and what limits bottoming condenser pressure?"] },
+        { id: "Q44", subject: "TD", corrob: 1, source: "Quora 24 May",
+          text: "What is a throttling process? Where do we encounter throttling in real systems, and is throttling used in steam turbines?",
+          sub: [] },
+        { id: "Q45", subject: "TD", corrob: 2, source: "Satyam 2023, Quora 2017",
+          text: "Draw a simplified IC engine and the Otto and Diesel cycles (and explain why those names were given).",
+          sub: ["Looking at a parked car, how can you identify whether it is petrol or diesel?", "If petrol is poured into a diesel car, will it start—and why?", "Compare petrol vs. diesel cars for fast highway driving."] },
+        { id: "Q46", subject: "TD", corrob: 1, source: "Satyam Singh 2023",
+          text: "Differentiate between a supercharger and a turbocharger in terms of power source, intake pressurization, efficiency, and operating characteristics.",
+          sub: [] },
+        { id: "Q47", subject: "TD", corrob: 1, source: "Quora 2015/2017",
+          text: "Differentiate between scavenging and supercharging in IC engines.",
+          sub: ["Why are IC engine pistons dished at the top?", "What is the function of the thermostat in an engine cooling system?", "Why don't we use steam engines for cars anymore?"] },
+
+        // === SOM (16: Q48–Q63) ===
+        { id: "Q48", subject: "SOM", corrob: 6, source: "Raaz 2023, Rahul Gaurav 2022, Saurav 2022, Bangalore 20/05/19, Delhi 20/05/19, Quora Hut",
+          text: "Draw the Mild Steel stress–strain curve, explain the tensile test on a UTM (and how to generate the curve manually), and explain every key point and Hooke's law limit.",
+          sub: ["Why are there two yield points (dip after upper yield), why does the curve rise in strain hardening, and which region of the curve do you prefer for structural design?"] },
+        { id: "Q49", subject: "SOM", corrob: 2, source: "Saurav 2022, Delhi 20/05/19",
+          text: "Differentiate between engineering stress/strain and true stress/strain, plot both on the same graph, and explain whether the curve continues beyond Ultimate Tensile Strength (UTS).",
+          sub: [] },
+        { id: "Q50", subject: "SOM", corrob: 1, source: "Abhishek's friend 2023",
+          text: "How do we experimentally measure strain, and how do we determine stress? (Why is stress not measured directly?)",
+          sub: [] },
+        { id: "Q51", subject: "SOM", corrob: 2, source: "Saurav 2022, Quora Hut",
+          text: "Define Poisson's ratio and discuss how it relates to tensile testing.",
+          sub: ["If you are designing a roof beam for a hut, what value/range of Poisson's ratio should your chosen material have, and how do you select proper beam dimensions?"] },
+        { id: "Q52", subject: "SOM", corrob: 1, source: "Raaz Gupta 2023",
+          text: "A free metal plate is heated uniformly. Will stress develop, strain develop, or neither?",
+          sub: ["If stress is zero while strain is non-zero, does that mean Hooke's law (stress proportional to strain) is wrong, or your answer is wrong? Justify thoroughly."] },
+        { id: "Q53", subject: "SOM", corrob: 2, source: "Mumbai 20/05/19, Quora 2017",
+          text: "What are thermal stresses? Derive the thermal stress for a bar heated above ambient between rigid supports, and explain how to avoid thermal stress in a constrained bar.",
+          sub: ["Determine the stresses and strains in two dissimilar metals joined together as a compound bar when temperature increases."] },
+        { id: "Q54", subject: "SOM", corrob: 5, source: "Raaz 2023, Sachin 2023, Rank 1 2025, Quora 2017",
+          text: "Draw SFD, BMD, and deflection curves for a cantilever beam subjected to (a) a point load, (b) a UDL, and (c) an end bending moment.",
+          sub: ["Superimpose the UDL and point-load deflection curves and explain why their slopes and curvatures differ.", "Locate the critical failure section."] },
+        { id: "Q55", subject: "SOM", corrob: 1, source: "Ashish Kumar 2023",
+          text: "An inverted L-shaped cantilever beam carries a UDL on its horizontal leg and a horizontal point force on its vertical leg. Draw the SFD/BMD and locate the critical section.",
+          sub: ["Is the fixed support always the critical section when load magnitudes are unspecified?"] },
+        { id: "Q56", subject: "SOM", corrob: 2, source: "Satyam 2023, Quora 2017",
+          text: "Draw schematic simple supports (hinge + roller) and compare SFD and BMD for a simply supported beam with a central point load vs. a partial symmetric UDL.",
+          sub: ["Draw the SFD for an overhanging beam and explain the physical significance of flexural rigidity (EI)."] },
+        { id: "Q57", subject: "SOM", corrob: 4, source: "Sachin 2023, Quora 2017, Quora 2024",
+          text: "Draw bending and transverse shear stress distributions for rectangular and I-section beams.",
+          sub: ["Compare a vertical I-section vs. a horizontal I-section, two rectangular beams of same height h and different widths b1, b2, and a hollow vs. solid cylinder of equal strength/weight.", "Explain the physical significance of Area Moment of Inertia (I) vs. Polar Moment of Inertia (J)."] },
+        { id: "Q58", subject: "SOM", corrob: 1, source: "Reetesh Gupta 2023",
+          text: "For a fixed-fixed beam/shaft under transverse or torsional loading, determine the reaction components and deduce their nature and relative magnitudes by intuition before solving formally.",
+          sub: [] },
+        { id: "Q59", subject: "SOM", corrob: 3, source: "Abhishek 2023, Bhagirath 2024, Quora Creep",
+          text: "Differentiate short vs. long columns (crushing vs. buckling). Write Euler's buckling load (n^2*pi^2*EI/L^2, defining n clearly), buckling stress, and slenderness ratio.",
+          sub: ["Compare Euler's theory with Rankine's theory (assumptions and domain of validity), including when a column carries an eccentric compressive load (direct compression + bending couple)."] },
+        { id: "Q60", subject: "SOM", corrob: 5, source: "Abhishek 2023, Saurav 2022, Narora 81-Marks Quora, Mumbai 20/05/19, Quora 2017",
+          text: "Design a pressure vessel to hold fluid at specified P and T (e.g., 15 MPa liquid at minimum cost): what input data do you request, what stresses occur, and can diameter and thickness be freely traded off?",
+          sub: ["What shape minimizes material for an overhead water tank and why?", "Given the pressure drop rate of a leaking pressure vessel, how do you calculate the leak mass flow rate?"] },
+        { id: "Q61", subject: "SOM", corrob: 1, source: "Ashish Kumar 2023",
+          text: "Define Factor of Safety (FOS). Under what exact conditions can a designer use FOS = 1?",
+          sub: ["How can you experimentally verify whether an engineering material is truly homogeneous and isotropic?"] },
+        { id: "Q62", subject: "SOM", corrob: 3, source: "Delhi 20/05/19, Quora 24 May, Quora Creep",
+          text: "Define creep, state its governing temperature/stress conditions, and draw the three stages of the creep curve on the board.",
+          sub: ["Explain equicohesive temperature, why grain boundaries become weaker at high temperatures causing intergranular fracture, and which elements weaken them."] },
+        { id: "Q63", subject: "SOM", corrob: 3, source: "Rahul Gaurav 2022, Quora 24 May, Quora Creep",
+          text: "Define fluctuating load (with real examples), fatigue failure, endurance limit (for steel vs. non-ferrous alloys), and High-Cycle Fatigue (HCF) vs. Low-Cycle Fatigue (LCF).",
+          sub: ["How do you design against fatigue and improve fatigue life (avoiding notches, lowering stress concentration, surface finish)?"] },
+
+        // === HT (8: Q64–Q71) ===
+        { id: "Q64", subject: "HT", corrob: 4, source: "Sameer 2022, Rohit 2025, Rank 1 2025, Mumbai 20/05/19",
+          text: "Draw the steady-state temperature profile across a single slab and a 4-layer composite wall of equal thickness, justifying the slope in every layer.",
+          sub: ["If thermal conductivity varies with temperature k = k(T), derive and plot the resulting curved temperature profile."] },
+        { id: "Q65", subject: "HT", corrob: 2, source: "Abhishek 2023, Quora 24 May",
+          text: "A plane wall separates ambient air on one side and water on the other. On which side is the convective temperature drop larger, and on which side should fins be installed (prove via fin effectiveness)?",
+          sub: ["Draw the full temperature profile from hot fluid through the wall to cold fluid, and redraw it if one face of the wall is completely insulated."] },
+        { id: "Q66", subject: "HT", corrob: 1, source: "Mumbai 23/05/19",
+          text: "A hollow composite cylinder consists of an inner steel layer, middle wood layer, and outer copper layer with T_in = 140°C and T_out = 40°C. Draw the radial temperature profile across all three layers.",
+          sub: [] },
+        { id: "Q67", subject: "HT", corrob: 1, source: "Quora Creep",
+          text: "To insulate a mechanical component, do you select a material with higher or lower thermal conductivity, and what design considerations apply?",
+          sub: [] },
+        { id: "Q68", subject: "HT", corrob: 1, source: "Rank 1 2025",
+          text: "For forced convection in a circular pipe with given T_in and T_out, plot fluid temperature, local heat transfer coefficient h(x), and Reynolds number along the pipe length.",
+          sub: ["Show how these profiles change if Reynolds number increases, wall roughness increases, or the wall condition switches between constant surface temperature (T_w = const) and constant heat flux (q'' = const)."] },
+        { id: "Q69", subject: "HT", corrob: 1, source: "Quora 2017/2024",
+          text: "Can convection be related to conduction at a solid-fluid interface? How do we find the heat transfer coefficient (h) for fluids flowing inside a pipe in laminar vs. turbulent regimes (name the correlations and the exponent of Reynolds number)?",
+          sub: [] },
+        { id: "Q70", subject: "HT", corrob: 5, source: "Kumar Shanu 2023, Rahul Gaurav 2022, Sameer 2022, Quora 24 May, Quora 2017",
+          text: "Classify heat exchangers (parallel, counter, cross, 1-2 shell-and-tube). For identical inlet/outlet temperatures, why is counter-flow better than parallel-flow?",
+          sub: ["Explain complete heat exchanger sizing via LMTD and epsilon-NTU methods, derive the overall heat transfer coefficient (U) for a concentric-tube exchanger from thermal resistances, and sketch the temperature profile of a condenser."] },
+        { id: "Q71", subject: "HT", corrob: 2, source: "Bangalore 20/05/19, Quora 2015",
+          text: "Draw and explain the pool boiling curve and define Critical Heat Flux (CHF).",
+          sub: ["Why is the rate of condensation much higher on a polished surface (dropwise) compared to a rusty surface (filmwise)?"] },
+
+        // === RAC (5: Q72–Q76) ===
+        { id: "Q72", subject: "RAC", corrob: 2, source: "Ashish 2023, Rahul Gaurav 2022",
+          text: "Define COP and draw the Vapor Compression Refrigeration System (VCRS) on T-S and P-h diagrams.",
+          sub: ["Why is a throttling valve used after the condenser in VCRS instead of a work-producing turbine/expander?"] },
+        { id: "Q73", subject: "RAC", corrob: 2, source: "Rahul Gaurav 2022, Quora 2017",
+          text: "Differentiate between RAC and HVAC. Name common refrigerants used in industry, and sketch the phase transformation of a substance from vapor to liquid to solid on a T-S diagram.",
+          sub: [] },
+        { id: "Q74", subject: "RAC", corrob: 1, source: "Abhishek Kumar 2023",
+          text: "Define Wet Bulb Temperature (WBT). Compare the WBT of humid Mumbai versus dry Rajasthan and explain physically why Mumbai's WBT is higher.",
+          sub: [] },
+        { id: "Q75", subject: "RAC", corrob: 2, source: "Abhishek 2023, Saurav 2022",
+          text: "What psychrometric process occurs in a standard room air conditioner?",
+          sub: ["Plot cooling and dehumidification on a psychrometric chart, explain how dehumidification is achieved, and state whether relative humidity increases or decreases during the process."] },
+        { id: "Q76", subject: "RAC", corrob: 1, source: "Ashish Kumar 2023",
+          text: "Why does a desert cooler work well in dry Rajasthan but fail in humid coastal Mumbai? Explain in terms of relative humidity and cooling-with-humidification on the psychrometric chart.",
+          sub: [] },
+
+        // === TOM (12: Q77–Q88) ===
+        { id: "Q77", subject: "TOM", corrob: 2, source: "Kumar Shanu 2023, Rahul Gaurav 2022",
+          text: "Design (a) a transmission shaft carrying a central gear supported on end bearings and (b) a marine ship propeller shaft.",
+          sub: ["Identify every load acting on the propeller shaft (torsion, bending from self-weight/gear in 2 planes, AND axial thrust), draw SFD/BMD, locate the critical cross-section and critical surface point, choose ductile vs. brittle material, apply Tresca/von Mises/Rankine criteria, and comment on shaft-to-hub diameter ratio (e.g., 100 mm shaft)."] },
+        { id: "Q78", subject: "TOM", corrob: 2, source: "Rahul Gaurav 2022, Quora 2024",
+          text: "What is whirling of shafts and critical speed?",
+          sub: ["Define natural frequency, resonance, second-order critical frequency, and critical damping coefficient."] },
+        { id: "Q79", subject: "TOM", corrob: 2, source: "Bangalore 20/05/19, Delhi 20/05/19",
+          text: "What are the main causes of vibration in steam turbines, how does shaft misalignment occur, and which type of bearing is used in turbines?",
+          sub: ["Explain ball bearing components, radial vs. thrust bearings, and the number/types of bearings and ratchet mechanism in a bicycle."] },
+        { id: "Q80", subject: "TOM", corrob: 2, source: "Satyam 2023, Rahul Gaurav 2022",
+          text: "Classify gears (parallel, intersecting, non-intersecting) and draw a gear tooth profile labeling addendum, dedendum, pitch circle, module, and circular pitch (comparing addendum vs. dedendum height and contact ratio).",
+          sub: ["What loads act on helical gears, which load causes vibration, how do double-helical/herringbone gears eliminate axial thrust, and draw a worm-and-worm-wheel drive with typical speed reduction ratios?"] },
+        { id: "Q81", subject: "TOM", corrob: 2, source: "Satyam 2023, Rahul Gaurav 2022",
+          text: "Besides gears, what other mechanical elements transmit power between shafts (couplings, pulleys, splines—give practical applications)?",
+          sub: ["What key design parameters govern an automotive gearbox (speed reduction, space envelope, lubrication/heat removal, materials)?"] },
+        { id: "Q82", subject: "TOM", corrob: 2, source: "Abhishek 2023, Satyam 2023",
+          text: "Differentiate between a flywheel and a governor, and draw the turning-moment (T-theta) diagram for a 4-stroke engine.",
+          sub: ["How can you minimize or completely eliminate the need for a flywheel (multi-cylinder engines, primary & secondary balancing, e.g., 16-cylinder locomotive)?"] },
+        { id: "Q83", subject: "TOM", corrob: 2, source: "Bhagirath 2024, Quora 2017",
+          text: "Differentiate among a bolt, a screw, and a stud. Explain metric bolt designation (e.g., M20—major vs. minor diameters), single-start vs. double-start threads (pitch vs. lead relation), and the self-locking condition of a power screw / screw jack.",
+          sub: [] },
+        { id: "Q84", subject: "TOM", corrob: 1, source: "Bangalore 24/05/19",
+          text: "By what type of joint are ceiling fan blades connected to the rotor hub, and why are riveted joints preferred over welded joints here?",
+          sub: ["Design a single-column riveted lap joint on the board."] },
+        { id: "Q85", subject: "TOM", corrob: 1, source: "Bhagirath 2024",
+          text: "Classify shaft seals and draw a schematic layout of a mechanical seal identifying all primary and secondary sealing points.",
+          sub: ["How is O-ring compression/squeeze specified, what materials are used for seal faces, and what factors govern Condensate Extraction Pump (CEP) seal design?"] },
+        { id: "Q86", subject: "TOM", corrob: 1, source: "Quora Creep/Spring",
+          text: "To design a helical spring, which material do you select, what criterion governs its design, and what stresses and stress concentration factor (Wahl factor) act in the spring wire?",
+          sub: [] },
+        { id: "Q87", subject: "TOM", corrob: 2, source: "Rahul Gaurav 2022, Quora 2018",
+          text: "Define tribology, list the major types of wear, and explain methods to prevent wear.",
+          sub: ["Differentiate between oil lubrication and grease lubrication, and give practical applications where each is preferred."] },
+        { id: "Q88", subject: "TOM", corrob: 1, source: "Satyam Singh 2023",
+          text: "Derive/state the steering law (cot(alpha) - cot(beta) = c/b) and explain how a differential works using an epicyclic gear train.",
+          sub: ["Compare 4WD, FWD, and RWD for hilly terrain, name the joint connecting a front drive axle to a steerable wheel (CV / universal joint), and outline systematic troubleshooting if a car stalls on a highway."] },
+
+        // === MAT (7: Q89–Q95) ===
+        { id: "Q89", subject: "MAT", corrob: 2, source: "Reetesh 2023, Saurav 2022",
+          text: "Define engineering material and distinguish an alloy from a mechanical mixture with examples.",
+          sub: ["List 5 essential qualities of steel (strength, hardness, stiffness, wear resistance, corrosion resistance) and explain how each is measured experimentally."] },
+        { id: "Q90", subject: "MAT", corrob: 3, source: "Reetesh 2023, Kumar Shanu 2023, Bangalore 24/05/19",
+          text: "Explain the Iron–Carbon (Fe-C) phase diagram and its engineering utility, along with the TTT diagram.",
+          sub: ["What is the purpose of heat treatment, differentiate annealing vs. normalizing, and explain how brittle steel can be made ductile/tough (e.g., austempering/tempering)."] },
+        { id: "Q91", subject: "MAT", corrob: 2, source: "Saurav 2022, Quora Creep",
+          text: "How can you increase the corrosion resistance of steel?",
+          sub: ["For power plant components, what material properties do you look for, and when do you choose stainless steel versus carbon steel?"] },
+        { id: "Q92", subject: "MAT", corrob: 2, source: "Delhi 20/05/19, Sameer 2022",
+          text: "Classify crystal defects in metals—which crystal defect is advantageous and how?",
+          sub: ["Explain metal rolling, work/strain hardening, and the difference between hot working and cold working."] },
+        { id: "Q93", subject: "MAT", corrob: 1, source: "Rohit Kumar 2025",
+          text: "When is oxy-acetylene welding preferred over arc welding?",
+          sub: ["Which welding process and precautions are used for Aluminum and for Cast Iron?"] },
+        { id: "Q94", subject: "MAT", corrob: 2, source: "Rohit 2025, Bangalore 24/05/19",
+          text: "Explain conventional vs. non-conventional machining and describe how centerless grinding works.",
+          sub: ["Arrange surface roughness values 15 micron, 25 micron, 30 micron, and 40 micron in ascending order of smoothness."] },
+        { id: "Q95", subject: "MAT", corrob: 2, source: "Sachin 2023, Satyam 2023",
+          text: "What is Non-Destructive Testing (NDT), why is it vital in nuclear plants, and what are its major methods (UT, RT, DPT, MPT, Eddy Current)?",
+          sub: ["How do you test an engine or sealed assembly for leaks (UV dye testing, air pressure/volume decay testing)?"] },
+
+        // === EM (6: Q96–Q101) ===
+        { id: "Q96", subject: "EM", corrob: 1, source: "Ashish Kumar 2023",
+          text: "You drop a ball from the top of a building of unknown height H. Explain how to determine H using (a) kinematic equations of motion, (b) Work–Energy theorem, and (c) alternative physical methods.",
+          sub: [] },
+        { id: "Q97", subject: "EM", corrob: 1, source: "Delhi 20/05/19",
+          text: "Draw the Free Body Diagram (FBD) of an eraser resting/sliding on a desk, and explain how the direction of its motion is indicated on the FBD.",
+          sub: [] },
+        { id: "Q98", subject: "EM", corrob: 1, source: "Sachin Mishra 2023",
+          text: "A block of mass m rests on a frictionless inclined wedge. Derive the applied force required to push the block upward along the incline.",
+          sub: [] },
+        { id: "Q99", subject: "EM", corrob: 1, source: "DRDO JRF Quora",
+          text: "Why are road and rail curves banked at corners? Explain the force equilibrium preventing slipping/skidding.",
+          sub: [] },
+        { id: "Q100", subject: "EM", corrob: 1, source: "Sachin Mishra 2023",
+          text: "Write the time period formula for a simple pendulum and explain how its time period changes if taken to the Moon.",
+          sub: [] },
+        { id: "Q101", subject: "EM", corrob: 1, source: "Bhagirath 2024",
+          text: "What is the physical mechanics cause behind high tides occurring in the sea?",
+          sub: [] },
+
+        // === NUC (6: Q102–Q107) ===
+        { id: "Q102", subject: "NUC", corrob: 5, source: "Raaz 2023, Mumbai 20/05/19, Bangalore 20/05/19, Quora 2024, Quora Creep",
+          text: "What do you know about NPCIL, nuclear fission, and nuclear power's share in India's electricity mix?",
+          sub: ["Which types of nuclear reactors operate at Tarapur Atomic Power Station (TAPS)?", "Which are India's highest-capacity and lowest-capacity nuclear power plants and what reactor technologies do they use?"] },
+        { id: "Q103", subject: "NUC", corrob: 2, source: "Bhagirath 2024, Delhi 20/05/19",
+          text: "Name industrial temperature-measuring instruments (thermocouple, RTD, thermistor, pyrometer) and explain their working principles.",
+          sub: ["What types of domestic thermometers exist and what fluid/gas is filled inside them?"] },
+        { id: "Q104", subject: "NUC", corrob: 1, source: "Ashish Kumar 2023",
+          text: "Why are standard design codes mandatory in power plants, and which code bodies govern mechanical components (ASME, BIS, IBR, SAE)?",
+          sub: [] },
+        { id: "Q105", subject: "NUC", corrob: 1, source: "Rahul Gaurav 2022",
+          text: "What is Total Quality Management (TQM), and what are its core engineering and organizational principles?",
+          sub: [] },
+        { id: "Q106", subject: "NUC", corrob: 1, source: "Bhagirath 2024",
+          text: "What are the main types of industrial cranes (EOT, gantry, jib, mobile) and what safety factors/aspects govern crane operations?",
+          sub: [] },
+        { id: "Q107", subject: "NUC", corrob: 2, source: "NPCIL 2019, Sameer 2022",
+          text: "What is the Finite Element Method (FEM)? Looking at your wristwatch, what is its least count? Identify all mechanical machines operating inside the interview room.",
+          sub: ["(Aptitude closer) How many unique number-plate combinations can be formed for a format like UP 20 AB 1234?"] }
+      ];
+
+      /* ========================================================================
+         4. COMPLETE 25 UNREPORTED HIGH-YIELD PRACTICE TOPICS (VERBATIM)
+         ======================================================================== */
+      const PRACTICE_QUESTIONS = [
+        // Nuclear Plant (7)
+        { id: "P-NUC-01", cat: "NUC_P", text: "Compare PHWR (Pressurized Heavy Water Reactor — India's mainstay), PWR, and BWR: fuel, moderator, coolant, primary pressure/temperature, and why PHWR uses natural uranium + heavy water (D2O) with on-power refueling." },
+        { id: "P-NUC-02", cat: "NUC_P", text: "Why is the Primary Heat Transport (PHT) loop in a PHWR/PWR kept pressurized above saturation pressure (~100–155 bar) while the Secondary loop boils inside the Steam Generator? What happens thermally and neutronically if bulk boiling occurs in a PHWR coolant channel?" },
+        { id: "P-NUC-03", cat: "NUC_P", text: "Explain the thermodynamic role of the Steam Generator (U-tube) in a nuclear plant—why is nuclear secondary steam typically saturated (~250–280°C) instead of superheated (~540°C like coal plants), and what moisture-separation measures protect the LP steam turbine?" },
+        { id: "P-NUC-04", cat: "NUC_P", text: "Explain Decay Heat Removal after a reactor SCRAM (shutdown): why does a shut-down reactor still generate ~6–7% thermal power immediately after fission stops, and how does natural circulation (thermosyphon) remove decay heat during Station Blackout (SBO)?" },
+        { id: "P-NUC-05", cat: "NUC_P", text: "Compare Primary Containment vs. Double Containment in Indian PHWRs: why is the inner containment prestressed concrete and what is the function of the suppression pool / dousing system during a Loss of Coolant Accident (LOCA)?" },
+        { id: "P-NUC-06", cat: "NUC_P", text: "Explain India's Three-Stage Nuclear Power Programme (PHWR -> FBR -> Thorium/U-233) and why Fast Breeder Reactors use liquid sodium as coolant instead of water." },
+        { id: "P-NUC-07", cat: "NUC_P", text: "Why is Zircaloy (zirconium alloy) used for nuclear fuel cladding and pressure tubes instead of stainless steel despite stainless steel's higher strength? (Low neutron absorption cross-section + corrosion resistance + Zr-steam reaction hazard above ~1200°C.)" },
+
+        // Pumps & Piping (5)
+        { id: "P-PMP-01", cat: "PMP", text: "Compare starting a Centrifugal Pump (closed discharge valve -> minimum power) versus starting an Axial-Flow Pump (open discharge valve -> minimum power) versus a Reciprocating Pump (NEVER closed discharge -> relief valve mandatory). Sketch all three P-Q curves!" },
+        { id: "P-PMP-02", cat: "PMP", text: "Explain Water Hammer in a nuclear cooling water pipeline when a valve slams shut abruptly: derive wave speed c and Joukowsky pressure surge delta_P = rho*c*V, and list engineering mitigation methods (surge tanks, slow-closing valves, air vessels)." },
+        { id: "P-PMP-03", cat: "PMP", text: "Explain Flow-Accelerated Corrosion (FAC) and erosion-corrosion at pipe elbows, orifices, and condenser tubes—how do local velocity, turbulence, two-phase flow, and water chemistry interact?" },
+        { id: "P-PMP-04", cat: "PMP", text: "Compare Gate Valve, Globe Valve, Butterfly Valve, Check Valve, and Pressure Relief Valve (PRV) on pressure drop, throttling capability, leak tightness, and emergency safety roles in power piping." },
+        { id: "P-PMP-05", cat: "PMP", text: "A centrifugal pump's impeller diameter is trimmed by 10% or speed reduced by 20% via VFD: using Affinity Laws, predict the percentage drop in Flow (Q), Head (H), and Power (P), and explain why VFD saves vastly more energy than discharge-valve throttling." },
+
+        // Thermal & HT (5)
+        { id: "P-THM-01", cat: "THM", text: "Explain Boiler Feedwater Deaeration and Open vs. Closed Feedwater Heaters (Regenerative Rankine Cycle): why must dissolved O2 and CO2 be stripped before entering the steam generator?" },
+        { id: "P-THM-02", cat: "THM", text: "Differentiate Cooling Tower Range vs. Approach and Wet-Bulb Temperature limit: what happens to condenser back-pressure and plant MW output on a hot humid monsoon afternoon?" },
+        { id: "P-THM-03", cat: "THM", text: "Compare Fouling Factor (R_f) impact on Shell-and-Tube Heat Exchanger overall U: why is the dirtier/more corrosive fluid placed inside the tubes rather than the shell side, and how do baffles enhance shell-side heat transfer while increasing pressure drop?" },
+        { id: "P-THM-04", cat: "THM", text: "Explain Radiation Shields between two parallel plates: show mathematically that inserting N identical thin shields of emissivity epsilon reduces net radiative heat transfer by a factor of 1/(N+1)." },
+        { id: "P-THM-05", cat: "THM", text: "Explain Exergy (Availability) and Irreversibility (I = T0 * S_gen): why does a high-temperature heat loss degrade work potential far more than an identical kJ heat loss at low temperature?" },
+
+        // Design & Materials (4)
+        { id: "P-DES-01", cat: "DES", text: "Explain Ductile-to-Brittle Transition Temperature (DBTT) in BCC ferritic reactor pressure vessel steels and how fast-neutron irradiation shifts DBTT upward—why is pressurized thermal shock (PTS) a critical safety scenario?" },
+        { id: "P-DES-02", cat: "DES", text: "Explain Thick-Walled Cylinder (Lamé's Equations) vs. Thin-Walled Cylinder: sketch radial and hoop stress across the wall thickness, and explain Autofrettage / Shrink-fitting to create beneficial compressive residual hoop stress at the bore." },
+        { id: "P-DES-03", cat: "DES", text: "Explain Weld Defects (porosity, slag inclusion, lack of fusion, HAZ cracking) and Post-Weld Heat Treatment (PWHT): why is PWHT mandatory on thick pressure vessel welds, and which NDT method detects surface cracks vs. volumetric internal flaws?" },
+        { id: "P-DES-04", cat: "DES", text: "Explain Stress Corrosion Cracking (SCC) in Austenitic Stainless Steels (SS 304/316) in chloride environments (coastal nuclear plants like Tarapur/Kudankulam/Kalpakkam) and the role of sensitization (chromium carbide precipitation at grain boundaries) vs. Low-Carbon (304L/316L) grades." },
+
+        // Panel Traps (4)
+        { id: "P-TRAP-01", cat: "TRAP", text: "B.Tech / M.Tech Project & Work-Ex Defense Audit: Be prepared to draw a 2-minute schematic of your final-year project or work role, state the governing equation, justify material/component choices, and identify one major limitation." },
+        { id: "P-TRAP-02", cat: "TRAP", text: "Marksheet Elective Ambush: NPCIL panels routinely scan your 7th/8th-semester marksheet and ask basics from forgotten electives (IC Engines, NDT, FEM, Tribology, Automobile, Instrumentation, Power Plant) even if NOT on your favorite subjects list." },
+        { id: "P-TRAP-03", cat: "TRAP", text: "Order-of-Magnitude & Unit Sanity Checks: Convert bar/MPa/kPa/mmHg/m of H2O instantly; know rho_water (1000 kg/m^3), rho_steel (~7850 kg/m^3), E_steel (200 GPa), sigma_y MS (~250 MPa), Cp_water (4.18 kJ/kgK), h_fg at 1 atm (2257 kJ/kg), critical point of water (22.06 MPa, 374°C)." },
+        { id: "P-TRAP-04", cat: "TRAP", text: "Handling \"I Don't Know\" Without Bluffing: Never guess unfamiliar plant acronyms (like vacuum pump types or ASME section numbers)—admit honestly, then offer to reason from first principles if invited, and avoid over-relying on panel hints for elementary basics." }
+      ];
+
+      /* ========================================================================
+         5. APPLICATION STATE (STRICTLY SEPARATED VERIFIED VS PRACTICE)
+         ======================================================================== */
+      const savedV = safeStorage.get(KEYS.verified, { mastered: [], flagged: [], notes: {} });
+      const savedP = safeStorage.get(KEYS.practice, { mastered: [], flagged: [], notes: {} });
+
+      const state = {
+        vMastered: new Set(savedV.mastered || []),
+        vFlagged:  new Set(savedV.flagged || []),
+        vNotes:    savedV.notes || {},
+        pMastered: new Set(savedP.mastered || []),
+        pFlagged:  new Set(savedP.flagged || []),
+        pNotes:    savedP.notes || {},
+        theme:     safeStorage.get(KEYS.theme, "light"),
+
+        activeTab: "ALL",       // "ALL" | "FM" | "TD" | "SOM" | "HT" | "RAC" | "TOM" | "MAT" | "EM" | "NUC" | "PRACTICE"
+        practiceCat: "ALL",     // "ALL" | "NUC_P" | "PMP" | "THM" | "DES" | "TRAP"
+        status: "all",          // "all" | "remaining" | "mastered" | "flagged" | "corroborated"
+        search: "",
+        openNotes: new Set(),
+
+        // Mock Drill State
+        drillPool: "verified",  // "verified" | "practice"
+        drillFilter: "ALL",
+        currentDrillId: null,
+        timerMode: "countdown", // "countdown" (5 min) | "stopwatch"
+        timerSec: 300,
+        timerRunning: false,
+        timerHandle: null
+      };
+
+      function persistVerified() {
+        safeStorage.set(KEYS.verified, {
+          mastered: Array.from(state.vMastered),
+          flagged:  Array.from(state.vFlagged),
+          notes:    state.vNotes
+        });
+      }
+      function persistPractice() {
+        safeStorage.set(KEYS.practice, {
+          mastered: Array.from(state.pMastered),
+          flagged:  Array.from(state.pFlagged),
+          notes:    state.pNotes
+        });
+      }
+
+      /* ========================================================================
+         6. DOM REFERENCES & HELPERS
+         ======================================================================== */
+      const dom = {
+        verifiedPill:       document.getElementById("verifiedPill"),
+        practicePill:       document.getElementById("practicePill"),
+        kpiStrip:           document.getElementById("kpiStrip"),
+        navTabs:            document.getElementById("navTabs"),
+        filterPills:        document.getElementById("filterPills"),
+        searchInput:        document.getElementById("searchInput"),
+        clearSearchBtn:     document.getElementById("clearSearchBtn"),
+        resultsBar:         document.getElementById("resultsBar"),
+        questionFeed:       document.getElementById("questionFeed"),
+        printVerifiedAll:   document.getElementById("printVerifiedAll"),
+        printAppendix:      document.getElementById("printAppendix"),
+        openDrillBtn:       document.getElementById("openDrillBtn"),
+        exportJsonBtn:      document.getElementById("exportJsonBtn"),
+        printPdfBtn:        document.getElementById("printPdfBtn"),
+        themeBtn:           document.getElementById("themeBtn"),
+        themeIcon:          document.getElementById("themeIcon"),
+        themeText:          document.getElementById("themeText"),
+        drillModal:         document.getElementById("drillModal"),
+        closeDrillBtn:      document.getElementById("closeDrillBtn"),
+        poolVerifiedBtn:    document.getElementById("poolVerifiedBtn"),
+        poolPracticeBtn:    document.getElementById("poolPracticeBtn"),
+        drillSubjectSelect: document.getElementById("drillSubjectSelect"),
+        timerLabel:         document.getElementById("timerLabel"),
+        timerDisplay:       document.getElementById("timerDisplay"),
+        timerToggleBtn:     document.getElementById("timerToggleBtn"),
+        timerResetBtn:      document.getElementById("timerResetBtn"),
+        timerModeBtn:       document.getElementById("timerModeBtn"),
+        drillContent:       document.getElementById("drillContent"),
+        toggleRevealBtn:    document.getElementById("toggleRevealBtn"),
+        drillRevealBox:     document.getElementById("drillRevealBox"),
+        drillMasterBtn:     document.getElementById("drillMasterBtn"),
+        drillFlagBtn:       document.getElementById("drillFlagBtn"),
+        nextDrillBtn:       document.getElementById("nextDrillBtn"),
+        toast:              document.getElementById("toast")
+      };
+
+      function showToast(msg) {
+        dom.toast.textContent = msg;
+        dom.toast.classList.add("show");
+        setTimeout(function () { dom.toast.classList.remove("show"); }, 2300);
+      }
+
+      function esc(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function getSubjMeta(code) {
+        return VERIFIED_SUBJECTS.find(function (s) { return s.code === code; }) || { code: code, tab: code, name: code };
+      }
+
+      function getCatMeta(code) {
+        return PRACTICE_CATS.find(function (c) { return c.code === code; }) || { code: code, name: code };
+      }
+
+      function applyTheme() {
+        document.documentElement.setAttribute("data-theme", state.theme);
+        if (state.theme === "dark") {
+          dom.themeIcon.innerHTML = "&#9728;";
+          dom.themeText.textContent = "Light";
+        } else {
+          dom.themeIcon.innerHTML = "&#9790;";
+          dom.themeText.textContent = "Dark";
+        }
+      }
+
+      /* ========================================================================
+         7. RENDER HEADER, 9-SUBJECT KPI STRIP, TABS & FILTER PILLS
+         ======================================================================== */
+      function renderChrome() {
+        dom.verifiedPill.textContent = "Verified: " + state.vMastered.size + " / " + VERIFIED_QUESTIONS.length;
+        dom.practicePill.textContent = "Practice: " + state.pMastered.size + " / " + PRACTICE_QUESTIONS.length;
+
+        dom.kpiStrip.innerHTML = VERIFIED_SUBJECTS.map(function (s) {
+          const done = VERIFIED_QUESTIONS.filter(function (q) {
+            return q.subject === s.code && state.vMastered.has(q.id);
+          }).length;
+          const pct = Math.round((done / s.total) * 100);
+          return (
+            '<button type="button" class="kpi-card ' + (state.activeTab === s.code ? "active" : "") + '" data-tab="' + s.code + '" title="' + esc(s.name) + '">' +
+              '<div class="kpi-row">' +
+                '<span class="kpi-code tag-' + s.code + '">' + s.code + '</span>' +
+                '<span class="kpi-count">' + done + '/' + s.total + '</span>' +
+              '</div>' +
+              '<div class="kpi-name">' + esc(s.tab) + '</div>' +
+              '<div class="mini-track"><div class="mini-fill fill-' + s.code + '" style="width:' + pct + '%"></div></div>' +
+            '</button>'
+          );
+        }).join("");
+
+        const vTabs = [{ code: "ALL", label: "All Verified (" + VERIFIED_QUESTIONS.length + ")" }]
+          .concat(VERIFIED_SUBJECTS.map(function (s) {
+            return { code: s.code, label: s.tab + " (" + s.total + ")" };
+          }));
+
+        dom.navTabs.innerHTML =
+          vTabs.map(function (t) {
+            const active = state.activeTab === t.code;
+            return '<button type="button" role="tab" class="tab-btn ' + (active ? "active" : "") + '" data-tab="' + t.code + '" aria-selected="' + active + '">' + esc(t.label) + '</button>';
+          }).join("") +
+          '<span class="tab-divider" aria-hidden="true"></span>' +
+          '<button type="button" role="tab" class="tab-btn practice-tab ' + (state.activeTab === "PRACTICE" ? "active" : "") + '" data-tab="PRACTICE" aria-selected="' + (state.activeTab === "PRACTICE") + '">Unreported Practice Topics (' + PRACTICE_QUESTIONS.length + ')</button>';
+
+        renderFilterPills();
+      }
+
+      function renderFilterPills() {
+        const isPractice = state.activeTab === "PRACTICE";
+        if (isPractice) {
+          if (state.status === "corroborated") state.status = "all";
+          const catHtml = PRACTICE_CATS.map(function (c) {
+            return '<button type="button" class="pill-btn ' + (state.practiceCat === c.code ? "p-active" : "") + '" data-pcat="' + c.code + '">' + esc(c.name) + ' (' + c.total + ')</button>';
+          }).join("");
+          const stHtml = [
+            { code: "all", label: "All" },
+            { code: "remaining", label: "Remaining" },
+            { code: "mastered", label: "Mastered" },
+            { code: "flagged", label: "&#9733; Flagged" }
+          ].map(function (p) {
+            return '<button type="button" class="pill-btn ' + (state.status === p.code ? "active" : "") + '" data-status="' + p.code + '">' + p.label + '</button>';
+          }).join("");
+          dom.filterPills.innerHTML = catHtml + '<span class="tab-divider" style="height:16px;" aria-hidden="true"></span>' + stHtml;
+        } else {
+          const pills = [
+            { code: "all", label: "All" },
+            { code: "remaining", label: "Remaining" },
+            { code: "mastered", label: "Mastered" },
+            { code: "flagged", label: "&#9733; Flagged" },
+            { code: "corroborated", label: "Corroborated Only" }
+          ];
+          dom.filterPills.innerHTML = pills.map(function (p) {
+            return '<button type="button" class="pill-btn ' + (state.status === p.code ? "active" : "") + '" data-status="' + p.code + '">' + p.label + '</button>';
+          }).join("");
+        }
+      }
+
+      /* ========================================================================
+         8. FILTERING & QUESTION CARD RENDERING
+         ======================================================================== */
+      function filterVerified() {
+        const term = state.search.trim().toLowerCase();
+        return VERIFIED_QUESTIONS.filter(function (q) {
+          if (state.activeTab !== "ALL" && state.activeTab !== "PRACTICE" && q.subject !== state.activeTab) return false;
+          if (state.status === "mastered" && !state.vMastered.has(q.id)) return false;
+          if (state.status === "remaining" && state.vMastered.has(q.id)) return false;
+          if (state.status === "flagged" && !state.vFlagged.has(q.id)) return false;
+          if (state.status === "corroborated" && q.corrob < 2) return false;
+          if (term) {
+            const hay = (
+              q.id + " " + q.subject + " " + getSubjMeta(q.subject).name + " " +
+              q.source + " " + q.text + " " + q.sub.join(" ") + " " + (state.vNotes[q.id] || "")
+            ).toLowerCase();
+            if (hay.indexOf(term) === -1) return false;
+          }
+          return true;
+        });
+      }
+
+      function filterPractice() {
+        const term = state.search.trim().toLowerCase();
+        return PRACTICE_QUESTIONS.filter(function (q) {
+          if (state.practiceCat !== "ALL" && q.cat !== state.practiceCat) return false;
+          if (state.status === "mastered" && !state.pMastered.has(q.id)) return false;
+          if (state.status === "remaining" && state.pMastered.has(q.id)) return false;
+          if (state.status === "flagged" && !state.pFlagged.has(q.id)) return false;
+          if (term) {
+            const hay = (
+              q.id + " " + getCatMeta(q.cat).name + " " + q.text + " " + (state.pNotes[q.id] || "")
+            ).toLowerCase();
+            if (hay.indexOf(term) === -1) return false;
+          }
+          return true;
+        });
+      }
+
+      function buildCardHTML(q, isPractice, forPrint) {
+        const mastered = isPractice ? state.pMastered.has(q.id) : state.vMastered.has(q.id);
+        const flagged  = isPractice ? state.pFlagged.has(q.id)  : state.vFlagged.has(q.id);
+        const noteVal  = isPractice ? (state.pNotes[q.id] || "") : (state.vNotes[q.id] || "");
+        const hasNote  = noteVal.trim().length > 0;
+        const noteOpen = state.openNotes.has(q.id);
+        const kind     = isPractice ? "practice" : "verified";
+        const subjCode = isPractice ? q.cat : q.subject;
+        const subjText = isPractice ? getCatMeta(q.cat).name : q.subject;
+
+        const corrobHTML = (!isPractice && q.corrob >= 2)
+          ? '<span class="q-corrob">Corroborated (' + q.corrob + 'x)</span>'
+          : "";
+
+        const practiceTag = isPractice
+          ? '<span class="q-practice-tag">UNREPORTED PRACTICE</span>'
+          : "";
+
+        const subHTML = (!isPractice && q.sub && q.sub.length)
+          ? '<ul class="q-subs">' + q.sub.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join("") + '</ul>'
+          : "";
+
+        const sourceLine = !isPractice
+          ? '<div class="q-source-line">Source: ' + esc(q.source) + (q.corrob === 1 ? ' (Single-source)' : '') + '</div>'
+          : "";
+
+        const actionsHTML = forPrint ? "" : (
+          '<div class="q-actions">' +
+            '<label class="check-pill">' +
+              '<input type="checkbox" class="js-master" data-id="' + q.id + '" data-kind="' + kind + '" ' + (mastered ? "checked" : "") + ' />' +
+              '<span>Mastered</span>' +
+            '</label>' +
+            '<button type="button" class="mini-btn js-flag ' + (flagged ? "flagged-on" : "") + '" data-id="' + q.id + '" data-kind="' + kind + '" title="Flag for revision">' +
+              (flagged ? "&#9733;" : "&#9734;") +
+            '</button>' +
+            '<button type="button" class="mini-btn js-note-toggle ' + (hasNote ? "has-note" : "") + '" data-id="' + q.id + '" data-kind="' + kind + '" title="Whiteboard Notes">' +
+              '&#9998; Notes' + (hasNote ? " &bull;" : "") +
+            '</button>' +
+          '</div>'
+        );
+
+        const notesHTML = forPrint ? "" : (
+          '<div class="notes-box ' + (noteOpen ? "open" : "") + '" id="note-box-' + q.id + '">' +
+            '<textarea class="js-note-input" data-id="' + q.id + '" data-kind="' + kind + '" placeholder="Write your whiteboard derivation, equations, or key points for ' + q.id + '...">' + esc(noteVal) + '</textarea>' +
+          '</div>'
+        );
+
+        return (
+          '<article class="q-card ' + (isPractice ? "practice-card " : "") + (!forPrint && mastered ? "mastered " : "") + (!forPrint && flagged ? "flagged" : "") + '" data-id="' + q.id + '" data-kind="' + kind + '">' +
+            '<div class="q-top">' +
+              '<div class="q-badges">' +
+                '<span class="q-id">' + q.id + '</span>' +
+                '<span class="q-subj tag-' + subjCode + '">' + esc(subjText) + '</span>' +
+                corrobHTML +
+                practiceTag +
+              '</div>' +
+              actionsHTML +
+            '</div>' +
+            '<p class="q-text">' + esc(q.text) + '</p>' +
+            subHTML +
+            sourceLine +
+            notesHTML +
+          '</article>'
+        );
+      }
+
+      function renderFeed() {
+        const isPractice = state.activeTab === "PRACTICE";
+        const items = isPractice ? filterPractice() : filterVerified();
+
+        dom.resultsBar.textContent = isPractice
+          ? "Showing " + items.length + " of " + PRACTICE_QUESTIONS.length + " unreported practice topics"
+          : "Showing " + items.length + " of " + VERIFIED_QUESTIONS.length + " verified questions";
+
+        let html = "";
+
+        if (isPractice) {
+          html +=
+            '<div class="practice-banner" role="note">' +
+              '<strong>UNREPORTED PRACTICE TOPICS &mdash; AI-Curated Conceptual Scenarios (NOT historically reported NPCIL candidate questions)</strong>' +
+              'Kept strictly separate from the 107 verified candidate reports, with independent mastery tracking and JSON export.' +
+            '</div>';
+        }
+
+        if (items.length === 0) {
+          html += '<div class="empty-state"><strong>No matching questions found.</strong><p style="margin:0.3rem 0 0;">Try clearing your search or switching filter pills.</p></div>';
+          dom.questionFeed.innerHTML = html;
+          return;
+        }
+
+        if (isPractice) {
+          ["NUC_P", "PMP", "THM", "DES", "TRAP"].forEach(function (catCode) {
+            const grp = items.filter(function (q) { return q.cat === catCode; });
+            if (!grp.length) return;
+            html +=
+              '<div class="subject-heading h-' + catCode + '">' +
+                '<div>' + esc(getCatMeta(catCode).name) + ' &mdash; Practice Set</div>' +
+                '<span>' + grp.length + ' topic' + (grp.length === 1 ? "" : "s") + '</span>' +
+              '</div>' +
+              '<div class="cards-stack">' +
+                grp.map(function (q) { return buildCardHTML(q, true, false); }).join("") +
+              '</div>';
+          });
+        } else {
+          VERIFIED_SUBJECTS.forEach(function (s) {
+            const grp = items.filter(function (q) { return q.subject === s.code; });
+            if (!grp.length) return;
+            html +=
+              '<div class="subject-heading h-' + s.code + '">' +
+                '<div>' + esc(s.name) + ' (' + s.code + ')</div>' +
+                '<span>' + grp.length + ' question' + (grp.length === 1 ? "" : "s") + '</span>' +
+              '</div>' +
+              '<div class="cards-stack">' +
+                grp.map(function (q) { return buildCardHTML(q, false, false); }).join("") +
+              '</div>';
+          });
+        }
+
+        dom.questionFeed.innerHTML = html;
+      }
+
+      /* ========================================================================
+         9. PRINT-ONLY SECTIONS (ALL 107 VERIFIED + PAGE-BREAK 25 PRACTICE APPENDIX)
+         ======================================================================== */
+      function renderPrintSections() {
+        let vHtml = "";
+        VERIFIED_SUBJECTS.forEach(function (s) {
+          const grp = VERIFIED_QUESTIONS.filter(function (q) { return q.subject === s.code; });
+          vHtml +=
+            '<div class="subject-heading h-' + s.code + '">' +
+              '<div>' + esc(s.name) + ' (' + s.code + ')</div>' +
+              '<span>' + grp.length + ' questions</span>' +
+            '</div>' +
+            '<div class="cards-stack">' +
+              grp.map(function (q) { return buildCardHTML(q, false, true); }).join("") +
+            '</div>';
+        });
+        dom.printVerifiedAll.innerHTML = vHtml;
+
+        let pHtml =
+          '<div class="practice-banner">' +
+            '<strong>APPENDIX: UNREPORTED HIGH-YIELD PRACTICE TOPICS (25)</strong>' +
+            'UNREPORTED PRACTICE TOPICS &mdash; AI-Curated Conceptual Scenarios (NOT historically reported NPCIL candidate questions).' +
+          '</div>';
+        ["NUC_P", "PMP", "THM", "DES", "TRAP"].forEach(function (catCode) {
+          const grp = PRACTICE_QUESTIONS.filter(function (q) { return q.cat === catCode; });
+          pHtml +=
+            '<div class="subject-heading h-' + catCode + '">' +
+              '<div>' + esc(getCatMeta(catCode).name) + '</div>' +
+              '<span>' + grp.length + ' topics</span>' +
+            '</div>' +
+            '<div class="cards-stack">' +
+              grp.map(function (q) { return buildCardHTML(q, true, true); }).join("") +
+            '</div>';
+        });
+        dom.printAppendix.innerHTML = pHtml;
+      }
+
+      /* ========================================================================
+         10. DUAL-MODE WHITEBOARD MOCK DRILL MODAL + TIMER
+         ======================================================================== */
+      function formatTime(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+      }
+
+      function stopTimer() {
+        if (state.timerHandle) {
+          clearInterval(state.timerHandle);
+          state.timerHandle = null;
+        }
+        state.timerRunning = false;
+        dom.timerToggleBtn.innerHTML = "&#9654; Start";
+      }
+
+      function resetTimer() {
+        stopTimer();
+        state.timerSec = state.timerMode === "countdown" ? 300 : 0;
+        dom.timerLabel.textContent = state.timerMode === "countdown" ? "5-Min Countdown" : "Elapsed Stopwatch";
+        dom.timerModeBtn.textContent = state.timerMode === "countdown" ? "Switch to Stopwatch" : "Switch to 5-Min Countdown";
+        dom.timerDisplay.textContent = formatTime(state.timerSec);
+      }
+
+      function startTimer() {
+        if (state.timerRunning) return;
+        state.timerRunning = true;
+        dom.timerToggleBtn.innerHTML = "&#10074;&#10074; Pause";
+        state.timerHandle = setInterval(function () {
+          if (state.timerMode === "countdown") {
+            if (state.timerSec > 0) state.timerSec -= 1;
+            else {
+              stopTimer();
+              showToast("5-minute whiteboard countdown finished!");
+            }
+          } else {
+            state.timerSec += 1;
+          }
+          dom.timerDisplay.textContent = formatTime(state.timerSec);
+        }, 1000);
+      }
+
+      function populateDrillSubjects(defaultCode) {
+        const isP = state.drillPool === "practice";
+        const opts = isP
+          ? PRACTICE_CATS.map(function (c) { return { code: c.code, label: c.name + " (" + c.total + ")" }; })
+          : [{ code: "ALL", label: "All Verified (107)" }].concat(VERIFIED_SUBJECTS.map(function (s) {
+              return { code: s.code, label: s.tab + " (" + s.total + ")" };
+            }));
+        dom.drillSubjectSelect.innerHTML = opts.map(function (o) {
+          return '<option value="' + o.code + '">' + esc(o.label) + '</option>';
+        }).join("");
+        const ok = opts.some(function (o) { return o.code === defaultCode; });
+        state.drillFilter = ok ? defaultCode : "ALL";
+        dom.drillSubjectSelect.value = state.drillFilter;
+      }
+
+      function updateDrillActionBtns() {
+        if (!state.currentDrillId) return;
+        const isP = state.drillPool === "practice";
+        const m = isP ? state.pMastered.has(state.currentDrillId) : state.vMastered.has(state.currentDrillId);
+        const f = isP ? state.pFlagged.has(state.currentDrillId)  : state.vFlagged.has(state.currentDrillId);
+        dom.drillMasterBtn.textContent = m ? "✓ Mastered" : "Mark Mastered";
+        dom.drillMasterBtn.style.color = m ? "var(--success)" : "";
+        dom.drillMasterBtn.style.borderColor = m ? "var(--success)" : "";
+        dom.drillFlagBtn.innerHTML = f ? "&#9733; Flagged" : "&#9734; Flag";
+        dom.drillFlagBtn.style.color = f ? "var(--warning)" : "";
+        dom.drillFlagBtn.style.borderColor = f ? "var(--warning)" : "";
+      }
+
+      function pickRandomDrill() {
+        const isP = state.drillPool === "practice";
+        const list = isP ? PRACTICE_QUESTIONS : VERIFIED_QUESTIONS;
+        const pool = state.drillFilter === "ALL"
+          ? list
+          : list.filter(function (q) { return (isP ? q.cat : q.subject) === state.drillFilter; });
+        if (!pool.length) return;
+
+        let cands = pool;
+        if (pool.length > 1 && state.currentDrillId) {
+          cands = pool.filter(function (q) { return q.id !== state.currentDrillId; });
+        }
+        const q = cands[Math.floor(Math.random() * cands.length)];
+        state.currentDrillId = q.id;
+
+        const originHTML = isP
+          ? '<div class="origin-badge origin-practice">UNREPORTED PRACTICE TOPIC &middot; NOT REPORTED AT NPCIL</div>'
+          : '<div class="origin-badge origin-verified">VERIFIED CANDIDATE REPORT' + (q.corrob >= 2 ? ' &middot; CORROBORATED (' + q.corrob + 'x)' : '') + '</div>';
+
+        const code = isP ? q.cat : q.subject;
+        const label = isP ? getCatMeta(q.cat).name : getSubjMeta(q.subject).name;
+        const subHTML = (!isP && q.sub && q.sub.length)
+          ? '<ul class="q-subs">' + q.sub.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join("") + '</ul>'
+          : "";
+
+        dom.drillContent.innerHTML =
+          originHTML +
+          '<div class="q-badges" style="margin-bottom:0.4rem;">' +
+            '<span class="q-id">' + q.id + '</span>' +
+            '<span class="q-subj tag-' + code + '">' + esc(label) + '</span>' +
+          '</div>' +
+          '<div class="drill-card">' +
+            '<p class="q-text">' + esc(q.text) + '</p>' +
+            subHTML +
+          '</div>';
+
+        const savedNote = isP ? (state.pNotes[q.id] || "") : (state.vNotes[q.id] || "");
+        const srcLine = isP
+          ? "<strong>Classification:</strong> AI-Curated Unreported Practice Topic (NOT historically reported at NPCIL)"
+          : "<strong>Source:</strong> " + esc(q.source);
+        const noteLine = savedNote.trim()
+          ? esc(savedNote)
+          : "<em>No whiteboard notes saved yet for " + q.id + ".</em>";
+
+        dom.drillRevealBox.innerHTML = srcLine + "<br/><strong>My Notes:</strong> " + noteLine;
+        dom.drillRevealBox.classList.remove("open");
+        dom.toggleRevealBtn.innerHTML = "&#128065; Reveal Source &amp; Notes";
+
+        dom.poolVerifiedBtn.className = "pool-btn " + (!isP ? "active-v" : "");
+        dom.poolPracticeBtn.className = "pool-btn " + (isP ? "active-p" : "");
+        updateDrillActionBtns();
+        resetTimer();
+        startTimer();
+      }
+
+      /* ========================================================================
+         11. EXPORT JSON ({ verified, practice })
+         ======================================================================== */
+      function exportJSON() {
+        const payload = {
+          exportedAt: new Date().toISOString(),
+          title: "NPCIL ET Mechanical — Complete Verified Interview Question Bank (107 Verified + 25 Practice)",
+          verified: {
+            total: VERIFIED_QUESTIONS.length,
+            masteredCount: state.vMastered.size,
+            mastered: Array.from(state.vMastered),
+            flagged:  Array.from(state.vFlagged),
+            notes:    state.vNotes
+          },
+          practice: {
+            total: PRACTICE_QUESTIONS.length,
+            masteredCount: state.pMastered.size,
+            mastered: Array.from(state.pMastered),
+            flagged:  Array.from(state.pFlagged),
+            notes:    state.pNotes
+          }
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "npcil_et_me_progress_notes_v2.json";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("Exported { verified, practice } progress to JSON");
+      }
+
+      /* ========================================================================
+         12. EVENT LISTENERS
+         ======================================================================== */
+      dom.themeBtn.addEventListener("click", function () {
+        state.theme = state.theme === "light" ? "dark" : "light";
+        safeStorage.set(KEYS.theme, state.theme);
+        applyTheme();
+      });
+
+      dom.exportJsonBtn.addEventListener("click", exportJSON);
+      dom.printPdfBtn.addEventListener("click", function () { window.print(); });
+
+      dom.practicePill.addEventListener("click", function () {
+        state.activeTab = "PRACTICE";
+        renderChrome();
+        renderFeed();
+      });
+
+      dom.kpiStrip.addEventListener("click", function (e) {
+        const btn = e.target.closest(".kpi-card");
+        if (!btn) return;
+        const tab = btn.dataset.tab;
+        state.activeTab = state.activeTab === tab ? "ALL" : tab;
+        renderChrome();
+        renderFeed();
+      });
+
+      dom.navTabs.addEventListener("click", function (e) {
+        const btn = e.target.closest(".tab-btn");
+        if (!btn) return;
+        state.activeTab = btn.dataset.tab;
+        renderChrome();
+        renderFeed();
+      });
+
+      dom.filterPills.addEventListener("click", function (e) {
+        const btn = e.target.closest(".pill-btn");
+        if (!btn) return;
+        if (btn.dataset.pcat) {
+          state.practiceCat = btn.dataset.pcat;
+        } else if (btn.dataset.status) {
+          state.status = btn.dataset.status;
+        }
+        renderFilterPills();
+        renderFeed();
+      });
+
+      dom.searchInput.addEventListener("input", function (e) {
+        state.search = e.target.value;
+        dom.clearSearchBtn.classList.toggle("visible", state.search.length > 0);
+        renderFeed();
+      });
+
+      dom.clearSearchBtn.addEventListener("click", function () {
+        state.search = "";
+        dom.searchInput.value = "";
+        dom.clearSearchBtn.classList.remove("visible");
+        dom.searchInput.focus();
+        renderFeed();
+      });
+
+      // Delegated Card Events
+      dom.questionFeed.addEventListener("click", function (e) {
+        const flagBtn = e.target.closest(".js-flag");
+        if (flagBtn) {
+          const id = flagBtn.dataset.id;
+          const isP = flagBtn.dataset.kind === "practice";
+          const set = isP ? state.pFlagged : state.vFlagged;
+          if (set.has(id)) set.delete(id); else set.add(id);
+          if (isP) persistPractice(); else persistVerified();
+          renderFeed();
+          return;
+        }
+        const noteBtn = e.target.closest(".js-note-toggle");
+        if (noteBtn) {
+          const id = noteBtn.dataset.id;
+          const box = document.getElementById("note-box-" + id);
+          if (!box) return;
+          if (state.openNotes.has(id)) {
+            state.openNotes.delete(id);
+            box.classList.remove("open");
+          } else {
+            state.openNotes.add(id);
+            box.classList.add("open");
+            const ta = box.querySelector("textarea");
+            if (ta) ta.focus();
+          }
+        }
+      });
+
+      dom.questionFeed.addEventListener("change", function (e) {
+        if (!e.target.classList.contains("js-master")) return;
+        const id = e.target.dataset.id;
+        const isP = e.target.dataset.kind === "practice";
+        const set = isP ? state.pMastered : state.vMastered;
+        if (set.has(id)) set.delete(id); else set.add(id);
+        if (isP) persistPractice(); else persistVerified();
+        renderChrome();
+        renderFeed();
+      });
+
+      dom.questionFeed.addEventListener("input", function (e) {
+        if (!e.target.classList.contains("js-note-input")) return;
+        const id = e.target.dataset.id;
+        const isP = e.target.dataset.kind === "practice";
+        if (isP) {
+          state.pNotes[id] = e.target.value;
+          persistPractice();
+        } else {
+          state.vNotes[id] = e.target.value;
+          persistVerified();
+        }
+        const card = e.target.closest(".q-card");
+        const btn = card ? card.querySelector(".js-note-toggle") : null;
+        if (btn) {
+          const has = e.target.value.trim().length > 0;
+          btn.classList.toggle("has-note", has);
+          btn.innerHTML = "&#9998; Notes" + (has ? " &bull;" : "");
+        }
+      });
+
+      // Mock Drill Modal Listeners
+      dom.openDrillBtn.addEventListener("click", function () {
+        if (state.activeTab === "PRACTICE") {
+          state.drillPool = "practice";
+          populateDrillSubjects(state.practiceCat);
+        } else {
+          state.drillPool = "verified";
+          populateDrillSubjects(state.activeTab);
+        }
+        dom.drillModal.classList.add("open");
+        pickRandomDrill();
+      });
+
+      dom.closeDrillBtn.addEventListener("click", function () {
+        stopTimer();
+        dom.drillModal.classList.remove("open");
+      });
+
+      dom.drillModal.addEventListener("click", function (e) {
+        if (e.target === dom.drillModal) {
+          stopTimer();
+          dom.drillModal.classList.remove("open");
+        }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && dom.drillModal.classList.contains("open")) {
+          stopTimer();
+          dom.drillModal.classList.remove("open");
+        }
+      });
+
+      dom.poolVerifiedBtn.addEventListener("click", function () {
+        if (state.drillPool === "verified") return;
+        state.drillPool = "verified";
+        state.currentDrillId = null;
+        populateDrillSubjects("ALL");
+        pickRandomDrill();
+      });
+
+      dom.poolPracticeBtn.addEventListener("click", function () {
+        if (state.drillPool === "practice") return;
+        state.drillPool = "practice";
+        state.currentDrillId = null;
+        populateDrillSubjects("ALL");
+        pickRandomDrill();
+      });
+
+      dom.drillSubjectSelect.addEventListener("change", function (e) {
+        state.drillFilter = e.target.value;
+        state.currentDrillId = null;
+        pickRandomDrill();
+      });
+
+      dom.nextDrillBtn.addEventListener("click", pickRandomDrill);
+
+      dom.toggleRevealBtn.addEventListener("click", function () {
+        const open = dom.drillRevealBox.classList.toggle("open");
+        dom.toggleRevealBtn.innerHTML = open ? "&#128065; Hide Source &amp; Notes" : "&#128065; Reveal Source &amp; Notes";
+      });
+
+      dom.drillMasterBtn.addEventListener("click", function () {
+        if (!state.currentDrillId) return;
+        const isP = state.drillPool === "practice";
+        const set = isP ? state.pMastered : state.vMastered;
+        if (set.has(state.currentDrillId)) set.delete(state.currentDrillId);
+        else set.add(state.currentDrillId);
+        if (isP) persistPractice(); else persistVerified();
+        updateDrillActionBtns();
+        renderChrome();
+        renderFeed();
+      });
+
+      dom.drillFlagBtn.addEventListener("click", function () {
+        if (!state.currentDrillId) return;
+        const isP = state.drillPool === "practice";
+        const set = isP ? state.pFlagged : state.vFlagged;
+        if (set.has(state.currentDrillId)) set.delete(state.currentDrillId);
+        else set.add(state.currentDrillId);
+        if (isP) persistPractice(); else persistVerified();
+        updateDrillActionBtns();
+        renderFeed();
+      });
+
+      dom.timerToggleBtn.addEventListener("click", function () {
+        if (state.timerRunning) stopTimer(); else startTimer();
+      });
+      dom.timerResetBtn.addEventListener("click", resetTimer);
+      dom.timerModeBtn.addEventListener("click", function () {
+        state.timerMode = state.timerMode === "countdown" ? "stopwatch" : "countdown";
+        resetTimer();
+      });
+
+      /* ========================================================================
+         13. IMMEDIATE INITIALIZATION
+         ======================================================================== */
+      let booted = false;
+      function init() {
+        if (booted) return;
+        booted = true;
+        applyTheme();
+        renderChrome();
+        renderFeed();
+        renderPrintSections();
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
